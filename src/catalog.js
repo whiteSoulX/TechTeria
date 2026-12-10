@@ -106,28 +106,117 @@ export const countries = {
   AU: { en: 'Australia', bn: 'অস্ট্রেলিয়া' },
 };
 
+/** How the team section groups people when they are all in one country. */
+export const teamGroups = {
+  dev: { en: 'Developers', bn: 'ডেভেলপার' },
+  ops: { en: 'Business & operations', bn: 'ব্যবসা ও অপারেশনস' },
+};
+
 export const team = [
   // ── Real ──
   {
     name: 'Prisom Halder',
-    title: { en: 'Founder · Full-stack & AI Engineer', bn: 'প্রতিষ্ঠাতা · ফুল-স্ট্যাক ও এআই ইঞ্জিনিয়ার' },
+    group: 'dev',
+    title: { en: 'Founder · Full-stack Developer (frontend & backend)', bn: 'প্রতিষ্ঠাতা · ফুল-স্ট্যাক ডেভেলপার (ফ্রন্টএন্ড ও ব্যাকএন্ড)' },
     country: 'BD',
     location: { en: 'Dhaka', bn: 'ঢাকা' },
     photo: '/team/prisom.webp',
     linkedin: '',
     github: 'https://github.com/whiteSoulX',
   },
+  {
+    name: 'Rifat Mahmud',
+    group: 'dev',
+    title: { en: 'Full-stack Developer · Workflow & AI Automation', bn: 'ফুল-স্ট্যাক ডেভেলপার · ওয়ার্কফ্লো ও এআই অটোমেশন' },
+    country: 'BD',
+    location: { en: '', bn: '' },
+    photo: '', // add /team/rifat.webp
+    linkedin: '',
+    github: 'https://github.com/Rifat-Mah-mud',
+  },
+  {
+    name: 'Rudra Halder',
+    group: 'dev',
+    title: { en: 'Frontend Developer', bn: 'ফ্রন্টএন্ড ডেভেলপার' },
+    country: 'BD',
+    location: { en: '', bn: '' },
+    photo: '', // add /team/rudra.webp
+    linkedin: '',
+    github: '',
+  },
+  {
+    // Spelling not confirmed yet: shown only in preview until `pending` is removed.
+    pending: true,
+    name: 'Rifa Dakondo',
+    group: 'dev',
+    title: { en: 'DevOps Engineer', bn: 'ডেভঅপস ইঞ্জিনিয়ার' },
+    country: 'BD',
+    location: { en: '', bn: '' },
+    photo: '',
+    linkedin: '',
+    github: '',
+  },
 
-  // ── Samples (fictional, for layout only) ──
-  { sample: true, name: 'Tahsin Ahmed', title: { en: 'Frontend Developer', bn: 'ফ্রন্টএন্ড ডেভেলপার' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
-  { sample: true, name: 'Nusrat Jahan', title: { en: 'UI/UX Designer', bn: 'ইউআই/ইউএক্স ডিজাইনার' }, country: 'BD', location: { en: 'Chattogram', bn: 'চট্টগ্রাম' }, photo: '', linkedin: '', github: '' },
-  { sample: true, name: 'Rakib Hasan', title: { en: 'Backend Developer', bn: 'ব্যাকএন্ড ডেভেলপার' }, country: 'BD', location: { en: 'Sylhet', bn: 'সিলেট' }, photo: '', linkedin: '', github: '' },
-  { sample: true, name: 'Arjun Mehta', title: { en: 'Full-stack Developer', bn: 'ফুল-স্ট্যাক ডেভেলপার' }, country: 'IN', location: { en: 'Bengaluru', bn: 'বেঙ্গালুরু' }, photo: '', linkedin: '', github: '' },
-  { sample: true, name: 'Priya Nair', title: { en: 'QA Engineer', bn: 'কিউএ ইঞ্জিনিয়ার' }, country: 'IN', location: { en: 'Kochi', bn: 'কোচি' }, photo: '', linkedin: '', github: '' },
-  { sample: true, name: 'Daniel Brooks', title: { en: 'AI & Voice Agent Engineer', bn: 'এআই ও ভয়েস এজেন্ট ইঞ্জিনিয়ার' }, country: 'US', location: { en: 'Austin, TX', bn: 'অস্টিন, টেক্সাস' }, photo: '', linkedin: '', github: '' },
-  { sample: true, name: 'Emily Carter', title: { en: 'Product Manager', bn: 'প্রোডাক্ট ম্যানেজার' }, country: 'US', location: { en: 'Seattle, WA', bn: 'সিয়াটল, ওয়াশিংটন' }, photo: '', linkedin: '', github: '' },
-  { sample: true, name: 'Liam Walker', title: { en: 'Blockchain Developer', bn: 'ব্লকচেইন ডেভেলপার' }, country: 'AU', location: { en: 'Sydney, NSW', bn: 'সিডনি' }, photo: '', linkedin: '', github: '' },
-  { sample: true, name: 'Chloe Nguyen', title: { en: 'IoT Engineer', bn: 'আইওটি ইঞ্জিনিয়ার' }, country: 'AU', location: { en: 'Melbourne, VIC', bn: 'মেলবোর্ন' }, photo: '', linkedin: '', github: '' },
+  // ── Demo profiles (fictional, for layout only) ──
+  { sample: true, group: 'ops', name: 'Farzana Akter', title: { en: 'Marketing Lead', bn: 'মার্কেটিং লিড' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
+  { sample: true, group: 'ops', name: 'Sabbir Hossain', title: { en: 'Sales Executive', bn: 'সেলস এক্সিকিউটিভ' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
+  { sample: true, group: 'ops', name: 'Tanvir Rahman', title: { en: 'Team Lead · Project Manager', bn: 'টিম লিড · প্রজেক্ট ম্যানেজার' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
+  { sample: true, group: 'ops', name: 'Mehnaz Chowdhury', title: { en: 'HR Manager', bn: 'এইচআর ম্যানেজার' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
+  { sample: true, group: 'ops', name: 'Imran Kabir', title: { en: 'Customer Support', bn: 'কাস্টমার সাপোর্ট' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
+];
+
+/**
+ * Workflows built for clients. Shown in "What Our Clients Say" as what we
+ * delivered (no quotes, no stars). When a client writes a review, add it to
+ * `testimonials` with verified: true and a link to the original.
+ * `demo` = business type the live demo plays when someone taps "Watch it work".
+ */
+export const clientWorkflows = [
+  {
+    demo: 'dental', icon: 'i-cal',
+    industry: { en: 'Dental clinic', bn: 'ডেন্টাল ক্লিনিক' },
+    title: { en: 'Appointment scheduling', bn: 'অ্যাপয়েন্টমেন্ট শিডিউলিং' },
+    steps: {
+      en: ['Patient asks about a treatment or fee', 'Assistant answers and offers open time slots', 'Patient picks a slot; name and phone are saved', 'Clinic gets the confirmed appointment'],
+      bn: ['রোগী ট্রিটমেন্ট বা ফি জানতে চান', 'অ্যাসিস্ট্যান্ট উত্তর দিয়ে খালি সময় জানায়', 'রোগী সময় বাছেন; নাম ও ফোন সেভ হয়', 'ক্লিনিক নিশ্চিত অ্যাপয়েন্টমেন্ট পায়'],
+    },
+  },
+  {
+    demo: 'restaurant', icon: 'i-box',
+    industry: { en: 'Restaurant', bn: 'রেস্টুরেন্ট' },
+    title: { en: 'Order taking & home delivery', bn: 'অর্ডার নেওয়া ও হোম ডেলিভারি' },
+    steps: {
+      en: ['Customer orders in chat', 'Assistant confirms items, total and delivery charge', 'Order and address go straight to the owner', 'Owner prepares the food and delivers'],
+      bn: ['কাস্টমার চ্যাটে অর্ডার দেন', 'অ্যাসিস্ট্যান্ট আইটেম, মোট দাম ও ডেলিভারি চার্জ নিশ্চিত করে', 'অর্ডার ও ঠিকানা সরাসরি মালিকের কাছে যায়', 'মালিক খাবার তৈরি করে ডেলিভারি দেন'],
+    },
+  },
+  {
+    demo: 'lawyer', icon: 'i-layers',
+    industry: { en: 'Advocate’s chamber', bn: 'আইনজীবীর চেম্বার' },
+    title: { en: 'Client intake & appointments', bn: 'ক্লায়েন্ট তথ্য সংগ্রহ ও অ্যাপয়েন্টমেন্ট' },
+    steps: {
+      en: ['Client describes their case', 'Assistant collects the details and contact info', 'Books a consultation time', 'Advocate gets a case summary before the meeting'],
+      bn: ['ক্লায়েন্ট তার মামলার কথা বলেন', 'অ্যাসিস্ট্যান্ট বিস্তারিত ও যোগাযোগের তথ্য নেয়', 'কনসালটেশনের সময় বুক করে', 'মিটিংয়ের আগেই আইনজীবী মামলার সারাংশ পান'],
+    },
+  },
+  {
+    demo: 'cafe', icon: 'i-chat',
+    industry: { en: 'Café', bn: 'ক্যাফে' },
+    title: { en: 'Seat reservations', bn: 'সিট রিজার্ভেশন' },
+    steps: {
+      en: ['Guest asks for a table', 'Assistant checks date, time and party size', 'Seat is reserved on the spot', 'Café sees every reservation in one list'],
+      bn: ['অতিথি টেবিল চান', 'অ্যাসিস্ট্যান্ট তারিখ, সময় ও কতজন তা দেখে', 'সাথে সাথে সিট রিজার্ভ হয়', 'ক্যাফে সব রিজার্ভেশন এক তালিকায় দেখে'],
+    },
+  },
+  {
+    demo: 'buffet', icon: 'i-table',
+    industry: { en: 'Buffet restaurant', bn: 'বুফে রেস্টুরেন্ট' },
+    title: { en: 'Package booking', bn: 'প্যাকেজ বুকিং' },
+    steps: {
+      en: ['Customer asks about buffet packages', 'Assistant shows packages and prices', 'Books a package for a date, time and headcount', 'Owner gets the booking ready to serve'],
+      bn: ['কাস্টমার বুফে প্যাকেজ জানতে চান', 'অ্যাসিস্ট্যান্ট প্যাকেজ ও দাম দেখায়', 'তারিখ, সময় ও কতজন অনুযায়ী প্যাকেজ বুক করে', 'মালিক পরিবেশনের জন্য বুকিং পান'],
+    },
+  },
 ];
 
 /**

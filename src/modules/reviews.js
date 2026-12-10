@@ -1,7 +1,8 @@
 import { $, h, t, num, onLang, getLang } from '../lib/core.js';
 import { S } from '../i18n.js';
 import { config, foundingActive } from '../config.js';
-import { testimonials, countries, samplesAllowed } from '../catalog.js';
+import { testimonials, countries, samplesAllowed, clientWorkflows } from '../catalog.js';
+import { setIndustry } from './industry.js';
 import { flag, avatar, svgUse } from '../lib/people.js';
 
 /**
@@ -23,6 +24,13 @@ const L = {
     bn: '“নমুনা” লেখা কার্ডগুলো শুধু লেআউট দেখায়। এগুলো আসল রিভিউ নয়, যাচাই করা ক্লায়েন্ট রিভিউ দিয়ে বদলানো হবে।',
   },
   original: { en: 'See original', bn: 'মূল রিভিউ দেখুন' },
+  wfHead: { en: 'Workflows we’ve built for our clients', bn: 'আমাদের ক্লায়েন্টদের জন্য যে ওয়ার্কফ্লো বানিয়েছি' },
+  wfSub: { en: 'What each assistant does, step by step. Tap one to watch it handle a customer live.', bn: 'প্রতিটা অ্যাসিস্ট্যান্ট ধাপে ধাপে কী করে। একটায় ট্যাপ করে লাইভ দেখুন কীভাবে কাস্টমার সামলায়।' },
+  wfWatch: { en: 'Watch it work', bn: 'লাইভ দেখুন' },
+  wfReviews: {
+    en: 'Written reviews from these clients will show here as they post them on Google or Facebook.',
+    bn: 'এই ক্লায়েন্টরা গুগল বা ফেসবুকে রিভিউ দিলে সেগুলো এখানে দেখা যাবে।',
+  },
   prev: { en: 'Previous testimonials', bn: 'আগের টেস্টিমোনিয়াল' },
   next: { en: 'Next testimonials', bn: 'পরের টেস্টিমোনিয়াল' },
 };
@@ -106,6 +114,29 @@ function card(r) {
       r.link && !sample ? h('a', { class: 'tcard-link', href: r.link, target: '_blank', rel: 'noopener' }, t(L.original)) : null));
 }
 
+function svgIcon(id) { return svgUse(id, 'i'); }
+
+function workflows() {
+  return h('div', { class: 'wf' },
+    h('h3', { class: 'wf-h' }, t(L.wfHead)),
+    h('p', { class: 'wf-sub' }, t(L.wfSub)),
+    h('div', { class: 'wf-grid' }, ...clientWorkflows.map((w) =>
+      h('article', { class: 'wf-card' },
+        h('div', { class: 'wf-top' }, h('span', { class: 'wf-icon' }, svgIcon(w.icon)), h('span', { class: 'wf-ind' }, t(w.industry))),
+        h('h4', {}, t(w.title)),
+        h('ol', { class: 'wf-steps' }, ...t(w.steps).map((st) => h('li', {}, st))),
+        h('button', {
+          type: 'button', class: 'wf-watch',
+          onclick: () => {
+            setIndustry(w.demo);
+            const target = matchMedia('(max-width: 1000px)').matches ? document.querySelector('#b-chat') : document.querySelector('#build');
+            target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(() => document.dispatchEvent(new CustomEvent('tt:play', { detail: { type: w.demo } })), 700);
+          },
+          'data-track': 'workflow_watch', 'data-where': w.demo,
+        }, svgIcon('i-play'), t(L.wfWatch))))));
+}
+
 export function initReviews() {
   const root = $('#reviews-root');
   if (!root) return;
@@ -155,15 +186,22 @@ export function initReviews() {
     return h('div', { class: `tcar${nav ? ' has-nav' : ''}` }, nav, track); // h() skips null
   }
 
+  function compactNote() {
+    return h('div', { class: 'wf-note' },
+      h('p', {}, t(L.wfReviews), ' ', foundingActive() ? t(S.revEmptyP, num(config.founding.discountPercent), num(config.founding.total)) : ''),
+      writeLinks());
+  }
+
   function render() {
     if (!data) return;
     const { items, samples } = data;
-    if (!items.length && !samples.length) { root.replaceChildren(emptyState()); return; }
+    const hasWorkflows = clientWorkflows.length > 0;
     root.replaceChildren(...[
       items.length ? summary() : null,
+      hasWorkflows ? workflows() : null,
       samples.length ? h('p', { class: 'sample-note' }, t(L.sampleNote)) : null,
-      carousel([...items, ...samples]),
-      !items.length ? emptyState() : null,
+      items.length || samples.length ? carousel([...items, ...samples]) : null,
+      !items.length ? (hasWorkflows ? compactNote() : emptyState()) : null,
     ].filter(Boolean));
   }
 

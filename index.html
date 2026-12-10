@@ -346,7 +346,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="rev.h2">What Our Clients Say</h2>
-          <p id="rev-sub" data-i18n="rev.p">Verified reviews from Google, Facebook and the clients we've worked with, shown exactly as they were written.</p>
+          <p id="rev-sub" data-i18n="rev.p">The workflows we've built for dental clinics, restaurants, advocates, cafés and buffets, and their verified reviews, shown exactly as written.</p>
         </div>
         <div id="reviews-root" class="reviews" aria-live="polite"></div>
       </div>
@@ -360,8 +360,8 @@
           <img src="/founder.jpg" alt="Prisom Halder, founder of TechTeria" width="240" height="240" loading="lazy" />
         </picture>
         <div class="founder-copy">
-          <h2 data-i18n="f.h2">Hi, I'm Prisom. I build every TechTeria assistant myself.</h2>
-          <p data-i18n="f.p">I'm a computer science student at ULAB in Dhaka and a full-stack developer. You talk to me directly, from the first demo to every price change after launch. No call center, no handoffs.</p>
+          <h2 data-i18n="f.h2">Hi, I'm Prisom. I lead the team that builds every TechTeria assistant.</h2>
+          <p data-i18n="f.p">I'm a full-stack developer and computer science student at ULAB in Dhaka. You talk to me directly, from the first demo to every price change after launch, while our developers build alongside me. No call center, no handoffs.</p>
           <div class="founder-links">
             <a class="btn btn-ink" data-wa="Hi Prisom, I saw TechTeria" data-track="whatsapp_click" data-where="founder" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="f.wa">Message me on WhatsApp</span></a>
             <a class="link" href="https://whitesoulx.github.io/Portfolio/" target="_blank" rel="noopener" data-i18n="f.work">See my other work</a>
@@ -530,7 +530,7 @@
   </nav>
 
   <!-- Teria voice greeter -->
-  <aside class="greeter" id="greeter" hidden aria-label="Teria, voice assistant" data-state="intro">
+  <aside class="greeter" id="greeter" hidden aria-label="Teria, voice assistant" data-state="idle">
     <div class="greeter-top">
       <div class="orb" id="g-orb" aria-hidden="true"><span></span><span></span><span></span><b>T</b></div>
       <div class="g-name"><strong>Teria</strong><small id="g-sub"></small></div>
@@ -544,6 +544,7 @@
       </div>
     </div>
     <p class="g-caption" id="g-caption" aria-live="polite"></p>
+    <button type="button" class="g-sound" id="g-sound" hidden><svg class="i" aria-hidden="true"><use href="#i-vol"/></svg><span>Tap anywhere to hear me</span></button>
     <p class="g-note" id="g-note" hidden></p>
     <div class="g-stage" id="g-stage"></div>
   </aside>
@@ -602,6 +603,7 @@
     <symbol id="flag-IN" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ff9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/><circle cx="15" cy="10" r=".6" fill="#000080"/></symbol>
     <symbol id="flag-US" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".55"/><circle cx="6" cy="2" r=".55"/><circle cx="10" cy="2" r=".55"/><circle cx="4" cy="4.4" r=".55"/><circle cx="8" cy="4.4" r=".55"/><circle cx="2" cy="6.8" r=".55"/><circle cx="6" cy="6.8" r=".55"/><circle cx="10" cy="6.8" r=".55"/><circle cx="4" cy="9.2" r=".55"/><circle cx="8" cy="9.2" r=".55"/></g></symbol>
     <symbol id="flag-AU" viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><g stroke="#fff" stroke-width="2"><path d="M0 0l15 10M15 0L0 10"/></g><g stroke="#c8102e" stroke-width=".8"><path d="M0 0l15 10M15 0L0 10"/></g><path d="M7.5 0v10M0 5h15" stroke="#fff" stroke-width="3"/><path d="M7.5 0v10M0 5h15" stroke="#c8102e" stroke-width="1.6"/><g fill="#fff"><circle cx="7.5" cy="15" r="1.6"/><circle cx="22.5" cy="4" r=".9"/><circle cx="19" cy="9" r=".9"/><circle cx="26" cy="8" r=".9"/><circle cx="22.5" cy="16" r=".9"/><circle cx="24.5" cy="11.5" r=".5"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 14.5l2.2 2.2 4.8-4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
   </svg>
 

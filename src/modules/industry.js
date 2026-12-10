@@ -8,13 +8,16 @@ import { S } from '../i18n.js';
  */
 const ALIASES = {
   clothing: 'clothing', fashion: 'clothing', fcommerce: 'clothing', shop: 'clothing',
-  restaurant: 'restaurant', food: 'restaurant', cafe: 'restaurant',
+  restaurant: 'restaurant', food: 'restaurant',
   clinic: 'clinic', diagnostic: 'clinic', hospital: 'clinic', doctor: 'clinic',
   coaching: 'coaching', school: 'coaching', tuition: 'coaching',
   gym: 'gym', fitness: 'gym',
   salon: 'salon', parlor: 'salon', parlour: 'salon', beauty: 'salon',
   dental: 'dental', dentist: 'dental',
   store: 'store', ecommerce: 'store', online: 'store',
+  lawyer: 'lawyer', advocate: 'lawyer', legal: 'lawyer', law: 'lawyer',
+  cafe: 'cafe', coffee: 'cafe',
+  buffet: 'buffet',
 };
 
 let current = null;

@@ -193,5 +193,7 @@ export function initChat() {
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; send(v); });
   document.addEventListener('click', (e) => { if (e.target.closest('[data-open="chat"]')) { e.preventDefault(); open(); } });
+  // Teria's voice greeter can hand a spoken question straight to the chat
+  document.addEventListener('tt:chat-ask', (e) => { open(); if (e.detail?.text) send(e.detail.text); });
   onLang(() => { if (!panel.hidden) renderAll(); });
 }
