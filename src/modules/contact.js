@@ -15,7 +15,7 @@ export function initWaLinks() {
   $$('a[href^="https://ig.me/"]').forEach((a) => (a.href = config.instagramDm));
 }
 
-function dhakaDays(count) {
+export function dhakaDays(count) {
   const out = [];
   const fmtKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' });
   const fmtDow = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', weekday: 'short' });

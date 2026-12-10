@@ -12,12 +12,17 @@ export const PRESETS = {
   salon: { name: 'Glow Parlour', items: [['Haircut', 400], ['Facial', 1200], ['Bridal makeup', 15000]], delivery: '', where: 'Bashundhara R/A, Dhaka', hours: '11 AM – 9 PM' },
   dental: { name: 'Smile Dental', items: [['Scaling', 1500], ['Filling', 2000], ['Root canal', 8000]], delivery: '', where: 'Gulshan 2, Dhaka', hours: '10 AM – 8 PM' },
   store: { name: 'Northwind Goods', items: [['Wireless earbuds', 1800], ['Phone cover', 350], ['Power bank', 1500]], delivery: 80, where: 'Dhaka (online only)', hours: 'Online 24/7' },
+  lawyer: { name: 'Haque Law Chamber', items: [['Consultation', 2000], ['Case review', 5000], ['Legal notice', 3000]], delivery: '', where: 'Kakrail, Dhaka', hours: '4 PM – 9 PM, Sat–Thu' },
+  cafe: { name: 'Bean & Bloom Café', items: [['Cappuccino', 250], ['Club sandwich', 380], ['Cheesecake', 320]], delivery: '', where: 'Dhanmondi 7/A, Dhaka', hours: '9 AM – 11 PM' },
+  buffet: { name: 'Grand Feast Buffet', items: [['Lunch buffet', 1499], ['Dinner buffet', 1799], ['Kids package', 899]], delivery: '', where: 'Gulshan 1, Dhaka', hours: 'Lunch 12–4 PM, dinner 7–11 PM' },
 };
 
-const BOOKING = new Set(['clinic', 'coaching', 'gym', 'salon', 'dental']);
+const BOOKING = new Set(['clinic', 'coaching', 'gym', 'salon', 'dental', 'lawyer', 'cafe', 'buffet']);
 const SUGGEST = {
   order: ['price koto?', 'delivery charge?', 'order korbo', 'দাম কত?'],
   booking: ['fee koto?', 'kokhon khola?', 'appointment chai', 'কোথায় আপনারা?'],
+  cafe: ['menu ki ache?', 'kokhon khola?', 'table book korbo', 'কোথায় আপনারা?'],
+  buffet: ['buffet package koto?', 'kokhon khola?', 'package book korbo', 'কোথায় আপনারা?'],
 };
 
 export const SLIP_LABELS = {
@@ -105,7 +110,7 @@ export function initBuilder() {
   }
 
   function renderSuggest() {
-    const list = BOOKING.has(typeSel.value) ? SUGGEST.booking : SUGGEST.order;
+    const list = SUGGEST[typeSel.value] || (BOOKING.has(typeSel.value) ? SUGGEST.booking : SUGGEST.order);
     suggest.replaceChildren(...list.map((s) => h('button', { type: 'button', class: 'chip', onclick: () => ask(s) }, s)));
   }
 
@@ -151,6 +156,9 @@ export function initBuilder() {
   const SCRIPTS = {
     order: ['price koto?', 'delivery charge koto?', 'order korbo', 'Rina', '01712345678', 'Mirpur 10, Dhaka'],
     booking: ['fee koto?', 'kokhon khola?', 'appointment chai', 'Rafi', '01812345678', 'Kal bikal 5ta'],
+    lawyer: ['consultation fee koto?', 'chamber kokhon khola?', 'appointment chai', 'Karim', '01912345678', 'Robibar bikal 5ta'],
+    cafe: ['menu ki ache?', 'kokhon khola?', 'table book korbo', 'Nabila', '01712345678', 'Shukrobar rat 8ta, 4 jon'],
+    buffet: ['buffet package koto?', 'kokhon khola?', 'package book korbo', 'Tanvir', '01812345678', 'Shonibar dupur 1ta, 6 jon'],
   };
   let playing = 0;
   document.addEventListener('tt:play', async (e) => {
@@ -158,7 +166,7 @@ export function initBuilder() {
     const my = ++playing;
     if (typeSel.value !== type) loadPreset(type);
     else restart();
-    for (const m of SCRIPTS[BOOKING.has(type) ? 'booking' : 'order']) {
+    for (const m of SCRIPTS[type] || SCRIPTS[BOOKING.has(type) ? 'booking' : 'order']) {
       await sleep(900);
       if (my !== playing) return;
       await ask(m);

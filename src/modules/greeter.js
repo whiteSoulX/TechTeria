@@ -1,18 +1,23 @@
 import { $, $$, h, t, getLang, onLang, track, dhakaNow, sleep } from '../lib/core.js';
 import { LINES, LINE_VERSION, VOICE_TYPES, typeFromSpeech } from '../voice-lines.js';
 import { S } from '../i18n.js';
-import { waLink } from '../config.js';
+import { config, waLink } from '../config.js';
+import { submitLead, cleanPhone } from '../lib/lead.js';
 import { setIndustry, getIndustry } from './industry.js';
+import { dhakaDays } from './contact.js';
 
 /**
- * Teria, out loud. Pops up on her own, introduces herself in English or
- * Bangla, asks what the visitor sells (voice or tap), then runs a live
- * demo for that business right on the page while she narrates.
+ * Teria, out loud.
  *
- * Browsers only allow sound after the visitor's first tap or key press, so
- * she appears straight away and starts talking on that first interaction.
- * Voices: natural ones from /api/tts when a key is set on the server,
- * otherwise the best voice the device has.
+ * She appears on her own and starts talking straight away: a greeting for
+ * the time of day in Dhaka, then "What are you looking for today?" with three
+ * choices: chat, a live demo for your business, or a free consultation she
+ * books herself.
+ *
+ * Browsers decide whether a page may play sound before the visitor has
+ * touched it. Where sound is allowed she is heard at once. Where it is
+ * blocked she still talks visually (captions word by word, pulsing orb) with
+ * a "tap to hear me" cue, and switches to her voice on the first tap.
  */
 
 const OFF_KEY = 'tt-greeter-off';
@@ -21,24 +26,39 @@ const QUIET_DAYS = 3;
 
 const UI = {
   sub: { en: 'AI assistant · speaks English & বাংলা', bn: 'এআই অ্যাসিস্ট্যান্ট · বাংলা ও English বলে' },
-  start: { en: 'Hear what I can do for you', bn: 'আমি কী করতে পারি শুনুন' },
-  anywhere: { en: 'or tap anywhere on the page · 30 seconds', bn: 'অথবা পেজের যেকোনো জায়গায় ট্যাপ করুন · ৩০ সেকেন্ড' },
+  tapToHear: { en: 'Tap anywhere to hear me', bn: 'আমার কথা শুনতে যেকোনো জায়গায় ট্যাপ করুন' },
   skip: { en: 'Skip', bn: 'বাদ দিন' },
+  chat: { en: 'Chat with me', bn: 'আমার সাথে চ্যাট করুন' },
+  demo: { en: 'Live demo for my business', bn: 'আমার ব্যবসার লাইভ ডেমো' },
+  book: { en: 'Book a free consultation', bn: 'ফ্রি কনসালটেশন বুক করুন' },
+  speak: { en: 'Or just tell me', bn: 'অথবা মুখে বলুন' },
   mic: { en: 'Tap and say what you sell', bn: 'ট্যাপ করে বলুন কী বিক্রি করেন' },
   or: { en: 'or pick one', bn: 'অথবা একটা বেছে নিন' },
   type: { en: 'Or type it: “I sell cakes”', bn: 'অথবা লিখুন: “আমি কেক বিক্রি করি”' },
   listening: { en: 'Listening… try “I run a restaurant”', bn: 'শুনছি… বলুন “আমার একটা রেস্টুরেন্ট আছে”' },
+  listeningOpen: { en: 'Listening… try “book a consultation”', bn: 'শুনছি… বলুন “কনসালটেশন বুক করতে চাই”' },
   stop: { en: 'Stop', bn: 'থামুন' },
+  back: { en: 'Back', bn: 'পেছনে' },
   live: { en: 'Live demo running on the page', bn: 'পেজে লাইভ ডেমো চলছে' },
   wa: { en: 'Get this on my page, free demo', bn: 'আমার পেজে চাই, ফ্রি ডেমো' },
   again: { en: 'Try another business', bn: 'অন্য ব্যবসা দেখুন' },
   ask: { en: 'Ask Teria anything', bn: 'টেরিয়াকে কিছু জিজ্ঞেস করুন' },
+  day: { en: 'Day', bn: 'দিন' },
+  time: { en: 'Time (Dhaka)', bn: 'সময় (ঢাকা)' },
+  name: { en: 'Your name', bn: 'আপনার নাম' },
+  phone: { en: 'WhatsApp number', bn: 'হোয়াটসঅ্যাপ নম্বর' },
+  bookBtn: { en: 'Book my free consultation', bn: 'আমার ফ্রি কনসালটেশন বুক করুন' },
+  needAll: { en: 'Pick a day and time, and add your name and WhatsApp number.', bn: 'দিন ও সময় বেছে নিন, আর নাম ও হোয়াটসঅ্যাপ নম্বর দিন।' },
+  sending: { en: 'Booking…', bn: 'বুক করছি…' },
+  bookedAt: { en: (s) => `Booked for ${s} (Dhaka time).`, bn: (s) => `${s} (ঢাকা সময়) বুক হয়েছে।` },
   noBn: { en: 'This browser has no Bangla voice, so I’m showing the words. Choose EN to hear me.', bn: 'এই ব্রাউজারে বাংলা ভয়েস নেই, তাই লেখা দেখাচ্ছি। শুনতে চাইলে EN বেছে নিন।' },
   noVoice: { en: 'Voice isn’t available on this browser, so I’m showing the words.', bn: 'এই ব্রাউজারে ভয়েস নেই, তাই লেখা দেখাচ্ছি।' },
   mute: { en: 'Mute voice', bn: 'ভয়েস বন্ধ' },
   unmute: { en: 'Turn voice on', bn: 'ভয়েস চালু' },
   close: { en: 'Close Teria', bn: 'টেরিয়া বন্ধ করুন' },
 };
+
+const BOOK_WORDS = /(consult|appointment|meeting|book|schedule|call me|কনসালট|অ্যাপয়েন্টমেন্ট|মিটিং|বুক|কল)/i;
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -53,16 +73,18 @@ export function initGreeter() {
   const note = $('#g-note');
   const orb = $('#g-orb');
   const muteBtn = $('#g-mute');
+  const soundCue = $('#g-sound');
 
   let vlang = getLang();
   let muted = store.get(MUTE_KEY) === '1';
   let token = 0;
-  let state = 'intro';
-  let started = false;
+  let state = 'idle';
+  let activated = false; // the visitor has tapped or pressed a key
+  let blocked = false;   // the browser refused sound before that
   let lastType = null;
 
   /* ── Voice engine ─────────────────────────────── */
-  let server = null; // null = unknown, true/false after probe
+  let server = null;
   const probe = fetch('/api/tts?probe=1', { cache: 'no-store' })
     .then((r) => (server = r.ok))
     .catch(() => (server = false));
@@ -79,9 +101,12 @@ export function initGreeter() {
   };
   const prefetch = (ids) => probe.then(() => server && ids.forEach((id) => lineUrl(vlang, id).catch(() => {})));
 
-  let audio, actx, analyser, raf;
+  const audio = new Audio();
+  audio.preload = 'auto';
+  let actx, analyser, raf, sim;
   function unlockAudio() {
-    if (!audio) { audio = new Audio(); audio.preload = 'auto'; }
+    // Only inside a tap/key press: a context made earlier would start suspended
+    // and silence the element routed through it.
     try {
       if (!actx) {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -93,27 +118,39 @@ export function initGreeter() {
         analyser.connect(actx.destination);
       }
       actx.resume();
-    } catch { /* no analyser: orb uses its CSS pulse */ }
+    } catch { /* orb falls back to a simulated pulse */ }
     try { speechSynthesis.getVoices(); } catch {}
   }
 
   function level(on) {
     cancelAnimationFrame(raf);
+    clearInterval(sim);
     box.classList.toggle('is-speaking', on);
-    if (!on || !analyser) { orb.style.setProperty('--level', on ? 0.5 : 0); return; }
-    const buf = new Uint8Array(analyser.frequencyBinCount);
-    const tick = () => {
-      analyser.getByteTimeDomainData(buf);
-      let sum = 0;
-      for (const v of buf) sum += (v - 128) ** 2;
-      orb.style.setProperty('--level', Math.min(1, Math.sqrt(sum / buf.length) / 30).toFixed(3));
-      raf = requestAnimationFrame(tick);
-    };
-    tick();
+    if (!on) { orb.style.setProperty('--level', 0); return; }
+    if (analyser && actx?.state === 'running' && !audio.paused) {
+      const buf = new Uint8Array(analyser.frequencyBinCount);
+      const tick = () => {
+        analyser.getByteTimeDomainData(buf);
+        let sum = 0;
+        for (const v of buf) sum += (v - 128) ** 2;
+        orb.style.setProperty('--level', Math.min(1, Math.sqrt(sum / buf.length) / 30).toFixed(3));
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
+    } else {
+      // Device voice or silent captions: a lively simulated level
+      sim = setInterval(() => orb.style.setProperty('--level', (0.25 + Math.random() * 0.6).toFixed(2)), 110);
+    }
   }
 
-  function voices() { try { return speechSynthesis.getVoices(); } catch { return []; } }
-  function pickVoice(lang) {
+  async function voices() {
+    let v = [];
+    try { v = speechSynthesis.getVoices(); } catch { return []; }
+    if (v.length) return v;
+    await Promise.race([new Promise((r) => speechSynthesis.addEventListener('voiceschanged', r, { once: true })), sleep(1000)]);
+    try { return speechSynthesis.getVoices(); } catch { return []; }
+  }
+  async function pickVoice(lang) {
     const want = lang === 'bn' ? /^bn/i : /^en/i;
     const score = (v) =>
       (/natural|neural|online|premium|enhanced|wavenet/i.test(v.name) ? 4 : 0) +
@@ -121,7 +158,7 @@ export function initGreeter() {
       (lang === 'bn' && /BD/i.test(v.lang) ? 1 : 0) +
       (lang === 'en' && /en[-_](GB|US|IN)/i.test(v.lang) ? 1 : 0) +
       (/female|zira|aria|jenny|samantha|nabanita|libby|sonia|tanishaa|swara/i.test(v.name) ? 1 : 0);
-    return voices().filter((v) => want.test(v.lang)).sort((a, b) => score(b) - score(a))[0] || null;
+    return (await voices()).filter((v) => want.test(v.lang)).sort((a, b) => score(b) - score(a))[0] || null;
   }
 
   function renderCaption(text) {
@@ -129,15 +166,60 @@ export function initGreeter() {
     caption.replaceChildren(...words.map((w, i) => h('span', { 'data-i': i }, `${w} `)));
     return words;
   }
-  function mark(i) {
-    $$('span', caption).forEach((s, j) => s.classList.toggle('on', j <= i));
-  }
-  const readTime = (text) => Math.min(7000, 1100 + text.length * 55);
+  function mark(i) { $$('span', caption).forEach((s, j) => s.classList.toggle('on', j <= i)); }
+  const readTime = (text) => Math.min(9000, 1100 + text.length * 52);
 
   function stopVoice() {
     try { speechSynthesis.cancel(); } catch {}
-    if (audio) { audio.pause(); audio.onended = null; }
+    audio.pause();
+    audio.onended = null;
     level(false);
+  }
+
+  function showCue(on) { soundCue.hidden = !on; }
+
+  /** Captions that "speak" without sound: word by word, orb pulsing. */
+  async function silentSay(text, words, my) {
+    level(true);
+    const per = readTime(text) / words.length;
+    for (let i = 0; i < words.length; i++) {
+      if (my !== token) return;
+      mark(i);
+      await sleep(per);
+    }
+    level(false);
+  }
+
+  function playServer(url, words) {
+    return new Promise((resolve) => {
+      audio.src = url;
+      audio.ontimeupdate = () => audio.duration && mark(Math.floor((audio.currentTime / audio.duration) * words.length));
+      audio.onended = () => { level(false); mark(words.length); resolve('done'); };
+      audio.onerror = () => resolve('error');
+      audio.play().then(() => level(true), (e) => resolve(e?.name === 'NotAllowedError' ? 'blocked' : 'error'));
+    });
+  }
+
+  function playDevice(text, voice, lang, words) {
+    return new Promise((resolve) => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = lang === 'bn' ? 0.95 : 1;
+      u.pitch = 1.05;
+      let started = false;
+      let offset = 0;
+      const starts = words.map((w) => { const s = offset; offset += w.length + 1; return s; });
+      u.onboundary = (e) => { if (e.charIndex != null) mark(starts.findLastIndex((s) => s <= e.charIndex)); };
+      u.onstart = () => { started = true; level(true); };
+      u.onend = () => { level(false); mark(words.length); resolve('done'); };
+      u.onerror = (e) => { level(false); resolve(!started && /not-allowed/.test(e.error) ? 'blocked' : 'done'); };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+      // Not started quickly and no tap yet: the browser is holding the sound back
+      setTimeout(() => { if (!started && !activated) { speechSynthesis.cancel(); resolve('blocked'); } }, 1200);
+      setTimeout(() => resolve('done'), readTime(text) + 8000); // engines that never fire onend
+    });
   }
 
   async function say(id) {
@@ -147,52 +229,39 @@ export function initGreeter() {
     if (!text) return;
     const words = renderCaption(text);
     note.hidden = true;
-    if (muted) { mark(words.length); await sleep(readTime(text)); return; }
+    if (muted) { mark(words.length); await sleep(readTime(text) * 0.6); return; }
+    if (blocked && !activated) { showCue(true); await silentSay(text, words, my); return; }
 
     await Promise.race([probe, sleep(1500)]);
     if (my !== token) return;
+    let result = 'error';
     if (server) {
       try {
         const url = await lineUrl(lang, id);
         if (my !== token) return;
-        await new Promise((resolve, reject) => {
-          audio.src = url;
-          audio.ontimeupdate = () => audio.duration && mark(Math.floor((audio.currentTime / audio.duration) * words.length));
-          audio.onended = () => { level(false); mark(words.length); resolve(); };
-          audio.onerror = reject;
-          audio.play().then(() => level(true), reject);
-        });
-        return;
-      } catch { /* fall back to the device voice */ }
+        result = await playServer(url, words);
+      } catch { result = 'error'; }
     }
     if (my !== token) return;
-    const voice = 'speechSynthesis' in window ? pickVoice(lang) : null;
-    if (!voice) {
-      note.textContent = t(lang === 'bn' && pickVoice('en') ? UI.noBn : UI.noVoice);
-      note.hidden = false;
-      mark(words.length);
-      await sleep(readTime(text));
-      return;
+    if (result === 'error') {
+      const voice = 'speechSynthesis' in window ? await pickVoice(lang) : null;
+      if (my !== token) return;
+      if (voice) result = await playDevice(text, voice, lang, words);
+      else {
+        note.textContent = t(lang === 'bn' && (await pickVoice('en')) ? UI.noBn : UI.noVoice);
+        note.hidden = false;
+        await silentSay(text, words, my);
+        return;
+      }
     }
-    await new Promise((resolve) => {
-      const u = new SpeechSynthesisUtterance(text);
-      u.voice = voice;
-      u.lang = voice.lang;
-      u.rate = lang === 'bn' ? 0.95 : 1;
-      u.pitch = 1.05;
-      let offset = 0;
-      const starts = words.map((w) => { const s = offset; offset += w.length + 1; return s; });
-      u.onboundary = (e) => { if (e.name === 'word' || e.charIndex != null) mark(starts.findLastIndex((s) => s <= e.charIndex)); };
-      u.onstart = () => level(true);
-      u.onend = u.onerror = () => { level(false); mark(words.length); resolve(); };
-      speechSynthesis.cancel();
-      speechSynthesis.speak(u);
-      // Some mobile engines never fire onend: don't hang
-      setTimeout(resolve, readTime(text) + 6000);
-    });
+    if (result === 'blocked') {
+      blocked = true;
+      showCue(true);
+      await silentSay(text, words, my);
+    }
   }
 
-  /* ── Stages ─────────────────────────────────── */
+  /* ── UI helpers ─────────────────────────────── */
   const icon = (id) => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'i');
@@ -202,35 +271,45 @@ export function initGreeter() {
     svg.append(use);
     return svg;
   };
+  const SR = () => window.SpeechRecognition || window.webkitSpeechRecognition;
 
   function chips() {
     return h('div', { class: 'g-chips' }, ...Object.keys(VOICE_TYPES).map((k) =>
       h('button', { type: 'button', class: `chip${getIndustry() === k ? ' is-hint' : ''}`, onclick: () => choose(k, 'tap') }, t(S.types[k]))));
   }
 
+  let bookDay = null;
+  let bookDayLabel = '';
+  let bookSlot = null;
+  let bookSlotLabel = '';
+
   function stage(next) {
     state = next;
     box.dataset.state = next;
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (next === 'intro') {
-      stageEl.replaceChildren(
-        h('button', { type: 'button', class: 'btn btn-green full g-start', onclick: () => run() }, icon('i-play'), t(UI.start)),
-        h('p', { class: 'g-hint' }, t(UI.anywhere)));
-      caption.replaceChildren(h('span', { class: 'on' }, t({ en: "Hi! I'm Teria 👋 I can show you, out loud, how I'd answer your customers.", bn: 'হাই! আমি টেরিয়া 👋 আপনার কাস্টমারদের কীভাবে উত্তর দেব, মুখে বলে দেখাতে পারি।' })));
-    } else if (next === 'talk') {
-      stageEl.replaceChildren(h('button', { type: 'button', class: 'link g-skip', onclick: () => { token++; stopVoice(); ask(); } }, t(UI.skip)));
+    if (next === 'talk') {
+      stageEl.replaceChildren(h('button', { type: 'button', class: 'link g-skip', onclick: () => { token++; stopVoice(); menu(false); } }, t(UI.skip)));
+    } else if (next === 'menu') {
+      stageEl.replaceChildren(...[
+        h('div', { class: 'g-menu' },
+          h('button', { type: 'button', class: 'g-opt', onclick: () => openChat() }, icon('i-chat'), t(UI.chat)),
+          h('button', { type: 'button', class: 'g-opt', onclick: () => ask() }, icon('i-play'), t(UI.demo)),
+          h('button', { type: 'button', class: 'g-opt is-primary', onclick: () => book() }, icon('i-cal'), t(UI.book))),
+        SR() ? h('button', { type: 'button', class: 'link g-speak', onclick: () => listen('open') }, icon('i-mic'), t(UI.speak)) : null,
+      ].filter(Boolean));
     } else if (next === 'ask') {
       const input = h('input', { class: 'g-type', placeholder: t(UI.type), maxlength: 60, 'aria-label': t(UI.type) });
       const form = h('form', { onsubmit: (e) => { e.preventDefault(); const v = input.value.trim(); if (v) choose(typeFromSpeech(v) || 'store', 'typed'); } }, input);
-      stageEl.replaceChildren(
-        SR ? h('button', { type: 'button', class: 'btn btn-green full g-mic', onclick: listen }, icon('i-mic'), t(UI.mic)) : null,
-        SR ? h('p', { class: 'g-hint' }, t(UI.or)) : null,
+      stageEl.replaceChildren(...[
+        SR() ? h('button', { type: 'button', class: 'btn btn-green full g-mic', onclick: () => listen('business') }, icon('i-mic'), t(UI.mic)) : null,
+        SR() ? h('p', { class: 'g-hint' }, t(UI.or)) : null,
         chips(),
-        form);
-    } else if (next === 'listening') {
+        form,
+        h('button', { type: 'button', class: 'link g-skip', onclick: () => menu(false) }, t(UI.back)),
+      ].filter(Boolean));
+    } else if (next === 'listening' || next === 'listening-open') {
       stageEl.replaceChildren(
-        h('div', { class: 'g-listening' }, h('span', { class: 'g-dot' }), h('span', { id: 'g-heard' }, t(UI.listening))),
-        h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => { rec?.abort(); ask(false); } }, t(UI.stop)));
+        h('div', { class: 'g-listening' }, h('span', { class: 'g-dot' }), h('span', { id: 'g-heard' }, t(next === 'listening' ? UI.listening : UI.listeningOpen))),
+        h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => { rec?.abort(); if (next === 'listening') ask(false); else menu(false); } }, t(UI.stop)));
     } else if (next === 'demo') {
       stageEl.replaceChildren(h('p', { class: 'g-live' }, h('span', { class: 'g-dot' }), t(UI.live)));
     } else if (next === 'done') {
@@ -238,9 +317,76 @@ export function initGreeter() {
       stageEl.replaceChildren(
         h('a', { class: 'btn btn-green full', href: waLink(`BOT — ${VOICE_TYPES[type].en} (from Teria voice demo)`), target: '_blank', rel: 'noopener', 'data-track': 'whatsapp_click', 'data-where': 'voice' }, icon('i-wa'), t(UI.wa)),
         h('div', { class: 'g-row' },
+          h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => book() }, t(UI.book)),
           h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => ask() }, t(UI.again)),
-          h('button', { type: 'button', class: 'btn btn-ghost btn-sm', 'data-open': 'chat', onclick: () => { hide(false); } }, t(UI.ask))));
+          h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => openChat() }, t(UI.ask))));
+    } else if (next === 'book') {
+      renderBooking();
+    } else if (next === 'booked') {
+      stageEl.replaceChildren(
+        h('p', { class: 'g-booked' }, icon('i-check'), t(UI.bookedAt, bookDayLabel ? `${bookDayLabel}, ${bookSlotLabel || bookSlot}` : '')),
+        h('div', { class: 'g-row' },
+          h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => ask() }, t(UI.demo)),
+          h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => openChat() }, t(UI.chat))));
     }
+  }
+
+  function renderBooking() {
+    const days = dhakaDays(3);
+    const fmt = new Intl.DateTimeFormat(vlang === 'bn' ? 'bn-BD' : 'en-GB', { timeZone: 'Asia/Dhaka', weekday: 'short', day: 'numeric', month: 'short' });
+    const todayKey = days.find((d) => d.offset === 0)?.key;
+    const nowH = dhakaNow().hour;
+    const label = (d) => (d.offset === 0 ? t(S.today) : d.offset === 1 ? t(S.tomorrow) : fmt.format(d.date));
+    const status = h('p', { class: 'g-status', role: 'status' });
+    const prev = stageEl.querySelector('.g-book');
+    const name = h('input', { name: 'name', placeholder: t(UI.name), autocomplete: 'name', maxlength: 60, 'aria-label': t(UI.name) });
+    const phone = h('input', { name: 'phone', type: 'tel', inputmode: 'tel', placeholder: t(UI.phone), autocomplete: 'tel', maxlength: 20, 'aria-label': t(UI.phone) });
+    if (prev) { name.value = prev.querySelector('[name=name]').value; phone.value = prev.querySelector('[name=phone]').value; }
+    const trap = h('input', { name: 'company', class: 'hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
+    const pills = (items, group, current, onPick, disabledFn = () => false) =>
+      h('div', { class: 'g-pills', role: 'radiogroup', 'aria-label': group },
+        ...items.map(([value, text]) => h('label', { class: 'pill pill-dark' },
+          h('input', { type: 'radio', name: `g-${group}`, value, checked: value === current, disabled: disabledFn(value), onchange: () => onPick(value) }),
+          h('span', {}, text))));
+    const slotLabel = (s) => {
+      const [hh, mm] = s.split(':').map(Number);
+      return new Intl.DateTimeFormat(vlang === 'bn' ? 'bn-BD' : 'en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(Date.UTC(2020, 0, 1, hh, mm));
+    };
+    const past = (s) => bookDay === todayKey && Number(s.split(':')[0]) <= nowH;
+    if (bookSlot && past(bookSlot)) bookSlot = null;
+
+    const form = h('form', {
+      class: 'g-book', novalidate: true,
+      onsubmit: async (e) => {
+        e.preventDefault();
+        if (trap.value) return;
+        const p = cleanPhone(phone.value);
+        if (!bookDay || !bookSlot || !name.value.trim() || !p) { status.textContent = t(UI.needAll); status.classList.add('is-error'); return; }
+        status.classList.remove('is-error');
+        status.textContent = t(UI.sending);
+        const ind = getIndustry();
+        const ok = await submitLead({
+          name: name.value.trim(), phone: p,
+          business: ind ? `${S.types[ind].en} (via Teria)` : 'Consultation via Teria',
+          plan: 'unsure', reach: 'call', callSlot: `${bookDay} ${bookSlot} (Dhaka)`, source: 'teria-consultation', industry: ind || '',
+        });
+        if (!ok) { status.textContent = t(S.formFail); return; }
+        track('call_booked', { where: 'teria' });
+        ++token;
+        stage('booked');
+        await say('booked');
+      },
+    },
+      h('p', { class: 'g-label' }, t(UI.day)),
+      pills(days.map((d) => [d.key, label(d)]), 'day', bookDay, (v) => { bookDay = v; bookDayLabel = fmt.format(days.find((d) => d.key === v).date); renderBooking(); }),
+      h('p', { class: 'g-label' }, t(UI.time)),
+      pills(config.callSlots.map((s) => [s, slotLabel(s)]), 'slot', bookSlot, (v) => { bookSlot = v; bookSlotLabel = slotLabel(v); }, past),
+      h('div', { class: 'g-fields' }, name, phone),
+      trap,
+      h('button', { type: 'submit', class: 'btn btn-green full' }, icon('i-cal'), t(UI.bookBtn)),
+      status,
+      h('button', { type: 'button', class: 'link g-skip', onclick: () => menu(false) }, t(UI.back)));
+    stageEl.replaceChildren(form);
   }
 
   /* ── Flow ─────────────────────────────────── */
@@ -253,57 +399,84 @@ export function initGreeter() {
   }
 
   async function run() {
-    unlockAudio();
-    started = true;
     const my = ++token;
     stopVoice();
-    track('voice_start', { lang: vlang });
+    track('voice_start', { lang: vlang, audible: !blocked || activated });
     stage('talk');
     await say(`hello_${dayPart()}`);
     if (my !== token) return;
-    await say('intro');
+    await say('open');
     if (my !== token) return;
-    ask();
+    menu(false);
+  }
+
+  async function menu(speak = true) {
+    const my = ++token;
+    stopVoice();
+    stage('menu');
+    if (speak) { await say('open'); return; }
+    if (my !== token) return;
+    renderCaption(LINES[vlang].open);
+    mark(1e9);
   }
 
   async function ask(speak = true) {
-    const my = ++token;
+    ++token;
     stopVoice();
     stage('ask');
     if (speak) await say('ask');
-    if (my !== token) return;
+  }
+
+  async function book() {
+    ++token;
+    stopVoice();
+    track('voice_book_open');
+    stage('book');
+    await say('book');
+  }
+
+  function openChat(text = '') {
+    token++;
+    stopVoice();
+    track('voice_to_chat');
+    document.dispatchEvent(new CustomEvent('tt:chat-ask', { detail: { text } }));
+    hide(false);
   }
 
   let rec = null;
-  function listen() {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) return;
+  function listen(mode) {
+    const R = SR();
+    if (!R) return;
     token++;
     stopVoice();
-    unlockAudio();
-    rec = new SR();
+    rec = new R();
     rec.lang = vlang === 'bn' ? 'bn-BD' : 'en-US';
     rec.interimResults = true;
     rec.maxAlternatives = 3;
     let heard = '';
     let chosen = false;
-    stage('listening');
+    stage(mode === 'open' ? 'listening-open' : 'listening');
+    const decide = (all, final) => {
+      if (mode === 'open' && BOOK_WORDS.test(all)) { chosen = true; rec.stop(); book(); return; }
+      const type = typeFromSpeech(all);
+      if (type) { chosen = true; rec.stop(); choose(type, 'voice'); return; }
+      if (final && mode === 'open' && heard.trim()) { chosen = true; rec.stop(); openChat(heard.trim()); }
+    };
     rec.onresult = (e) => {
       const all = [...e.results].flatMap((r) => [...r].map((a) => a.transcript)).join(' ');
       heard = [...e.results].map((r) => r[0].transcript).join(' ');
       const el = $('#g-heard');
       if (el) el.textContent = `“${heard}”`;
-      const type = typeFromSpeech(all);
-      if (type && !chosen) { chosen = true; rec.stop(); choose(type, 'voice'); }
+      if (!chosen) decide(all, e.results[e.results.length - 1].isFinal);
     };
     rec.onerror = () => {};
     rec.onend = () => {
       if (chosen) return;
-      if (heard.trim()) { chosen = true; choose('store', 'voice'); return; }
-      stage('ask');
-      say('notheard');
+      if (heard.trim()) { chosen = true; if (mode === 'open') openChat(heard.trim()); else choose('store', 'voice'); return; }
+      if (mode === 'open') menu(false);
+      else { stage('ask'); say('notheard'); }
     };
-    try { rec.start(); } catch { stage('ask'); }
+    try { rec.start(); } catch { if (mode === 'open') menu(false); else stage('ask'); }
   }
 
   function waitFor(evt, ms) {
@@ -315,8 +488,6 @@ export function initGreeter() {
   }
 
   async function choose(type, via) {
-    unlockAudio();
-    started = true;
     lastType = type;
     const my = ++token;
     stopVoice();
@@ -328,7 +499,6 @@ export function initGreeter() {
     await sleep(700);
     if (my !== token) return;
     if (matchMedia('(max-width: 1000px)').matches) {
-      // Phones: bring the chat itself into view, below the docked Teria card
       const chat = $('#b-chat');
       if (chat) window.scrollTo({ top: chat.getBoundingClientRect().top + scrollY - (box.offsetHeight + 24), behavior: 'smooth' });
     } else {
@@ -351,12 +521,12 @@ export function initGreeter() {
     box.hidden = false;
     document.body.classList.add('greeter-open');
     requestAnimationFrame(() => box.classList.add('is-in'));
-    prefetch([`hello_${dayPart()}`, 'intro', 'ask']);
   }
   function hide(remember = true) {
     token++;
     stopVoice();
     try { rec?.abort(); } catch {}
+    showCue(false);
     box.classList.remove('is-in', 'is-docked');
     document.body.classList.remove('greeter-open');
     setTimeout(() => (box.hidden = true), 250);
@@ -369,7 +539,7 @@ export function initGreeter() {
     muteBtn.setAttribute('aria-pressed', String(m));
     muteBtn.setAttribute('aria-label', t(m ? UI.unmute : UI.mute));
     muteBtn.replaceChildren(icon(m ? 'i-mute' : 'i-vol'));
-    if (m) stopVoice();
+    if (m) { stopVoice(); showCue(false); }
   }
 
   function setVlang(l) {
@@ -377,44 +547,71 @@ export function initGreeter() {
     $$('[data-vlang]', box).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vlang === l)));
   }
 
+  function replayCurrent(force = false) {
+    if (state === 'talk' || state === 'idle') run();
+    else if (state === 'menu') menu(true);
+    else if (state === 'ask' && force) ask();
+    else if (state === 'book' && force) book();
+    else if (state === 'done' && force) say('done');
+  }
+
   $('#g-close').addEventListener('click', (e) => { e.stopPropagation(); hide(true); track('voice_close', { state }); });
   muteBtn.addEventListener('click', (e) => { e.stopPropagation(); setMute(!muted); });
+  soundCue.addEventListener('click', (e) => { e.stopPropagation(); activate(); if (muted) setMute(false); replayCurrent(); });
   $$('[data-vlang]', box).forEach((b) => b.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (b.dataset.vlang === vlang && started) return;
+    if (b.dataset.vlang === vlang) return;
     setVlang(b.dataset.vlang);
-    if (state === 'intro' || state === 'talk') run();
-    else if (state === 'ask') ask();
-    else if (state === 'done') say('done');
+    replayCurrent(true);
   }));
 
   // Re-open from anywhere: [data-open="voice"]
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-open="voice"]')) return;
     e.preventDefault();
+    activate();
     show();
     run();
   });
 
-  // First tap or key press anywhere starts her talking (browsers need it).
+  // The first tap or key press unlocks sound. If she was talking silently,
+  // she says it again out loud.
+  function activate() {
+    if (activated) return;
+    activated = true;
+    unlockAudio();
+    showCue(false);
+  }
   const firstTouch = (e) => {
-    if (box.hidden || started || state !== 'intro') return;
-    if (e.target.closest?.('#g-close, #g-mute, [data-vlang], #chat-panel, #chat-fab, input, select, textarea')) return;
+    if (activated) return;
     if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'Tab')) return;
-    run();
+    const wasBlocked = blocked;
+    activate();
+    if (box.hidden || muted) return;
+    // Taps on her own buttons start their own (now audible) step
+    if (e.target.closest?.('#greeter')) return;
+    if (wasBlocked) replayCurrent();
   };
   ['pointerup', 'keydown'].forEach((ev) => document.addEventListener(ev, firstTouch, { capture: true }));
   box.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(true); });
 
-  onLang((l) => { if (!started) { setVlang(l); stage(state); } $('#g-sub').textContent = t(UI.sub); $('#g-close').setAttribute('aria-label', t(UI.close)); });
+  onLang((l) => {
+    $('#g-sub').textContent = t(UI.sub);
+    $('#g-close').setAttribute('aria-label', t(UI.close));
+    soundCue.querySelector('span').textContent = t(UI.tapToHear);
+    if (l !== vlang) { setVlang(l); if (state !== 'idle') replayCurrent(true); }
+  });
 
-  // Start
+  // Start: appear and talk straight away
   setVlang(vlang);
   setMute(muted);
   $('#g-sub').textContent = t(UI.sub);
-  stage('intro');
+  soundCue.querySelector('span').textContent = t(UI.tapToHear);
   const off = Number(store.get(OFF_KEY) || 0);
   const quiet = Date.now() - off < QUIET_DAYS * 864e5;
   const forced = new URLSearchParams(location.search).has('teria');
-  if (!quiet || forced) setTimeout(show, matchMedia('(max-width: 640px)').matches ? 2200 : 1400);
+  if (!quiet || forced) {
+    prefetch([`hello_${dayPart()}`, 'open']);
+    setTimeout(() => { show(); run(); }, matchMedia('(max-width: 640px)').matches ? 1500 : 1000);
+  }
 }

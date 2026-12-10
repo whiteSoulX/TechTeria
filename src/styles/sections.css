@@ -368,7 +368,7 @@ input[type=range] { width: 100%; accent-color: var(--green); height: 28px; }
 .orb span { position: absolute; inset: 6px; border-radius: 50%; border: 2px solid rgba(61, 220, 132, 0.35); transform: scale(calc(1 + var(--level) * 0.55)); opacity: calc(0.2 + var(--level)); transition: transform 0.1s linear, opacity 0.1s linear; }
 .orb span:nth-child(2) { transform: scale(calc(1 + var(--level) * 0.85)); opacity: calc(var(--level) * 0.7); }
 .orb span:nth-child(3) { transform: scale(calc(1 + var(--level) * 1.15)); opacity: calc(var(--level) * 0.4); }
-.greeter[data-state="intro"] .orb span:first-child { animation: breathe 2.4s ease-in-out infinite; }
+.greeter[data-state="menu"] .orb span:first-child, .greeter[data-state="ask"] .orb span:first-child, .greeter[data-state="book"] .orb span:first-child { animation: breathe 2.4s ease-in-out infinite; }
 .greeter.is-speaking .orb:not([style*="--level: 0."]) b { animation: talk 0.5s ease-in-out infinite alternate; }
 @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.25; } 50% { transform: scale(1.35); opacity: 0.6; } }
 @keyframes talk { from { filter: brightness(1); } to { filter: brightness(1.15); } }
@@ -394,10 +394,43 @@ input[type=range] { width: 100%; accent-color: var(--green); height: 28px; }
 .greeter.is-docked .g-caption { font-size: 1rem; min-height: 0; }
 .greeter-open .chat-fab { opacity: 0; pointer-events: none; }
 
+/* Sound cue: shown when the browser held back her voice until a tap */
+.g-sound { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.7rem; padding: 0.45em 0.9em 0.45em 0.7em; border: 0; border-radius: 999px; background: var(--green); color: var(--green-ink); font-weight: 800; font-size: 0.88rem; cursor: pointer; box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.55); animation: cue 1.6s ease-out infinite; }
+.g-sound .i { width: 1.1em; height: 1.1em; }
+@keyframes cue { 0% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.55); } 100% { box-shadow: 0 0 0 14px rgba(61, 220, 132, 0); } }
+
+/* Menu: chat · live demo · book a consultation */
+.g-menu { display: grid; gap: 0.45rem; }
+.g-opt { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 48px; padding: 0.6em 0.9em; border-radius: 12px; border: 1.5px solid var(--line); background: var(--night); color: var(--text); font-weight: 700; font-size: 0.97rem; text-align: left; cursor: pointer; transition: border-color 0.15s, background-color 0.15s, transform 0.15s; }
+.g-opt .i { color: var(--green); width: 1.25em; height: 1.25em; }
+.g-opt:hover { border-color: var(--green); transform: translateX(2px); }
+.g-opt.is-primary { background: var(--green); color: var(--green-ink); border-color: var(--green); }
+.g-opt.is-primary .i { color: var(--green-ink); }
+.g-opt.is-primary:hover { background: #5be59a; }
+.g-speak { display: inline-flex; align-items: center; gap: 0.4rem; justify-self: center; color: var(--muted); font-size: 0.88rem; }
+
+/* In-greeter consultation booking */
+.g-book { display: grid; gap: 0.5rem; }
+.g-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-top: 0.15rem; }
+.g-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.pill-dark span { background: var(--night); border-color: var(--line); color: var(--text); padding: 0.4em 0.8em; font-size: 0.86rem; }
+.pill-dark input:checked + span { background: var(--green); border-color: var(--green); color: var(--green-ink); }
+.pill-dark input:disabled + span { opacity: 0.35; text-decoration: line-through; cursor: not-allowed; }
+.pill-dark input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
+.g-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.25rem; }
+.g-fields input { min-height: 42px !important; font-size: 0.92rem; }
+.g-status { font-size: 0.85rem; font-weight: 600; min-height: 1.2em; }
+.g-status.is-error { color: #ff8a80; }
+.g-booked { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--green); }
+.g-booked .i { width: 1.3em; height: 1.3em; }
+
 @media (max-width: 640px) {
   .greeter { left: 0.5rem; right: 0.5rem; bottom: 0.5rem; width: auto; padding: 0.85rem 0.9rem 1rem; border-radius: 20px; }
   .greeter-open .actionbar { transform: translateY(110%) !important; }
   .g-caption { font-size: 1.05rem; min-height: 2.6em; }
+  .greeter[data-state="book"] .g-caption { font-size: 0.95rem; min-height: 0; }
+  .g-fields { grid-template-columns: minmax(0, 1fr); }
+  .greeter { max-height: calc(100dvh - 1rem); overflow-y: auto; }
   .greeter.is-docked { bottom: auto; top: calc(env(safe-area-inset-top) + 0.5rem); }
   .greeter.is-docked .g-caption { font-size: 0.92rem; }
   .greeter.is-docked .g-stage { margin-top: 0.4rem; }
@@ -521,3 +554,30 @@ a.social:hover { border-color: var(--ink); background: var(--paper); }
   .pcard:hover, .tcard:hover { transform: none; }
   .pcard:hover .pcard-portrait img, .pcard:hover .portrait-art { transform: none; }
 }
+
+/* ───────────────────────── Client workflows ───────────────────────── */
+.wf { margin-bottom: 2rem; }
+.wf-h { font-size: 1.3rem; }
+.wf-sub { color: var(--ink-muted); margin: 0.35rem 0 1.1rem; }
+.wf-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; }
+.wf-card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem 1.05rem 1rem; background: #fffaf0; border: 1px solid var(--paper-line); border-radius: 16px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.wf-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-paper); }
+.wf-top { display: flex; align-items: center; gap: 0.55rem; }
+.wf-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--ink); color: var(--green); flex: none; }
+.wf-icon .i { width: 18px; height: 18px; }
+.wf-ind { font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); }
+.wf-card h4 { margin: 0; font-family: var(--display); font-size: 1.05rem; line-height: 1.25; }
+.wf-steps { list-style: none; counter-reset: wf; margin: 0; padding: 0; display: grid; gap: 0.45rem; flex: 1; align-content: start; }
+.wf-steps li { counter-increment: wf; position: relative; padding-left: 1.75rem; font-size: 0.87rem; color: var(--ink-muted); line-height: 1.4; }
+.wf-steps li::before { content: counter(wf); position: absolute; left: 0; top: 0.05rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 1.5px solid var(--stamp); color: var(--stamp); font-size: 0.7rem; font-weight: 800; display: grid; place-items: center; }
+.wf-watch { display: inline-flex; align-items: center; gap: 0.4rem; align-self: flex-start; margin-top: 0.25rem; padding: 0.4em 0.8em; border-radius: 9px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+.wf-watch:hover { background: var(--ink); color: var(--paper); }
+.wf-watch .i { width: 0.9em; height: 0.9em; }
+.wf-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; padding: 0.9rem 1.1rem; border: 1.5px dashed var(--paper-line); border-radius: 14px; color: var(--ink-muted); font-size: 0.93rem; }
+.wf-note p { flex: 1 1 22rem; }
+.wf-note .review-write { margin-left: 0; }
+.portrait-initials { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(160deg, #1c2233, #2e3a5c); color: var(--paper); font-family: var(--display); font-weight: 800; font-size: 3rem; letter-spacing: 0.02em; }
+@media (max-width: 1100px) { .wf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .wf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .wf-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .wf-card:hover { transform: none; } }

@@ -18,7 +18,7 @@ export function styleOf(text) {
 const INTENTS = [
   ['thanks', /(thanks|thank you|thx|dhonnobad|ধন্যবাদ)/i],
   ['greet', /^(hi|hello|hey|salam|assalam|aslm|hlw|হাই|হ্যালো|সালাম|আসসালাম)/i],
-  ['order', /(order|kinbo|nibo|nite chai|buy|book|confirm|seat|appointment|অর্ডার|নিব|কিনব|নিতে চাই|বুক|সিট)/i],
+  ['order', /(order|kinbo|nibo|nite chai|buy|book|confirm|seat|appointment|reserve|reservation|অর্ডার|নিব|কিনব|নিতে চাই|বুক|সিট)/i],
   ['delivery', /(deliver|courier|shipping|charge|ডেলিভারি|কুরিয়ার|চার্জ)/i],
   ['price', /(price|prise|dam|daam|koto|rate|cost|how much|fee|fees|menu|list|দাম|কত|প্রাইস|ফি|মেনু)/i],
   ['size', /(size|\bxl\b|xxl|stock|available|ache\??$|সাইজ|স্টক|আছে)/i],
@@ -27,7 +27,7 @@ const INTENTS = [
   ['pay', /(bkash|nagad|payment|pay|cod|cash|বিকাশ|নগদ|পেমেন্ট)/i],
 ];
 
-const BOOKING_TYPES = new Set(['clinic', 'coaching', 'gym', 'salon', 'dental']);
+const BOOKING_TYPES = new Set(['clinic', 'coaching', 'gym', 'salon', 'dental', 'lawyer', 'cafe', 'buffet']);
 
 const T = {
   hello: {

@@ -1,29 +1,27 @@
 import { $, h, t, onLang, track } from '../lib/core.js';
-import { team, countries, samplesAllowed } from '../catalog.js';
-import { flag, placeholderPortrait, svgUse } from '../lib/people.js';
+import { team, countries, teamGroups, samplesAllowed } from '../catalog.js';
+import { flag, placeholderPortrait, svgUse, initials } from '../lib/people.js';
 
 /**
- * "Meet Our Global Team". Real people always show. Sample profiles show
- * only where samplesAllowed('team') says so, and always carry a visible
- * "Sample profile" stamp, an illustrated portrait and no links.
- * The section stays hidden while the founder (already shown above) would
- * be the only person in it.
+ * Team section. Real people always show. Demo profiles (`sample: true`) and
+ * unconfirmed entries (`pending: true`) show only where samplesAllowed('team')
+ * says so, each with a visible stamp. People are grouped by country when they
+ * are in more than one, otherwise by team (developers, business & operations).
  */
 const L = {
   title: { en: 'Meet Our Global Team', bn: 'আমাদের গ্লোবাল টিমের সাথে পরিচিত হোন' },
-  titleLocal: { en: 'Meet the team', bn: 'আমাদের টিম' },
+  titleLocal: { en: 'Meet the team', bn: 'আমাদের টিমের সাথে পরিচিত হোন' },
   lede: {
-    en: (list) => `The developers, designers and engineers behind every TechTeria project, working from ${list}.`,
-    bn: (list) => `TechTeria-র প্রতিটা প্রজেক্টের পেছনের ডেভেলপার, ডিজাইনার আর ইঞ্জিনিয়াররা, কাজ করছেন ${list} থেকে।`,
+    en: (list) => `The developers behind every TechTeria project, working from ${list}. You talk to the people who build your system.`,
+    bn: (list) => `TechTeria-র প্রতিটা প্রজেক্টের পেছনের ডেভেলপাররা, কাজ করছেন ${list} থেকে। যারা আপনার সিস্টেম বানায়, তাদের সাথেই কথা বলবেন।`,
   },
-  all: { en: 'All countries', bn: 'সব দেশ' },
+  all: { en: 'All', bn: 'সবাই' },
   note: {
-    en: 'Sample profiles show how this section will look. They are fictional and are not TechTeria employees; real team members will replace them.',
-    bn: 'নমুনা প্রোফাইলগুলো দেখায় এই অংশটা কেমন দেখাবে। এগুলো কাল্পনিক, TechTeria-র কর্মী নন; আসল টিম মেম্বাররা এদের জায়গা নেবেন।',
+    en: 'Profiles stamped “Demo profile” show how this section will look. They are fictional and are not TechTeria staff.',
+    bn: '“ডেমো প্রোফাইল” ছাপ দেওয়া প্রোফাইলগুলো শুধু দেখায় এই অংশ কেমন দেখাবে। এগুলো কাল্পনিক, TechTeria-র কর্মী নন।',
   },
-  sample: { en: 'Sample profile', bn: 'নমুনা প্রোফাইল' },
-  linkedinMissing: { en: 'LinkedIn URL', bn: 'LinkedIn URL' },
-  githubMissing: { en: 'GitHub URL', bn: 'GitHub URL' },
+  sample: { en: 'Demo profile', bn: 'ডেমো প্রোফাইল' },
+  pending: { en: 'Name to confirm', bn: 'নাম নিশ্চিত করতে হবে' },
   and: { en: 'and', bn: 'ও' },
 };
 
@@ -32,29 +30,32 @@ function joinList(items) {
   return `${items.slice(0, -1).join(', ')} ${t(L.and)} ${items[items.length - 1]}`;
 }
 
-function socialLink(label, url, sample) {
-  if (url) {
-    return h('a', { class: 'social', href: url, target: '_blank', rel: 'noopener', 'aria-label': label }, svgUse('i-link', 'i'), label);
-  }
-  // Samples show where the link will go; real profiles just leave it out.
-  return sample ? h('span', { class: 'social is-empty', title: 'Add the URL in src/catalog.js' }, label) : null;
+const isPreviewOnly = (m) => m.sample || m.pending;
+
+function socialLink(label, url, showEmpty) {
+  if (url) return h('a', { class: 'social', href: url, target: '_blank', rel: 'noopener', 'aria-label': `${label}` }, svgUse('i-link', 'i'), label);
+  return showEmpty ? h('span', { class: 'social is-empty', title: 'Add the URL in src/catalog.js' }, label) : null;
+}
+
+function portrait(m) {
+  if (m.photo && !m.sample) return h('img', { src: m.photo, alt: `${m.name}, ${t(m.title)}`, width: 400, height: 500, loading: 'lazy' });
+  if (m.sample) return placeholderPortrait(m.country);
+  // Real person, photo still to come: initials on a soft tint
+  return h('div', { class: 'portrait-initials', 'aria-hidden': 'true' }, initials(m.name));
 }
 
 function card(m) {
   const where = [t(m.location), t(countries[m.country])].filter(Boolean).join(', ');
-  return h('article', { class: `pcard${m.sample ? ' is-sample' : ''}` },
-    h('div', { class: 'pcard-portrait' },
-      m.photo && !m.sample
-        ? h('img', { src: m.photo, alt: `${m.name}, ${t(m.title)}`, width: 400, height: 500, loading: 'lazy' })
-        : placeholderPortrait(m.country),
-      m.sample ? h('span', { class: 'pcard-stamp' }, t(L.sample)) : null),
+  const stamp = m.sample ? t(L.sample) : m.pending ? t(L.pending) : '';
+  return h('article', { class: `pcard${isPreviewOnly(m) ? ' is-sample' : ''}` },
+    h('div', { class: 'pcard-portrait' }, portrait(m), stamp ? h('span', { class: 'pcard-stamp' }, stamp) : null),
     h('div', { class: 'pcard-body' },
       h('h4', {}, m.name),
       h('p', { class: 'pcard-title' }, t(m.title)),
       h('p', { class: 'pcard-where' }, flag(m.country), where),
       h('div', { class: 'pcard-social' },
-        socialLink('LinkedIn', m.linkedin, m.sample),
-        socialLink('GitHub', m.github, m.sample))));
+        socialLink('LinkedIn', m.linkedin, isPreviewOnly(m)),
+        socialLink('GitHub', m.github, isPreviewOnly(m)))));
 }
 
 export function initTeam() {
@@ -65,37 +66,37 @@ export function initTeam() {
   const note = $('#team-note');
   let filter = 'all';
 
-  const people = team.filter((m) => !m.sample || samplesAllowed('team'));
-  const realOthers = team.filter((m) => !m.sample && m.name !== 'Prisom Halder');
-  const showSection = realOthers.length > 0 || people.some((m) => m.sample);
-  section.hidden = !showSection;
-  if (!showSection) return;
+  const preview = samplesAllowed('team');
+  const people = team.filter((m) => !isPreviewOnly(m) || preview);
+  const realOthers = team.filter((m) => !isPreviewOnly(m) && m.name !== 'Prisom Halder');
+  section.hidden = !(realOthers.length || people.some(isPreviewOnly));
+  if (section.hidden) return;
 
-  const order = Object.keys(countries).filter((c) => people.some((m) => m.country === c));
-  const realCountries = new Set(team.filter((m) => !m.sample).map((m) => m.country));
-  const shownSamples = people.some((m) => m.sample);
+  const countryOrder = Object.keys(countries).filter((c) => people.some((m) => m.country === c));
+  const byCountry = countryOrder.length > 1;
+  const keyOf = (m) => (byCountry ? m.country : m.group || 'dev');
+  const order = byCountry ? countryOrder : Object.keys(teamGroups).filter((g) => people.some((m) => (m.group || 'dev') === g));
+  const labelOf = (k) => (byCountry ? t(countries[k]) : t(teamGroups[k]));
+  const realCountries = new Set(team.filter((m) => !isPreviewOnly(m)).map((m) => m.country));
 
   function render() {
-    // Heading: "global" only when people really are in more than one country
-    // (or while the labelled samples are on show).
-    const global = shownSamples || realCountries.size > 1;
-    $('#team-title').textContent = t(global ? L.title : L.titleLocal);
-    $('#team-lede').textContent = t(L.lede, joinList(order.map((c) => t(countries[c].inText || countries[c]))));
-    note.hidden = !shownSamples;
+    $('#team-title').textContent = t(realCountries.size > 1 ? L.title : L.titleLocal);
+    $('#team-lede').textContent = t(L.lede, joinList([...realCountries].map((c) => t(countries[c].inText || countries[c]))));
+    note.hidden = !people.some((m) => m.sample);
     note.textContent = t(L.note);
 
     tabs.hidden = order.length < 2;
     tabs.replaceChildren(
-      ...[['all', t(L.all), people.length], ...order.map((c) => [c, t(countries[c]), people.filter((m) => m.country === c).length])]
+      ...[['all', t(L.all), people.length], ...order.map((k) => [k, labelOf(k), people.filter((m) => keyOf(m) === k).length])]
         .map(([id, label, n]) => h('button', {
           type: 'button', role: 'tab', 'aria-selected': String(filter === id), class: 'ctab',
-          onclick: () => { filter = id; render(); track('team_filter', { country: id }); },
-        }, id !== 'all' ? flag(id) : null, label, h('span', { class: 'ctab-n' }, String(n)))));
+          onclick: () => { filter = id; render(); track('team_filter', { group: id }); },
+        }, byCountry && id !== 'all' ? flag(id) : null, label, h('span', { class: 'ctab-n' }, String(n)))));
 
-    const groups = (filter === 'all' ? order : [filter]).map((c) => [c, people.filter((m) => m.country === c)]);
-    grid.replaceChildren(...groups.map(([c, list]) =>
+    const groups = (filter === 'all' ? order : [filter]).map((k) => [k, people.filter((m) => keyOf(m) === k)]);
+    grid.replaceChildren(...groups.map(([k, list]) =>
       h('div', { class: 'tgroup' },
-        h('h3', { class: 'tgroup-h' }, flag(c), t(countries[c])),
+        h('h3', { class: 'tgroup-h' }, byCountry ? flag(k) : null, labelOf(k)),
         h('div', { class: 'tgrid' }, ...list.map(card)))));
   }
 
