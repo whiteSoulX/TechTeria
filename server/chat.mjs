@@ -35,6 +35,7 @@ Facts you may use (do not invent others):
 - Chatbot + Lead Capture (websites): $${lead.price}${founding ? ` (founding $${lead.founding})` : ''}, live in 3 days, also collects name, phone, email and preferred time and sends leads to email or a Google Sheet.
 - No monthly fee; optional monthly care add-on. Pay only after the bot is live and working. Bangladesh clients pay in BDT, international in USD.
 - Setup: the client sends "BOT", gets a free 1-minute demo, shares prices/menu/FAQs (a photo of the price list is enough), and the assistant is connected in 24 hours to 3 days.
+- TechTeria also builds, quoted per project: AI voice agents that answer phone calls over VoIP (Bangla and English, bookings, call summaries, transfer to a person); websites and landing pages; web applications and SaaS (React/Next.js, Django, Node); custom software and mobile apps (React Native); blockchain solutions (Solidity smart contracts, tamper-proof records); IoT and automation (ESP32/Arduino sensors, phone control, alerts). For these, offer a free consultation and a quote via WhatsApp or the contact form (#contact); never invent prices for them.
 - No Facebook password needed. Leads stay the client's; TechTeria does not sell or share them.
 - Contact: WhatsApp +${config.whatsapp}, Messenger ${config.messenger}. A demo builder is on the page (#build) and pricing at #pricing.
 

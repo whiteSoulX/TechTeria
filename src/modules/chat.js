@@ -32,8 +32,23 @@ function localReply(text) {
   };
   const found = Object.keys(types).find((k) => types[k].test(m));
 
-  if (/(person|human|prisom|call|talk|মানুষ|কথা বল|ফোন|প্রিজম)/i.test(m)) {
+  if (/(person|human|prisom|talk to|call me|speak to|মানুষ|কথা বল|প্রিজম)/i.test(m)) {
     return { text: L('Sure. Tap “Talk to a person on WhatsApp” below and Prisom will reply directly.', 'অবশ্যই। নিচের “হোয়াটসঅ্যাপে একজন মানুষের সাথে কথা বলুন” চাপুন, প্রিজম সরাসরি উত্তর দেবেন।') };
+  }
+  const svc = [
+    ['voice', /(voice|voip|ivr|phone calls?|call cent(er|re)|answer(ing)? calls|কল ধর|কল সেন্টার|ভয়েস)/i, 'AI voice agents that pick up your phone calls over VoIP, answer in Bangla or English, take bookings and pass the call to a person when needed', 'ভিওআইপিতে আপনার ফোন কল ধরে বাংলা বা ইংরেজিতে উত্তর দেয়, বুকিং নেয় আর দরকার হলে মানুষের কাছে কল দেয় এমন এআই ভয়েস এজেন্ট'],
+    ['blockchain', /(blockchain|smart contract|crypto|web3|token|ব্লকচেইন)/i, 'blockchain solutions: smart contracts and tamper-proof records for payments, certificates and supply chains', 'ব্লকচেইন সমাধান: পেমেন্ট, সার্টিফিকেট আর সাপ্লাই চেইনের জন্য স্মার্ট কন্ট্র্যাক্ট ও পরিবর্তন-অযোগ্য রেকর্ড'],
+    ['iot', /(iot|sensor|automation|smart home|arduino|esp32|আইওটি|সেন্সর|অটোমেশন)/i, 'IoT and automation: sensors, smart switches and live dashboards with phone alerts', 'আইওটি ও অটোমেশন: সেন্সর, স্মার্ট সুইচ আর ফোনে অ্যালার্টসহ লাইভ ড্যাশবোর্ড'],
+    ['software', /(software|\bapps?\b|mobile app|android|\bios\b|\bpos\b|inventory|\bcrm\b|সফটওয়্যার|অ্যাপ)/i, 'custom software and mobile apps: POS, inventory, CRM and booking tools', 'কাস্টম সফটওয়্যার ও মোবাইল অ্যাপ: POS, ইনভেন্টরি, CRM আর বুকিং টুল'],
+    ['webapp', /(web app|saas|dashboard|portal|ড্যাশবোর্ড|পোর্টাল)/i, 'web applications and SaaS with logins, payments and an admin panel', 'লগইন, পেমেন্ট আর অ্যাডমিন প্যানেলসহ ওয়েব অ্যাপ্লিকেশন ও SaaS'],
+  ].find(([, re]) => re.test(m));
+  if (svc) {
+    const sel = document.querySelector('#f-plan');
+    if (sel) sel.value = svc[0];
+    return {
+      text: L(`Yes, we build ${svc[2]}. These are quoted per project, so tell us what you need and Prisom will send a plan and a price. The first consultation is free.`, `হ্যাঁ, আমরা বানাই ${svc[3]}। এগুলোর দাম প্রজেক্ট অনুযায়ী, তাই কী দরকার বলুন, প্রিজম পরিকল্পনা আর দাম পাঠাবেন। প্রথম পরামর্শ ফ্রি।`),
+      action: { label: L('Get a quote', 'দাম জানতে চাই'), href: '#contact' },
+    };
   }
   if (/(website|site|wordpress|shopify|wix|ওয়েবসাইট|সাইট)/i.test(m)) {
     return {
@@ -78,7 +93,7 @@ function localReply(text) {
     };
   }
   return {
-    text: L('I can tell you about prices, how setup works, or load a demo for your business. What do you sell?', 'দাম, সেটআপ কীভাবে হয়, বা আপনার ব্যবসার জন্য একটা ডেমো লোড করে দিতে পারি। আপনি কী বিক্রি করেন?'),
+    text: L('I can tell you about prices, how setup works, or load a demo for your business. We also build voice agents, websites, apps, blockchain and IoT systems. What do you sell?', 'দাম, সেটআপ কীভাবে হয়, বা আপনার ব্যবসার জন্য একটা ডেমো লোড করে দিতে পারি। আপনি কী বিক্রি করেন?'),
   };
 }
 
