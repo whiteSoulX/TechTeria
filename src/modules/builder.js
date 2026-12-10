@@ -176,6 +176,16 @@ export function initBuilder() {
 
   loadPreset('clothing');
 
+  // Arriving from Teria on another page: /ai-assistant/?for=cafe&play=1
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('play')) {
+    const type = qs.get('for') || 'store';
+    setTimeout(() => {
+      $('#build')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.dispatchEvent(new CustomEvent('tt:play', { detail: { type } }));
+    }, 900);
+  }
+
   // Claim: put this bot on my page
   const claim = $('#b-claim-form');
   const status = $('#b-claim-status');

@@ -3,14 +3,17 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "TechTeria — AI chatbots and Facebook page auto-reply for small businesses in Bangladesh and worldwide.",
+  "description": "TechTeria \u2014 software and AI team in Dhaka: AI assistants, websites, web and mobile apps, blockchain and IoT.",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "pages": "node scripts/gen-pages.mjs",
+    "dev": "node scripts/gen-pages.mjs && vite",
+    "build": "node scripts/gen-pages.mjs && vite build",
     "preview": "vite preview",
     "netlify": "netlify dev"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",

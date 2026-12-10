@@ -1,12 +1,36 @@
 # TechTeria
 
-AI chatbots and Facebook page auto-reply for small businesses in Bangladesh and worldwide.
-Live site: https://techteria.netlify.app
+Software and AI team in Dhaka: AI assistants for small businesses, plus websites, web and mobile apps, blockchain and IoT for companies.
+Live site: https://techteria.vercel.app
 
-Built with Vite and plain JavaScript, hosted on Netlify with three small serverless functions.
+Built with Vite and plain JavaScript, hosted on Vercel (Netlify also works) with small serverless functions.
 English and Bangla, works on phones first.
 
-## What's on the page
+## Pages
+
+| Page | File | What it does |
+| --- | --- | --- |
+| Home | `index.html` | Two paths (AI assistant / build software), real numbers, services, live demo bot, ways to work, projects, industries, tools, process, team, client workflows, guides, FAQ, contact |
+| AI assistant | `ai-assistant/index.html` | Everything for the chatbot offer: demo builder, examples, savings calculator, pricing and packages, workflows, promises, FAQ |
+| Services | `services/index.html` | 12 services with what you get, tools and typical time; ways to work; hire dedicated developers |
+| Work | `work/index.html` + `work/<slug>/` | Project grid with filters and one page per project |
+| Cost estimate | `estimate/index.html` | Pick type + features → price range (BDT/USD) and timeline, sent with the request |
+| About | `about/index.html` | Story, how we work, team, careers form |
+| Contact | `contact/index.html` | Channels, hours, the form with call booking |
+| Blog | `blog/index.html` + `blog/<id>/` | Guides in English and Bangla |
+
+Shared header (with the Services mega menu), footer and Teria/chat live in `partials/` and are pulled in at build time (`<!--#include header.html -->`, see `vite.config.js`). Every `index.html` in the project becomes a page automatically.
+
+**Where the content lives**
+- Services, ways to work, projects, industries, tools: `src/data/site.js`
+- Estimator prices and weeks (CHECK: suggested numbers): `src/data/estimate.js`
+- Team, client workflows, testimonials: `src/catalog.js`
+- Guides: `src/blog.js`
+- Bangla for page text sits next to the English in each element's `data-bn="…"`; older text uses `src/i18n.js`.
+
+Project and guide pages are generated from the data by `scripts/gen-pages.mjs`, which also writes `public/sitemap.xml`. It runs on every `npm run build` and `npm run dev`; run `npm run pages` after editing projects or guides.
+
+## The AI assistant page
 
 **Teria, the voice greeter**: pops up on every new visit and starts talking on the visitor's first tap, in English or বাংলা. She greets them for the time of day in Dhaka, says what she does, and asks "what do you sell?". The visitor can answer by voice, tap or typing. The page then reacts: it scrolls to the demo bot, loads their business, and a customer chat plays out with an order slip while she narrates. Her orb pulses with her real voice. See docs/SETUP.md for natural voices.
 
@@ -32,7 +56,7 @@ English and Bangla, works on phones first.
 4. Referral program with WhatsApp/Facebook share and `?ref=` tracking
 5. Book a call slot picker
 6. Human handoff + live online status in chat
-7. Industry links: `/?for=restaurant`, `clinic`, `coaching`, `gym`, `salon`, `dental`, `store`, `clothing` tailor the hero, examples, demo bot and form. Use them in ads and posts.
+7. Industry links: `/ai-assistant/?for=restaurant`, `clinic`, `coaching`, `gym`, `salon`, `dental`, `store`, `clothing` tailor the hero, examples, demo bot and form. Use them in ads and posts.
 8. Trust & safety block
 9. Free tool page: Messenger + WhatsApp link and QR code maker (`/tools/messenger-link.html`), which brings in visitors from search
 10. Bangla-first: picks Bangla automatically for Bangla browsers and remembers the choice; Bangla digits and ৳ formatting

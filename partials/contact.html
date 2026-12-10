@@ -1,0 +1,68 @@
+    <!-- ───────────── Contact ───────────── -->
+    <section class="section paper" id="contact">
+      <div class="wrap contact">
+        <div class="contact-copy">
+          <h2 data-i18n="c.h2">Tell us what you need.</h2>
+          <p data-i18n="c.p">Ask for a free AI assistant demo, or describe the software you have in mind. We reply within a few hours with the next step. Or message us now.</p>
+          <div class="contact-direct">
+            <a class="btn btn-ink" data-wa="BOT" data-track="whatsapp_click" data-where="contact" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+            <a class="btn btn-ink" href="https://m.me/61596403485154" target="_blank" rel="noopener" data-track="messenger_click"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Messenger</a>
+            <a class="btn btn-ink" href="https://ig.me/m/techteria.ai" target="_blank" rel="noopener" data-track="instagram_click"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg>Instagram</a>
+          </div>
+          <button class="copy-bot" type="button" id="copy-bot"><span data-i18n="c.copy">Message “BOT” to start.</span> <u data-i18n="c.copyBtn">Copy</u></button>
+        </div>
+
+        <form class="lead-form" id="lead-form" name="lead" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+          <input type="hidden" name="form-name" value="lead" />
+          <p class="prefill" id="prefill" hidden></p>
+          <div class="field-row">
+            <label class="field"><span data-i18n="form.name">Your name</span><input name="name" required autocomplete="name" maxlength="60" /></label>
+            <label class="field"><span data-i18n="form.phone">Phone / WhatsApp</span><input name="phone" type="tel" inputmode="tel" required autocomplete="tel" maxlength="20" placeholder="01XXXXXXXXX" /></label>
+          </div>
+          <label class="field"><span data-i18n="form.biz">Your business or company</span><input name="business" id="f-business" required maxlength="80" placeholder="e.g. clothing page, dental clinic, fintech startup" data-i18n-ph="form.bizPh" /></label>
+          <label class="field"><span data-i18n="form.link">Facebook page, website or app link (optional)</span><input name="link" type="url" inputmode="url" maxlength="200" placeholder="facebook.com/yourpage" /></label>
+          <label class="field"><span data-i18n="form.need">What do you need?</span>
+            <select name="plan" id="f-plan">
+              <option value="unsure" data-i18n="form.unsure">Not sure yet</option>
+              <option value="fb">Facebook Page Auto-Reply (৳2,500–3,500)</option>
+              <option value="web">Quick Start Chatbot ($50)</option>
+              <option value="lead">Chatbot + Lead Capture ($100)</option>
+              <option value="voice" data-i18n="opt.voice">AI voice agent for phone calls</option>
+              <option value="automation" data-bn="ওয়ার্কফ্লো অটোমেশন">Workflow automation</option>
+              <option value="website" data-i18n="opt.website">Website or landing page</option>
+              <option value="webapp" data-i18n="opt.webapp">Web application / SaaS</option>
+              <option value="mobile" data-bn="মোবাইল অ্যাপ">Mobile app</option>
+              <option value="software" data-i18n="opt.software">Custom software or mobile app</option>
+              <option value="design" data-bn="ইউআই/ইউএক্স ডিজাইন">UI/UX design</option>
+              <option value="aiml" data-bn="এআই ও মেশিন লার্নিং">AI & machine learning</option>
+              <option value="devops" data-bn="ক্লাউড ও ডেভঅপস">Cloud & DevOps</option>
+              <option value="blockchain" data-i18n="opt.blockchain">Blockchain solution</option>
+              <option value="iot" data-i18n="opt.iot">IoT & automation</option>
+              <option value="mvp" data-bn="এমভিপি স্প্রিন্ট">MVP sprint</option>
+              <option value="dedicated" data-bn="ডেডিকেটেড ডেভেলপার">Dedicated developers</option>
+              <option value="care" data-bn="কেয়ার প্ল্যান">Care plan after launch</option>
+            </select>
+          </label>
+
+          <fieldset class="field reach">
+            <legend data-i18n="form.reach">How should we reach you?</legend>
+            <label class="pill"><input type="radio" name="reach" value="message" checked /><span data-i18n="form.reachMsg">Reply to me on WhatsApp</span></label>
+            <label class="pill"><input type="radio" name="reach" value="call" /><span data-i18n="form.reachCall">Book a 15-minute call</span></label>
+          </fieldset>
+          <div class="call-picker" id="call-picker" hidden>
+            <div class="days" id="call-days" role="radiogroup" aria-label="Day"></div>
+            <div class="slots" id="call-slots" role="radiogroup" aria-label="Time (Dhaka)"></div>
+          </div>
+
+          <details class="more"><summary data-i18n="form.more">Add email or a note (optional)</summary>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="80" /></label>
+            <label class="field"><span data-i18n="form.note">Anything else?</span><textarea name="note" rows="3" maxlength="600"></textarea></label>
+          </details>
+
+          <input name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="context" id="f-context" />
+          <button class="btn btn-green btn-lg full" type="submit" data-i18n="form.send">Send my request</button>
+          <p class="form-status" id="lead-status" role="status"></p>
+        </form>
+      </div>
+    </section>

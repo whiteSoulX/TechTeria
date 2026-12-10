@@ -1,9 +1,8 @@
-import './fonts.js';
 import QRCode from 'qrcode';
-import { $, initLang, initTracking, copyText, track } from './lib/core.js';
+import { boot } from './shell.js';
+import { $, copyText, track } from './lib/core.js';
 
-initLang();
-initTracking();
+boot();
 
 const form = $('#tool-form');
 

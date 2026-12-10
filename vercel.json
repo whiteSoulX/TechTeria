@@ -3,6 +3,7 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": true,
   "functions": {
     "api/tts.js": { "maxDuration": 45 },
     "api/chat.js": { "maxDuration": 25 },

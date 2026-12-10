@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head.html -->
+  <title>Project cost estimate · TechTeria</title>
+  <meta name="description" content="Estimate the cost and timeline of a website, web app, mobile app, AI assistant, blockchain or IoT project in a minute. Prices in BDT and USD." />
+  <link rel="canonical" href="https://techteria.vercel.app/estimate/" />
+  <meta property="og:title" content="Project cost estimate · TechTeria" />
+  <meta property="og:description" content="A price range and timeline for your project in a minute." />
+  <meta property="og:url" content="https://techteria.vercel.app/estimate/" />
+</head>
+<body>
+<!--#include header.html -->
+  <main id="main">
+    <section class="page-hero" id="hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/" data-bn="হোম">Home</a><span aria-hidden="true">/</span><span data-bn="খরচের হিসাব">Cost estimate</span></nav>
+        <h1 data-bn="আপনার প্রজেক্টের খরচ, এক মিনিটে।">What your project will cost, in a minute.</h1>
+        <p class="lede-lg" data-bn="কী বানাতে চান আর কোন ফিচার লাগবে বেছে নিন। দামের একটা রেঞ্জ আর সময় দেখবেন। এটা আনুমানিক, কোটেশন নয়: ফ্রি কলের পর আমরা একটা নির্দিষ্ট দাম জানাই।">Pick what you want to build and the features it needs. You'll see a price range and a timeline. It's an estimate, not a quote: we confirm one fixed price after a free call.</p>
+      </div>
+    </section>
+
+    <section class="section light">
+      <div class="wrap est" id="est">
+        <form class="est-steps" id="est-form" onsubmit="return false">
+          <a class="est-mini" id="est-mini" href="#est-result"><span><b id="est-mini-price"></b><small id="est-mini-time"></small></span><span data-bn="বিস্তারিত">Details</span></a>
+          <div class="est-step">
+            <h2><span>1</span><b data-bn="কী বানাচ্ছেন?">What are you building?</b></h2>
+            <div class="est-types" id="est-types" role="radiogroup" aria-label="Project type"></div>
+          </div>
+          <div class="est-step">
+            <h2><span>2</span><b data-bn="কোন ফিচার লাগবে?">Which features do you need?</b></h2>
+            <div class="est-feats" id="est-feats"></div>
+          </div>
+          <div class="est-step">
+            <h2><span>3</span><b data-bn="ডিজাইন">Design</b></h2>
+            <div class="est-seg">
+              <label class="pill"><input type="radio" name="design" value="clean" checked /><span data-bn="পরিষ্কার, প্রমাণিত লেআউট">Clean, proven layout</span></label>
+              <label class="pill"><input type="radio" name="design" value="custom" /><span data-bn="পুরোপুরি কাস্টম ডিজাইন">Fully custom design</span></label>
+            </div>
+          </div>
+          <div class="est-step">
+            <h2><span>4</span><b data-bn="কত তাড়াতাড়ি?">How soon?</b></h2>
+            <div class="est-seg">
+              <label class="pill"><input type="radio" name="speed" value="normal" checked /><span data-bn="স্বাভাবিক সময়ে">Normal timeline</span></label>
+              <label class="pill"><input type="radio" name="speed" value="rush" /><span data-bn="জরুরি (দ্রুত, একটু বেশি দাম)">Rush (faster, costs more)</span></label>
+            </div>
+          </div>
+        </form>
+
+        <aside class="est-out" id="est-result" aria-live="polite">
+          <div class="est-cur" role="group" aria-label="Currency">
+            <button type="button" data-cur="bdt" aria-pressed="true">৳ BDT</button>
+            <button type="button" data-cur="usd" aria-pressed="false">$ USD</button>
+          </div>
+          <div>
+            <small id="est-what"></small>
+            <p class="est-price" id="est-price"></p>
+            <p class="est-weeks" id="est-time"></p>
+          </div>
+          <ul id="est-lines"></ul>
+          <button type="button" class="btn btn-green" id="est-send" data-bn="এই হিসাবসহ কোটেশন চাই">Get a fixed quote for this</button>
+          <button type="button" class="btn btn-ghost" data-open="book" data-bn="আগে ফ্রি কলে কথা বলি">Talk it through on a free call</button>
+          <p class="est-note" data-bn="এটা শুধু ধারণা দেওয়ার জন্য। চূড়ান্ত দাম নির্ভর করে স্ক্রিন, ইন্টিগ্রেশন আর ডেটার ওপর, যা আমরা কলে বুঝে নিই।">A guide, not a quote. The final price depends on the screens, integrations and data, which we go through on the call.</p>
+        </aside>
+      </div>
+    </section>
+
+<!--#include contact.html -->
+  </main>
+<!--#include footer.html -->
+<!--#include overlays.html -->
+  <script type="module" src="/src/pages/estimate.js"></script>
+</body>
+</html>

@@ -56,7 +56,7 @@ function portrait(m) {
     h('span', {}, initials(m.name)));
 }
 
-function card(m) {
+export function card(m) {
   const where = [t(m.location), t(countries[m.country])].filter(Boolean).join(', ');
   const stamp = m.sample ? t(L.sample) : m.pending ? t(L.pending) : '';
   const first = m.name.split(' ')[0];
@@ -128,4 +128,14 @@ export function initTeam() {
 
   onLang(render);
   render();
+}
+
+/** A few real people, e.g. the developers on the home page. */
+export function renderTeamPreview(sel, { group = 'dev', limit = 4 } = {}) {
+  const el = $(sel);
+  if (!el) return;
+  const list = team.filter((m) => !isPreviewOnly(m) && (!group || m.group === group)).slice(0, limit);
+  const draw = () => el.replaceChildren(...list.map(card));
+  onLang(draw);
+  draw();
 }

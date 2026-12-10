@@ -486,6 +486,12 @@ export function initGreeter() {
   }
 
   async function choose(type, via) {
+    // The live demo lives on the AI assistant page (and the home page)
+    if (!$('#build')) {
+      track('voice_choice', { type, via });
+      location.href = `/ai-assistant/?for=${encodeURIComponent(type)}&play=1#build`;
+      return;
+    }
     lastType = type;
     const my = ++token;
     stopVoice();
@@ -611,7 +617,8 @@ export function initGreeter() {
   $('#g-sub').textContent = t(UI.sub);
   soundCue.querySelector('span').textContent = t(UI.tapToHear);
   // She opens on every visit. ?quiet keeps her closed (for screenshots).
-  if (!new URLSearchParams(location.search).has('quiet')) {
+  const qs = new URLSearchParams(location.search);
+  if (!qs.has('quiet') && !qs.has('play')) {
     prefetch([`hello_${dayPart()}`, 'open']);
     setTimeout(() => { if (box.hidden) { show(); run(); } }, matchMedia('(max-width: 640px)').matches ? 1200 : 800);
   }

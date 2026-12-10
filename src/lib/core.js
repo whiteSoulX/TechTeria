@@ -29,10 +29,19 @@ export function setLang(next, { save = true } = {}) {
   lang = next === 'bn' ? 'bn' : 'en';
   document.documentElement.lang = lang;
   document.documentElement.classList.toggle('is-bn', lang === 'bn');
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
+  // Bangla comes from data-bn on the element itself, or from the bn dictionary by data-i18n key
+  document.querySelectorAll('[data-i18n], [data-bn]').forEach((el) => {
     if (el.dataset.en == null) el.dataset.en = el.innerHTML;
-    const key = el.dataset.i18n;
-    el.innerHTML = lang === 'bn' && bn[key] ? bn[key] : el.dataset.en;
+    const tr = el.dataset.bn ?? bn[el.dataset.i18n];
+    el.innerHTML = lang === 'bn' && tr ? tr : el.dataset.en;
+  });
+  document.querySelectorAll('[data-bn-label]').forEach((el) => {
+    if (el.dataset.enLabel == null) el.dataset.enLabel = el.getAttribute('aria-label') || '';
+    el.setAttribute('aria-label', lang === 'bn' ? el.dataset.bnLabel : el.dataset.enLabel);
+  });
+  document.querySelectorAll('[data-bn-ph]').forEach((el) => {
+    if (el.dataset.enPh == null) el.dataset.enPh = el.placeholder;
+    el.placeholder = lang === 'bn' ? el.dataset.bnPh : el.dataset.enPh;
   });
   document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
     if (el.dataset.enPh == null) el.dataset.enPh = el.placeholder;

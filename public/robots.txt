@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://techteria.netlify.app/sitemap.xml
+Sitemap: https://techteria.vercel.app/sitemap.xml
