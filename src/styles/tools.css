@@ -1,0 +1,17 @@
+.tool { min-height: 70vh; }
+.tool-h1 { font-size: var(--step-3); line-height: 1.06; }
+.tool-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+.tool-hint { color: var(--muted); font-size: 0.9rem; }
+.tool-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.qr-card { background: var(--paper); color: var(--ink); border-radius: var(--r-lg); padding: 1.25rem; display: grid; gap: 0.75rem; justify-items: center; color-scheme: light; }
+.qr-card h2 { font-size: 1.25rem; justify-self: start; }
+.qr-card canvas { width: 220px; height: 220px; border-radius: 10px; background: #fff; }
+.qr-card input { background: #fffaf0 !important; border-color: var(--paper-line) !important; color: var(--ink) !important; font-size: 0.85rem; }
+.qr-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+.qr-card .btn-ghost { color: var(--ink); border-color: var(--paper-line); }
+.tool-empty { color: var(--muted); padding: 2rem; border: 1.5px dashed var(--line); border-radius: var(--r-lg); text-align: center; }
+.tool-cta { margin-top: clamp(2rem, 5vw, 3rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; }
+.tool-cta p { color: var(--muted); margin-top: 0.5rem; max-width: 40rem; }
+@media (max-width: 800px) {
+  .tool-grid, .tool-cta { grid-template-columns: minmax(0, 1fr); }
+}

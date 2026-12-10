@@ -1,0 +1,25 @@
+{
+  "name": "techteria",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "TechTeria — AI chatbots and Facebook page auto-reply for small businesses in Bangladesh and worldwide.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "netlify": "netlify dev"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/hind-siliguri": "^5.3.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

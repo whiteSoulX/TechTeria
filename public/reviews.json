@@ -1,0 +1,4 @@
+{
+  "_howto": "Paste REAL reviews here (copied from Google or Facebook, unchanged), newest first. Each needs author, rating 1-5, text, date (YYYY-MM-DD), source ('google' or 'facebook') and link to the original. Leave the list empty until you have some — the site then shows an honest 'we're new' message. Live Google reviews from /api/reviews take priority once set up.",
+  "reviews": []
+}
