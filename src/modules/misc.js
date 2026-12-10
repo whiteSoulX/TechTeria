@@ -29,7 +29,7 @@ export function initReferral() {
     const who = String(new FormData(form).get('who') || '').trim();
     if (!who) return;
     const code = who.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 24) || 'friend';
-    const url = `${location.origin}/?ref=${encodeURIComponent(code)}`;
+    const url = `${location.origin}/ai-assistant/?ref=${encodeURIComponent(code)}`;
     const msg = t({
       en: `This answers Facebook page messages automatically, even at 2 AM. Free demo: ${url}`,
       bn: `এটা ফেসবুক পেজের মেসেজের উত্তর নিজে নিজে দেয়, রাত ২টায়ও। ফ্রি ডেমো: ${url}`,

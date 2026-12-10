@@ -1,5 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://techteria.netlify.app/</loc></url>
-  <url><loc>https://techteria.netlify.app/tools/messenger-link.html</loc></url>
+  <url><loc>https://techteria.vercel.app/</loc></url>
+  <url><loc>https://techteria.vercel.app/ai-assistant/</loc></url>
+  <url><loc>https://techteria.vercel.app/services/</loc></url>
+  <url><loc>https://techteria.vercel.app/work/</loc></url>
+  <url><loc>https://techteria.vercel.app/work/brightsmile/</loc></url>
+  <url><loc>https://techteria.vercel.app/work/after-noon/</loc></url>
+  <url><loc>https://techteria.vercel.app/work/luxebook/</loc></url>
+  <url><loc>https://techteria.vercel.app/work/dhakaflatfinder/</loc></url>
+  <url><loc>https://techteria.vercel.app/work/taskflow/</loc></url>
+  <url><loc>https://techteria.vercel.app/work/forge-gym/</loc></url>
+  <url><loc>https://techteria.vercel.app/work/redline-auto/</loc></url>
+  <url><loc>https://techteria.vercel.app/work/syncflow-ai/</loc></url>
+  <url><loc>https://techteria.vercel.app/work/blockexdse/</loc></url>
+  <url><loc>https://techteria.vercel.app/estimate/</loc></url>
+  <url><loc>https://techteria.vercel.app/about/</loc></url>
+  <url><loc>https://techteria.vercel.app/contact/</loc></url>
+  <url><loc>https://techteria.vercel.app/blog/</loc></url>
+  <url><loc>https://techteria.vercel.app/blog/which/</loc></url>
+  <url><loc>https://techteria.vercel.app/blog/night-orders/</loc></url>
+  <url><loc>https://techteria.vercel.app/blog/hire-checklist/</loc></url>
+  <url><loc>https://techteria.vercel.app/tools/messenger-link.html</loc></url>
 </urlset>

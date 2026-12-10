@@ -1,0 +1,59 @@
+    <!-- ───────────── Demo bot builder ───────────── -->
+    <section class="section night" id="build">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="build.h2">Build your own demo bot in 30 seconds.</h2>
+          <p data-i18n="build.p">Pick your business, add a few prices, then chat with it the way your customers would. Nothing to install, nothing to pay.</p>
+        </div>
+        <div class="builder">
+          <form class="builder-form panel" id="builder-form" autocomplete="off">
+            <label class="field"><span data-i18n="build.type">Your business</span>
+              <select name="type" id="b-type"></select>
+            </label>
+            <label class="field"><span data-i18n="build.name">Page or business name</span>
+              <input name="name" id="b-name" maxlength="40" placeholder="e.g. Nakshi Threads" data-i18n-ph="build.namePh" />
+            </label>
+            <fieldset class="field">
+              <legend data-i18n="build.items">What you sell and the price</legend>
+              <div class="item-rows" id="b-items"></div>
+            </fieldset>
+            <div class="field-row">
+              <label class="field"><span data-i18n="build.delivery">Delivery charge (৳)</span>
+                <input name="delivery" id="b-delivery" inputmode="numeric" maxlength="6" placeholder="60" />
+              </label>
+              <label class="field"><span data-i18n="build.where">Area or address</span>
+                <input name="where" id="b-where" maxlength="60" placeholder="Mirpur 10, Dhaka" data-i18n-ph="build.wherePh" />
+              </label>
+            </div>
+            <label class="field"><span data-i18n="build.hours">Opening hours</span>
+              <input name="hours" id="b-hours" maxlength="60" placeholder="10 AM – 10 PM, every day" data-i18n-ph="build.hoursPh" />
+            </label>
+          </form>
+
+          <div class="builder-preview">
+            <div class="chatbox" id="b-chat">
+              <div class="chatbox-top">
+                <span class="avatar" id="b-avatar">N</span>
+                <div><strong id="b-title">Your page</strong><small data-i18n="build.replies">Replies instantly · demo</small></div>
+              </div>
+              <ol class="thread scroll" id="b-thread" aria-live="polite"></ol>
+              <div class="suggest" id="b-suggest"></div>
+              <form class="composer" id="b-composer">
+                <input id="b-input" maxlength="200" placeholder="Type like a customer: price koto?" data-i18n-ph="build.inputPh" aria-label="Message the demo bot" />
+                <button class="btn btn-green btn-sm" type="submit" data-i18n="chat.send">Send</button>
+              </form>
+            </div>
+            <div class="claim panel" id="b-claim">
+              <p><strong data-i18n="build.claimH">Like it? Get this bot on your real page.</strong> <span data-i18n="build.claimP">We'll set it up with your full price list and send it to you on WhatsApp. You pay only once it's answering your customers.</span></p>
+              <form class="claim-form" id="b-claim-form" novalidate>
+                <input name="name" placeholder="Your name" data-i18n-ph="form.namePh" required aria-label="Your name" />
+                <input name="phone" type="tel" inputmode="tel" placeholder="WhatsApp number" data-i18n-ph="form.waPh" required aria-label="WhatsApp number" />
+                <input name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <button class="btn btn-green" type="submit" data-i18n="build.claimBtn">Put this bot on my page</button>
+              </form>
+              <p class="form-status" id="b-claim-status" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

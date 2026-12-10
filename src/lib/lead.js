@@ -95,5 +95,7 @@ export function describeContext(c = {}) {
   if (c.audit) parts.push(`Inbox check: ${c.audit.text}`);
   if (c.bot) parts.push(`Demo bot: ${c.bot.text}`);
   if (c.service) parts.push(`Service: ${c.service.text}`);
+  if (c.estimate) parts.push(`Project estimate: ${c.estimate.text}`);
+  if (c.career) parts.push(`Career: ${c.career.text}`);
   return parts.join(' · ');
 }

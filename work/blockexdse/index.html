@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head.html -->
+  <title>BlockExDSE: Research prototype (ULAB capstone) · TechTeria</title>
+  <meta name="description" content="Blockchain stock-exchange settlement where four edge validators check every order before it reaches the chain. Each order is signed on the investor’s phone, checked by edge validators, and verified again by the settlement contract. The contract scores each order’s risk and asks for three signatures " />
+  <link rel="canonical" href="https://techteria.vercel.app/work/blockexdse/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="BlockExDSE: Research prototype (ULAB capstone) · TechTeria" />
+  <meta property="og:description" content="Blockchain stock-exchange settlement where four edge validators check every order before it reaches the chain. Each order is signed on the investor’s phone, checked by edge validators, and verified again by the settlement contract. The contract scores each order’s risk and asks for three signatures " />
+  <meta property="og:url" content="https://techteria.vercel.app/work/blockexdse/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"BlockExDSE","description":"Blockchain stock-exchange settlement where four edge validators check every order before it reaches the chain.","url":"https://techteria.vercel.app/work/blockexdse/","image":"https://techteria.vercel.app/work/blockexdse.webp","creator":{"@type":"Organization","name":"TechTeria","url":"https://techteria.vercel.app/"}}</script>
+</head>
+<body>
+<!--#include header.html -->
+  <main id="main">
+    <section class="case-hero" id="hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/" data-bn="হোম">Home</a><span aria-hidden="true">/</span><a href="/work/" data-bn="কাজ">Work</a><span aria-hidden="true">/</span><span>BlockExDSE</span></nav>
+        <div class="proj-tags"><span class="tag" data-bn="ফিনটেক ও শেয়ার ট্রেডিং">Fintech & stock trading</span><span class="tag" data-bn="গবেষণা প্রোটোটাইপ (ULAB ক্যাপস্টোন)">Research prototype (ULAB capstone)</span></div>
+        <h1 style="margin-top:.75rem">BlockExDSE</h1>
+        <p class="lede-lg" data-bn="ব্লকচেইনে শেয়ার লেনদেনের নিষ্পত্তি, যেখানে প্রতিটা অর্ডার চেইনে যাওয়ার আগে চারটা এজ ভ্যালিডেটর যাচাই করে।">Blockchain stock-exchange settlement where four edge validators check every order before it reaches the chain.</p>
+        <dl class="case-facts">
+          <div><dt data-bn="ধরন">Industry</dt><dd data-bn="ফিনটেক ও শেয়ার ট্রেডিং">Fintech & stock trading</dd></div>
+          <div><dt data-bn="কী বানিয়েছি">What we built</dt><dd data-bn="গবেষণা প্রোটোটাইপ (ULAB ক্যাপস্টোন)">Research prototype (ULAB capstone)</dd></div>
+          <div><dt data-bn="মূল টুল">Main tools</dt><dd>Solidity 0.8, Hardhat, Python</dd></div>
+          <div><dt data-bn="লাইভ">Live</dt><dd><a href="https://blockexdse.onrender.com" target="_blank" rel="noopener">blockexdse.onrender.com</a></dd></div>
+        </dl>
+        <div class="case-shot"><img src="/work/blockexdse.webp" alt="BlockExDSE: Blockchain stock-exchange settlement where four edge validators check every order before it reaches the chain." width="720" height="450" /></div>
+      </div>
+    </section>
+
+    <section class="section light">
+      <div class="wrap case-body">
+        <aside>
+          <a class="btn btn-ink" href="https://blockexdse.onrender.com" target="_blank" rel="noopener" data-track="project_open" data-where="blockexdse"><span data-bn="লাইভ চালিয়ে দেখুন">Try it live</span><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <a class="arrow-link" href="https://github.com/whiteSoulX/BlockExDSE-" target="_blank" rel="noopener"><span data-bn="কোড দেখুন">See the code</span><svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <p class="muted" style="margin-top:.5rem" data-bn="এরকম কিছু দরকার?">Need something like this?</p>
+          <a class="btn btn-green btn-sm" href="/contact/" data-open="book" data-track="cta_case" data-bn="ফ্রি কল বুক করুন">Book a free call</a>
+          <a class="arrow-link" href="/estimate/"><span data-bn="খরচের হিসাব দেখুন">Estimate my project</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </aside>
+        <div>
+          <section>
+            <h2 data-bn="সমস্যা">The problem</h2>
+            <p data-bn="শেয়ার লেনদেন ব্লকচেইনে রাখা ধীর, আর আগে কেউ যাচাই না করলে নিয়মভঙ্গকারী অর্ডারও ঢুকে পড়ে; আবার প্রতিটা অর্ডার সব ভ্যালিডেটর দিয়ে যাচাই করলে কম্পিউটিং শক্তি নষ্ট হয়।">Putting stock trades on a blockchain is slow and lets rule-breaking orders through unless something checks them first, and checking every order with every validator wastes computing power.</p>
+          </section>
+          <section>
+            <h2 data-bn="আমরা যা বানিয়েছি">What we built</h2>
+            <p data-bn="প্রতিটা অর্ডার বিনিয়োগকারীর ফোনে সাইন হয়, এজ ভ্যালিডেটররা যাচাই করে, তারপর সেটেলমেন্ট কন্ট্র্যাক্ট আবার যাচাই করে। কন্ট্র্যাক্ট প্রতিটা অর্ডারের ঝুঁকি মাপে, সাধারণ অর্ডারে তিনটা আর ঝুঁকিপূর্ণ অর্ডারে চারটা সই চায়।">Each order is signed on the investor’s phone, checked by edge validators, and verified again by the settlement contract. The contract scores each order’s risk and asks for three signatures on routine orders and all four on risky ones.</p>
+            <ul class="ticks"><li data-bn="বিনিয়োগকারীর ফোনে অর্ডার সাইন">Orders signed on the investor’s phone</li><li data-bn="এক্সচেঞ্জের নিয়ম মানা চারটা এজ ভ্যালিডেটর">Four edge validators that apply exchange rules</li><li data-bn="ঝুঁকি অনুযায়ী সইয়ের সংখ্যা">Risk-adaptive number of signatures</li><li data-bn="চেইনে ট্রেড রেকর্ড, অডিট টুলসহ">Trade records anchored on-chain, with an audit tool</li></ul>
+          </section>
+          <section>
+            <h2 data-bn="যে টুল দিয়ে">Tools</h2>
+            <div class="proj-tags"><span class="tag">Solidity 0.8</span><span class="tag">Hardhat</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Node.js</span><span class="tag">Docker</span></div>
+          </section>
+            <section>
+              <h2 data-bn="ফলাফল">Results</h2>
+              <div class="case-results"><div><strong>0</strong><span data-bn="এজ চেক থাকায় একটাও নিয়মভঙ্গকারী অর্ডার লেজারে যায়নি (না থাকলে ১০০-তে ১০.৩)">rule-breaking orders reached the ledger with edge checks on (10.3 per 100 without)</span></div><div><strong>28%</strong><span data-bn="সবসময় চারটা ভ্যালিডেটর চাওয়ার চেয়ে ২৮% কম সিপিইউ">less validator CPU than always asking all four validators</span></div><div><strong>82%</strong><span data-bn="একটা ভ্যালিডেটর নষ্ট থাকলেও ৮২% বৈধ অর্ডার চলেছে">of valid orders still flowed with one validator faulty</span></div></div>
+              <p class="small-note" data-bn="প্রজেক্টের রেফারেন্স বেঞ্চমার্ক থেকে: প্রতি রানে ১০০টা অর্ডার, ৩টা রান।">From the project’s reference benchmark: 100 orders per run, 3 runs.</p>
+            </section>
+          <section>
+            <div class="case-next">
+              <a class="arrow-link" href="/work/syncflow-ai/"><svg class="i" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg><span>SyncFlow AI</span></a>
+              <a class="arrow-link" href="/work/brightsmile/"><span>BrightSmile</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+<!--#include footer.html -->
+<!--#include overlays.html -->
+  <script type="module" src="/src/pages/case.js"></script>
+</body>
+</html>

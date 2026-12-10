@@ -1,36 +1,16 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!--#include head.html -->
   <title>Free Messenger & WhatsApp link + QR code maker · TechTeria</title>
   <meta name="description" content="Make a m.me Messenger link and a WhatsApp click-to-chat link with a ready-typed message, plus printable QR codes for your shop, packaging or posts. Free, no sign-up." />
-  <meta name="theme-color" content="#0a1020" />
-  <link rel="canonical" href="https://techteria.netlify.app/tools/messenger-link.html" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://techteria.vercel.app/tools/messenger-link.html" />
   <meta property="og:title" content="Free Messenger & WhatsApp link + QR code maker" />
   <meta property="og:description" content="Turn your page and number into tap-to-chat links and QR codes. Free, from TechTeria." />
-  <meta property="og:image" content="https://techteria.netlify.app/og.png" />
-  <link rel="stylesheet" href="/src/styles/base.css" />
-  <link rel="stylesheet" href="/src/styles/sections.css" />
   <link rel="stylesheet" href="/src/styles/tools.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="logo" href="/" aria-label="TechTeria home">
-        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="3" width="28" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 25l-3 5 8-5" fill="currentColor"/><path d="M10 10h12M16 10v9" stroke="#3ddc84" stroke-width="2.6" stroke-linecap="round"/></svg>
-        <span>TechTeria</span>
-      </a>
-      <div class="header-actions">
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
-        </div>
-        <a class="btn btn-green btn-sm" href="/?utm_source=tool#contact" data-i18n="cta.demo">Free demo</a>
-      </div>
-    </div>
-  </header>
+<!--#include header.html -->
 
   <main class="section night tool">
     <div class="wrap">
@@ -81,17 +61,13 @@
           <h2 data-i18n="tool.ctaH">Now make those chats answer themselves.</h2>
           <p data-i18n="tool.ctaP">When someone taps your link at 2 AM, TechTeria's assistant replies with your prices and takes the order. You pay only after it works.</p>
         </div>
-        <a class="btn btn-green btn-lg" href="/?utm_source=tool#build" data-i18n="tool.ctaBtn">Build a free demo bot</a>
+        <a class="btn btn-green btn-lg" href="/ai-assistant/?utm_source=tool#build" data-i18n="tool.ctaBtn">Build a free demo bot</a>
       </aside>
     </div>
   </main>
 
-  <footer class="site-footer night">
-    <div class="wrap footer-row">
-      <p>© 2026 TechTeria · <a href="/">techteria.netlify.app</a></p>
-    </div>
-  </footer>
-  <div class="toast" id="toast" role="status" hidden></div>
+<!--#include footer.html -->
+<!--#include overlays.html -->
   <script type="module" src="/src/tools.js"></script>
 </body>
 </html>

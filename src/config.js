@@ -21,7 +21,7 @@ export const config = {
   instagramDm: 'https://ig.me/m/techteria.ai',
   facebookPage: 'https://www.facebook.com/profile.php?id=61596403485154',
   instagram: 'https://www.instagram.com/techteria.ai/',
-  siteUrl: 'https://techteria.netlify.app',
+  siteUrl: 'https://techteria.vercel.app',
 
   // Hours you answer personally, Dhaka time (24h). Outside them Teria
   // answers and says when you will reply.
