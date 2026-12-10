@@ -15,6 +15,8 @@ import { initIndustry } from './modules/industry.js';
 import { initGreeter } from './modules/greeter.js';
 import { initCatalog } from './modules/catalog.js';
 import { initTeam } from './modules/team.js';
+import { initMenu } from './modules/menu.js';
+import { initBlog } from './modules/blog.js';
 
 captureAttribution();
 initLang();
@@ -31,11 +33,13 @@ initAudit();
 initReviews();
 initCatalog();
 initTeam();
+initBlog();
 initContact();
 initChat();
 initActionBar();
 initReferral();
 initGreeter();
+initMenu();
 initIndustry(); // last: may tailor the sections above
 
 const y = $('#year');

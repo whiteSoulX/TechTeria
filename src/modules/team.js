@@ -1,5 +1,6 @@
-import { $, h, t, onLang, track } from '../lib/core.js';
+import { $, $$, h, t, onLang, track } from '../lib/core.js';
 import { team, countries, teamGroups, samplesAllowed } from '../catalog.js';
+import { waLink } from '../config.js';
 import { flag, placeholderPortrait, svgUse, initials } from '../lib/people.js';
 
 /**
@@ -23,7 +24,16 @@ const L = {
   sample: { en: 'Demo profile', bn: 'ডেমো প্রোফাইল' },
   pending: { en: 'Name to confirm', bn: 'নাম নিশ্চিত করতে হবে' },
   and: { en: 'and', bn: 'ও' },
+  forYou: { en: 'What I can do for you', bn: 'আপনার জন্য যা করতে পারি' },
+  ask: { en: (n) => `Ask ${n}`, bn: (n) => `${n}-কে জিজ্ঞেস করুন` },
+  askMsg: {
+    en: (name, topic) => `Hi TechTeria, I'd like to talk to ${name} about ${topic}.`,
+    bn: (name, topic) => `হাই TechTeria, ${name}-এর সাথে ${topic} নিয়ে কথা বলতে চাই।`,
+  },
 };
+
+// A stable hue per name, so photo-less cards don't all look the same
+const hueOf = (name) => [...name].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
 
 function joinList(items) {
   if (items.length <= 1) return items.join('');
@@ -40,20 +50,32 @@ function socialLink(label, url, showEmpty) {
 function portrait(m) {
   if (m.photo && !m.sample) return h('img', { src: m.photo, alt: `${m.name}, ${t(m.title)}`, width: 400, height: 500, loading: 'lazy' });
   if (m.sample) return placeholderPortrait(m.country);
-  // Real person, photo still to come: initials on a soft tint
-  return h('div', { class: 'portrait-initials', 'aria-hidden': 'true' }, initials(m.name));
+  // Real person, photo still to come: initials over their role mark
+  return h('div', { class: 'portrait-initials', 'aria-hidden': 'true', 'data-group': m.group, style: `--hue:${200 + (hueOf(m.name) % 60)}` },
+    m.icon ? svgUse(m.icon, 'portrait-glyph') : null,
+    h('span', {}, initials(m.name)));
 }
 
 function card(m) {
   const where = [t(m.location), t(countries[m.country])].filter(Boolean).join(', ');
   const stamp = m.sample ? t(L.sample) : m.pending ? t(L.pending) : '';
+  const first = m.name.split(' ')[0];
+  const ask = !isPreviewOnly(m) && m.topic
+    ? h('a', {
+      class: 'pcard-ask', href: waLink(t(L.askMsg, m.name, t(m.topic))), target: '_blank', rel: 'noopener',
+      onclick: () => track('whatsapp_click', { where: 'team', person: m.name }),
+    }, svgUse('i-wa', 'i'), t(L.ask, first))
+    : null;
   return h('article', { class: `pcard${isPreviewOnly(m) ? ' is-sample' : ''}` },
     h('div', { class: 'pcard-portrait' }, portrait(m), stamp ? h('span', { class: 'pcard-stamp' }, stamp) : null),
     h('div', { class: 'pcard-body' },
       h('h4', {}, m.name),
       h('p', { class: 'pcard-title' }, t(m.title)),
       h('p', { class: 'pcard-where' }, flag(m.country), where),
-      h('div', { class: 'pcard-social' },
+      m.bio ? h('p', { class: 'pcard-bio', 'data-label': t(L.forYou) }, t(m.bio)) : null,
+      m.skills?.length ? h('ul', { class: 'pcard-skills', 'aria-label': 'Skills' }, ...m.skills.map((s) => h('li', {}, s))) : null,
+      h('div', { class: 'pcard-actions' },
+        ask,
         socialLink('LinkedIn', m.linkedin, isPreviewOnly(m)),
         socialLink('GitHub', m.github, isPreviewOnly(m)))));
 }
@@ -70,7 +92,11 @@ export function initTeam() {
   const people = team.filter((m) => !isPreviewOnly(m) || preview);
   const realOthers = team.filter((m) => !isPreviewOnly(m) && m.name !== 'Prisom Halder');
   section.hidden = !(realOthers.length || people.some(isPreviewOnly));
-  if (section.hidden) return;
+  if (section.hidden) {
+    // Point "Team" links at the founder block instead
+    $$('a[href="#team"]').forEach((a) => a.setAttribute('href', '#about'));
+    return;
+  }
 
   const countryOrder = Object.keys(countries).filter((c) => people.some((m) => m.country === c));
   const byCountry = countryOrder.length > 1;

@@ -20,9 +20,7 @@ import { dhakaDays } from './contact.js';
  * a "tap to hear me" cue, and switches to her voice on the first tap.
  */
 
-const OFF_KEY = 'tt-greeter-off';
 const MUTE_KEY = 'tt-voice-mute';
-const QUIET_DAYS = 3;
 
 const UI = {
   sub: { en: 'AI assistant · speaks English & বাংলা', bn: 'এআই অ্যাসিস্ট্যান্ট · বাংলা ও English বলে' },
@@ -522,7 +520,7 @@ export function initGreeter() {
     document.body.classList.add('greeter-open');
     requestAnimationFrame(() => box.classList.add('is-in'));
   }
-  function hide(remember = true) {
+  function hide() {
     token++;
     stopVoice();
     try { rec?.abort(); } catch {}
@@ -530,7 +528,6 @@ export function initGreeter() {
     box.classList.remove('is-in', 'is-docked');
     document.body.classList.remove('greeter-open');
     setTimeout(() => (box.hidden = true), 250);
-    if (remember) store.set(OFF_KEY, String(Date.now()));
   }
 
   function setMute(m) {
@@ -555,7 +552,7 @@ export function initGreeter() {
     else if (state === 'done' && force) say('done');
   }
 
-  $('#g-close').addEventListener('click', (e) => { e.stopPropagation(); hide(true); track('voice_close', { state }); });
+  $('#g-close').addEventListener('click', (e) => { e.stopPropagation(); hide(); track('voice_close', { state }); });
   muteBtn.addEventListener('click', (e) => { e.stopPropagation(); setMute(!muted); });
   soundCue.addEventListener('click', (e) => { e.stopPropagation(); activate(); if (muted) setMute(false); replayCurrent(); });
   $$('[data-vlang]', box).forEach((b) => b.addEventListener('click', (e) => {
@@ -565,13 +562,16 @@ export function initGreeter() {
     replayCurrent(true);
   }));
 
-  // Re-open from anywhere: [data-open="voice"]
+  // Open from anywhere: [data-open="voice"] talks, [data-open="book"]
+  // goes straight to booking a free consultation call.
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('[data-open="voice"]')) return;
+    const trigger = e.target.closest('[data-open="voice"], [data-open="book"]');
+    if (!trigger) return;
     e.preventDefault();
     activate();
     show();
-    run();
+    if (trigger.dataset.open === 'book') { token++; stopVoice(); book(); track('consult_open', { where: trigger.dataset.track || 'link' }); }
+    else run();
   });
 
   // The first tap or key press unlocks sound. If she was talking silently,
@@ -585,6 +585,8 @@ export function initGreeter() {
   const firstTouch = (e) => {
     if (activated) return;
     if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'Tab')) return;
+    // Only count input the browser itself treats as permission for sound
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
     const wasBlocked = blocked;
     activate();
     if (box.hidden || muted) return;
@@ -592,8 +594,9 @@ export function initGreeter() {
     if (e.target.closest?.('#greeter')) return;
     if (wasBlocked) replayCurrent();
   };
-  ['pointerup', 'keydown'].forEach((ev) => document.addEventListener(ev, firstTouch, { capture: true }));
-  box.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(true); });
+  // Not pointerdown: hiding the cue mid-tap would shift her buttons under the finger
+  ['pointerup', 'touchend', 'keydown', 'click'].forEach((ev) => document.addEventListener(ev, firstTouch, { capture: true }));
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 
   onLang((l) => {
     $('#g-sub').textContent = t(UI.sub);
@@ -607,11 +610,9 @@ export function initGreeter() {
   setMute(muted);
   $('#g-sub').textContent = t(UI.sub);
   soundCue.querySelector('span').textContent = t(UI.tapToHear);
-  const off = Number(store.get(OFF_KEY) || 0);
-  const quiet = Date.now() - off < QUIET_DAYS * 864e5;
-  const forced = new URLSearchParams(location.search).has('teria');
-  if (!quiet || forced) {
+  // She opens on every visit. ?quiet keeps her closed (for screenshots).
+  if (!new URLSearchParams(location.search).has('quiet')) {
     prefetch([`hello_${dayPart()}`, 'open']);
-    setTimeout(() => { show(); run(); }, matchMedia('(max-width: 640px)').matches ? 1500 : 1000);
+    setTimeout(() => { if (box.hidden) { show(); run(); } }, matchMedia('(max-width: 640px)').matches ? 1200 : 800);
   }
 }
