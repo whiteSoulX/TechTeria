@@ -1,6 +1,11 @@
 # Setup guide
 
-Add every value below in Netlify → Site configuration → Environment variables, then go to Deploys → Trigger deploy. Each feature is optional and works on its own.
+Add every value below as an environment variable, then redeploy. Each feature is optional and works on its own.
+
+- **Vercel**: Project → Settings → Environment Variables, then Deployments → ⋯ → Redeploy.
+- **Netlify**: Site configuration → Environment variables, then Deploys → Trigger deploy.
+
+The site runs the same on both: `api/` holds the Vercel functions, `netlify/functions/` the Netlify ones, and both call the shared code in `server/`.
 
 ## 1. Lead alerts on Telegram (recommended, free, 3 minutes)
 
@@ -21,9 +26,9 @@ Each request then arrives with a "Reply on WhatsApp" button.
 Create a free account at resend.com → API key → `RESEND_API_KEY`. Set `LEAD_EMAIL_TO` to your inbox.
 To send from your own domain, verify it in Resend and set `LEAD_EMAIL_FROM`, for example `TechTeria <hello@yourdomain.com>`.
 
-## 4. Netlify Forms backup
+## 4. Netlify Forms backup (Netlify only)
 
-Site configuration → Forms → Enable form detection. Every lead is also stored under Forms → `lead`, even if the other channels are off.
+Site configuration → Forms → Enable form detection. Every lead is also stored under Forms → `lead`, even if the other channels are off. On Vercel there is no Forms backup, so set up Telegram.
 
 ## 5. AI answers in the Teria chat (optional)
 
@@ -34,6 +39,18 @@ Pick one:
   For example, Groq: `AI_BASE_URL=https://api.groq.com/openai/v1`, `AI_MODEL=llama-3.3-70b-versatile`.
 
 The assistant only uses the prices and facts from `src/config.js`, and each visitor is limited to 25 messages per 10 minutes. Without a key, the chat still answers common questions from built-in rules.
+
+## 5b. Teria's natural voice (the pop-up greeter)
+
+Teria pops up on every new visit, and on the visitor's first tap she talks: a greeting for the time of day in Dhaka, what she can do, then "what do you sell?". The visitor answers by voice (Chrome, Edge, Safari), by tapping a business or by typing it, and she runs a live demo for that business on the page while she narrates.
+
+Without a key she uses the device's own voice. Android phones and Edge have Bangla; desktop Chrome has no Bangla voice, so Bangla visitors there see the words instead. Set **one** key for a natural voice everywhere:
+
+- `GEMINI_API_KEY`: already used by the old site. Gemini speech, natural Bangla (optional `GEMINI_TTS_VOICE`, default `Aoede`).
+- `GOOGLE_TTS_API_KEY`: enable "Cloud Text-to-Speech API" on the same Google Cloud key you use for reviews. This is the best and cheapest option for Bangla.
+- `OPENAI_API_KEY`
+
+Each line is made once and then served from the CDN cache. Visitors can mute her or close her. Once closed, she stays away for 3 days. The "Let Teria explain out loud" link under the hero brings her back, and `/?teria` always opens her (handy for demos).
 
 ## 6. Live Google reviews (once you have a Google Business Profile)
 

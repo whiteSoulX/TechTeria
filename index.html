@@ -80,6 +80,9 @@
               <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta1">Get a free demo on WhatsApp</span></a>
             <a class="btn btn-ghost btn-lg" href="#build" data-track="cta_build" data-i18n="hero.cta2">Build a demo bot now</a>
           </div>
+          <button type="button" class="voice-link" data-open="voice" data-track="voice_open" data-where="hero">
+            <svg class="i" aria-hidden="true"><use href="#i-vol"/></svg><span data-i18n="hero.voice">Let Teria explain out loud · 30 sec · English or বাংলা</span>
+          </button>
           <ul class="proof">
             <li data-i18n="proof.1">Live in 24–48 hours</li>
             <li data-i18n="proof.2">Pay only after it works</li>
@@ -482,6 +485,25 @@
     <a class="primary" href="#contact" data-track="cta_bar" data-i18n="cta.demo">Free demo</a>
   </nav>
 
+  <!-- Teria voice greeter -->
+  <aside class="greeter" id="greeter" hidden aria-label="Teria, voice assistant" data-state="intro">
+    <div class="greeter-top">
+      <div class="orb" id="g-orb" aria-hidden="true"><span></span><span></span><span></span><b>T</b></div>
+      <div class="g-name"><strong>Teria</strong><small id="g-sub"></small></div>
+      <div class="g-tools">
+        <div class="g-lang" role="group" aria-label="Voice language">
+          <button type="button" data-vlang="en" aria-pressed="true">EN</button>
+          <button type="button" data-vlang="bn" aria-pressed="false">বাংলা</button>
+        </div>
+        <button type="button" class="g-icon" id="g-mute" aria-pressed="false" aria-label="Mute voice"></button>
+        <button type="button" class="g-icon" id="g-close" aria-label="Close Teria">×</button>
+      </div>
+    </div>
+    <p class="g-caption" id="g-caption" aria-live="polite"></p>
+    <p class="g-note" id="g-note" hidden></p>
+    <div class="g-stage" id="g-stage"></div>
+  </aside>
+
   <!-- Teria chat -->
   <button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">
     <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="chat.fab">Ask Teria</span>
@@ -521,6 +543,10 @@
     <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.5h17M3.5 14.5h17M10 9.5v10" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
   </svg>
 

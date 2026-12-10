@@ -12,6 +12,7 @@ import { initContact, initWaLinks } from './modules/contact.js';
 import { initChat } from './modules/chat.js';
 import { initActionBar, initReferral } from './modules/misc.js';
 import { initIndustry } from './modules/industry.js';
+import { initGreeter } from './modules/greeter.js';
 
 captureAttribution();
 initLang();
@@ -30,6 +31,7 @@ initContact();
 initChat();
 initActionBar();
 initReferral();
+initGreeter();
 initIndustry(); // last: may tailor the sections above
 
 const y = $('#year');

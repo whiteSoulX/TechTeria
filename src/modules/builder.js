@@ -147,6 +147,25 @@ export function initBuilder() {
 
   document.addEventListener('tt:industry', (e) => loadPreset(e.detail));
 
+  // Teria's voice demo: plays a customer conversation for this business.
+  const SCRIPTS = {
+    order: ['price koto?', 'delivery charge koto?', 'order korbo', 'Rina', '01712345678', 'Mirpur 10, Dhaka'],
+    booking: ['fee koto?', 'kokhon khola?', 'appointment chai', 'Rafi', '01812345678', 'Kal bikal 5ta'],
+  };
+  let playing = 0;
+  document.addEventListener('tt:play', async (e) => {
+    const type = PRESETS[e.detail?.type] ? e.detail.type : 'store';
+    const my = ++playing;
+    if (typeSel.value !== type) loadPreset(type);
+    else restart();
+    for (const m of SCRIPTS[BOOKING.has(type) ? 'booking' : 'order']) {
+      await sleep(900);
+      if (my !== playing) return;
+      await ask(m);
+    }
+    document.dispatchEvent(new CustomEvent('tt:played'));
+  });
+
   loadPreset('clothing');
 
   // Claim: put this bot on my page
