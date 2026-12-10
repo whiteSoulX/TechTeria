@@ -345,8 +345,8 @@
     <section class="section paper" id="reviews">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="rev.h2">What clients say</h2>
-          <p id="rev-sub" data-i18n="rev.p">Real reviews from Google and Facebook, shown as they were written.</p>
+          <h2 data-i18n="rev.h2">What Our Clients Say</h2>
+          <p id="rev-sub" data-i18n="rev.p">Verified reviews from Google, Facebook and the clients we've worked with, shown exactly as they were written.</p>
         </div>
         <div id="reviews-root" class="reviews" aria-live="polite"></div>
       </div>
@@ -367,13 +367,25 @@
             <a class="link" href="https://whitesoulx.github.io/Portfolio/" target="_blank" rel="noopener" data-i18n="f.work">See my other work</a>
           </div>
         </div>
-        <div class="team" id="team-root" hidden></div>
         <ul class="trust">
           <li><h3 data-i18n="t.1h">You pay after it's live</h3><p data-i18n="t.1p">Check the bot on your own page first. If it doesn't answer the way you want, you don't pay.</p></li>
           <li><h3 data-i18n="t.2h">No Facebook password</h3><p data-i18n="t.2p">You give TechTeria page access from your Meta settings and can remove it any time.</p></li>
           <li><h3 data-i18n="t.3h">Your customers stay yours</h3><p data-i18n="t.3p">Leads go to your inbox or your Google Sheet. We never sell or share customer details.</p></li>
           <li><h3 data-i18n="t.4h">Prices changed? One message.</h3><p data-i18n="t.4p">Send the new price list and we update the answers.</p></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── Global team ───────────── -->
+    <section class="section paper" id="team" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="team-title">Meet Our Global Team</h2>
+          <p id="team-lede"></p>
+        </div>
+        <p class="sample-note" id="team-note" hidden></p>
+        <div class="ctabs" id="team-tabs" role="tablist" aria-label="Filter by country"></div>
+        <div id="team-cards"></div>
       </div>
     </section>
 
@@ -584,6 +596,12 @@
     <symbol id="i-box" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9h17M8 13.5l2 2-2 2M12.5 17.5h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-chain" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="9" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12.5" y="8.5" width="9" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="flag-BD" viewBox="0 0 30 20"><rect width="30" height="20" fill="#006a4e"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/></symbol>
+    <symbol id="flag-IN" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ff9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/><circle cx="15" cy="10" r=".6" fill="#000080"/></symbol>
+    <symbol id="flag-US" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".55"/><circle cx="6" cy="2" r=".55"/><circle cx="10" cy="2" r=".55"/><circle cx="4" cy="4.4" r=".55"/><circle cx="8" cy="4.4" r=".55"/><circle cx="2" cy="6.8" r=".55"/><circle cx="6" cy="6.8" r=".55"/><circle cx="10" cy="6.8" r=".55"/><circle cx="4" cy="9.2" r=".55"/><circle cx="8" cy="9.2" r=".55"/></g></symbol>
+    <symbol id="flag-AU" viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><g stroke="#fff" stroke-width="2"><path d="M0 0l15 10M15 0L0 10"/></g><g stroke="#c8102e" stroke-width=".8"><path d="M0 0l15 10M15 0L0 10"/></g><path d="M7.5 0v10M0 5h15" stroke="#fff" stroke-width="3"/><path d="M7.5 0v10M0 5h15" stroke="#c8102e" stroke-width="1.6"/><g fill="#fff"><circle cx="7.5" cy="15" r="1.6"/><circle cx="22.5" cy="4" r=".9"/><circle cx="19" cy="9" r=".9"/><circle cx="26" cy="8" r=".9"/><circle cx="22.5" cy="16" r=".9"/><circle cx="24.5" cy="11.5" r=".5"/></g></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
   </svg>
 

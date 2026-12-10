@@ -82,48 +82,74 @@ export const work = [
     line: { en: 'Site for an AI platform that turns multi-step tasks into plain-language commands.', bn: 'একটি এআই প্ল্যাটফর্মের সাইট, যা অনেক ধাপের কাজকে সাধারণ ভাষার কমান্ডে বদলায়।' } },
 ];
 
-/**
- * The team. Only people with `published: true` appear on the live site.
- *
- * Add real teammates only, with their own photo and their OK to be shown.
- * Open /?preview=team to see every slot below, including unpublished ones,
- * laid out as it will look. Nobody but you sees that view unless you share it.
- *
- * dept: leadership | engineering | ai | chain | design | support | marketing | hr
- */
-export const departments = {
-  leadership: { en: 'Leadership', bn: 'নেতৃত্ব' },
-  engineering: { en: 'Engineering', bn: 'ইঞ্জিনিয়ারিং' },
-  ai: { en: 'AI & voice', bn: 'এআই ও ভয়েস' },
-  chain: { en: 'Blockchain & IoT', bn: 'ব্লকচেইন ও আইওটি' },
-  design: { en: 'Design', bn: 'ডিজাইন' },
-  support: { en: 'Customer support', bn: 'কাস্টমার সাপোর্ট' },
-  marketing: { en: 'Marketing', bn: 'মার্কেটিং' },
-  hr: { en: 'HR & operations', bn: 'এইচআর ও অপারেশনস' },
+/* ───────────────────────────── Team & testimonials ─────────────────────────────
+
+  HOW SAMPLE CONTENT WORKS
+  - Entries with `sample: true` are fictional placeholders for the layout.
+    They are never shown as real: every sample card carries a visible
+    "Sample" label, has no portrait photo, no rating and no links.
+  - By default samples appear ONLY in preview links:
+        /?preview=team      /?preview=reviews     (or /?preview=all)
+  - The live site shows real entries only. To show the labelled samples on
+    the live site too, set showSamplesOnLiveSite to true.
+  - To add a real person or review: copy a sample, fill in the real details,
+    delete `sample: true`. Add people only with their consent and their own
+    photo; add testimonials only with a link to the original or written OK.
+*/
+export const showSamplesOnLiveSite = false;
+
+/** Countries the team section groups by, in this order. */
+export const countries = {
+  BD: { en: 'Bangladesh', bn: 'বাংলাদেশ' },
+  IN: { en: 'India', bn: 'ভারত' },
+  US: { en: 'United States', bn: 'যুক্তরাষ্ট্র', inText: { en: 'the United States', bn: 'যুক্তরাষ্ট্র' } },
+  AU: { en: 'Australia', bn: 'অস্ট্রেলিয়া' },
 };
 
 export const team = [
+  // ── Real ──
   {
-    published: true,
     name: 'Prisom Halder',
-    dept: 'leadership',
-    role: { en: 'Founder · full-stack & AI engineer', bn: 'প্রতিষ্ঠাতা · ফুল-স্ট্যাক ও এআই ইঞ্জিনিয়ার' },
-    place: { en: 'Dhaka, Bangladesh', bn: 'ঢাকা, বাংলাদেশ' },
-    photo: '/founder.webp',
-    links: { Portfolio: 'https://whitesoulx.github.io/Portfolio/', GitHub: 'https://github.com/whiteSoulX' },
+    title: { en: 'Founder · Full-stack & AI Engineer', bn: 'প্রতিষ্ঠাতা · ফুল-স্ট্যাক ও এআই ইঞ্জিনিয়ার' },
+    country: 'BD',
+    location: { en: 'Dhaka', bn: 'ঢাকা' },
+    photo: '/team/prisom.webp',
+    linkedin: '',
+    github: 'https://github.com/whiteSoulX',
   },
-  // ── Slots to fill with real people (unpublished until you set published: true) ──
-  { published: false, dept: 'engineering', role: { en: 'Frontend developer', bn: 'ফ্রন্টএন্ড ডেভেলপার' } },
-  { published: false, dept: 'engineering', role: { en: 'Web application developer', bn: 'ওয়েব অ্যাপ্লিকেশন ডেভেলপার' } },
-  { published: false, dept: 'engineering', role: { en: 'Backend developer', bn: 'ব্যাকএন্ড ডেভেলপার' } },
-  { published: false, dept: 'engineering', role: { en: 'Cross-platform app developer', bn: 'ক্রস-প্ল্যাটফর্ম অ্যাপ ডেভেলপার' } },
-  { published: false, dept: 'engineering', role: { en: 'QA engineer', bn: 'কিউএ ইঞ্জিনিয়ার' } },
-  { published: false, dept: 'ai', role: { en: 'AI & UI developer', bn: 'এআই ও ইউআই ডেভেলপার' } },
-  { published: false, dept: 'ai', role: { en: 'Voice agent (VoIP) engineer', bn: 'ভয়েস এজেন্ট (ভিওআইপি) ইঞ্জিনিয়ার' } },
-  { published: false, dept: 'chain', role: { en: 'Blockchain developer', bn: 'ব্লকচেইন ডেভেলপার' } },
-  { published: false, dept: 'chain', role: { en: 'IoT engineer', bn: 'আইওটি ইঞ্জিনিয়ার' } },
-  { published: false, dept: 'design', role: { en: 'UI/UX designer', bn: 'ইউআই/ইউএক্স ডিজাইনার' } },
-  { published: false, dept: 'support', role: { en: 'Customer support (Bangla & English)', bn: 'কাস্টমার সাপোর্ট (বাংলা ও ইংরেজি)' } },
-  { published: false, dept: 'marketing', role: { en: 'Marketing lead', bn: 'মার্কেটিং লিড' } },
-  { published: false, dept: 'hr', role: { en: 'HR & operations', bn: 'এইচআর ও অপারেশনস' } },
+
+  // ── Samples (fictional, for layout only) ──
+  { sample: true, name: 'Tahsin Ahmed', title: { en: 'Frontend Developer', bn: 'ফ্রন্টএন্ড ডেভেলপার' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
+  { sample: true, name: 'Nusrat Jahan', title: { en: 'UI/UX Designer', bn: 'ইউআই/ইউএক্স ডিজাইনার' }, country: 'BD', location: { en: 'Chattogram', bn: 'চট্টগ্রাম' }, photo: '', linkedin: '', github: '' },
+  { sample: true, name: 'Rakib Hasan', title: { en: 'Backend Developer', bn: 'ব্যাকএন্ড ডেভেলপার' }, country: 'BD', location: { en: 'Sylhet', bn: 'সিলেট' }, photo: '', linkedin: '', github: '' },
+  { sample: true, name: 'Arjun Mehta', title: { en: 'Full-stack Developer', bn: 'ফুল-স্ট্যাক ডেভেলপার' }, country: 'IN', location: { en: 'Bengaluru', bn: 'বেঙ্গালুরু' }, photo: '', linkedin: '', github: '' },
+  { sample: true, name: 'Priya Nair', title: { en: 'QA Engineer', bn: 'কিউএ ইঞ্জিনিয়ার' }, country: 'IN', location: { en: 'Kochi', bn: 'কোচি' }, photo: '', linkedin: '', github: '' },
+  { sample: true, name: 'Daniel Brooks', title: { en: 'AI & Voice Agent Engineer', bn: 'এআই ও ভয়েস এজেন্ট ইঞ্জিনিয়ার' }, country: 'US', location: { en: 'Austin, TX', bn: 'অস্টিন, টেক্সাস' }, photo: '', linkedin: '', github: '' },
+  { sample: true, name: 'Emily Carter', title: { en: 'Product Manager', bn: 'প্রোডাক্ট ম্যানেজার' }, country: 'US', location: { en: 'Seattle, WA', bn: 'সিয়াটল, ওয়াশিংটন' }, photo: '', linkedin: '', github: '' },
+  { sample: true, name: 'Liam Walker', title: { en: 'Blockchain Developer', bn: 'ব্লকচেইন ডেভেলপার' }, country: 'AU', location: { en: 'Sydney, NSW', bn: 'সিডনি' }, photo: '', linkedin: '', github: '' },
+  { sample: true, name: 'Chloe Nguyen', title: { en: 'IoT Engineer', bn: 'আইওটি ইঞ্জিনিয়ার' }, country: 'AU', location: { en: 'Melbourne, VIC', bn: 'মেলবোর্ন' }, photo: '', linkedin: '', github: '' },
 ];
+
+/**
+ * Client testimonials you collected yourself (Google reviews load on their
+ * own; see docs/SETUP.md). For a real one set verified: true and add `link`
+ * to the original review, or keep the client's written permission on file.
+ * `rating` (1–5) only if the client actually gave one, otherwise null.
+ */
+export const testimonials = [
+  // ── Samples (fictional, for layout only) ──
+  { sample: true, name: 'Client name', company: 'Sample company: clothing page', country: 'BD', category: { en: 'AI chatbot', bn: 'এআই চ্যাটবট' }, photo: '', rating: null, verified: false, link: '',
+    text: { en: 'Sample testimonial. A real client would describe here what changed after launch, for example how quickly night-time messages now get answered.', bn: 'নমুনা টেস্টিমোনিয়াল। একজন আসল ক্লায়েন্ট এখানে লিখবেন চালুর পর কী বদলেছে, যেমন রাতের মেসেজ এখন কত দ্রুত উত্তর পায়।' } },
+  { sample: true, name: 'Client name', company: 'Sample company: dental clinic', country: 'US', category: { en: 'Website & booking', bn: 'ওয়েবসাইট ও বুকিং' }, photo: '', rating: null, verified: false, link: '',
+    text: { en: 'Sample testimonial. Replace with a verified review about the website and online booking project, in the client’s own words.', bn: 'নমুনা টেস্টিমোনিয়াল। ওয়েবসাইট ও অনলাইন বুকিং প্রজেক্ট নিয়ে ক্লায়েন্টের নিজের ভাষায় যাচাই করা রিভিউ দিয়ে বদলান।' } },
+  { sample: true, name: 'Client name', company: 'Sample company: logistics', country: 'IN', category: { en: 'IoT & automation', bn: 'আইওটি ও অটোমেশন' }, photo: '', rating: null, verified: false, link: '',
+    text: { en: 'Sample testimonial. Replace with a verified review about an IoT or automation project.', bn: 'নমুনা টেস্টিমোনিয়াল। আইওটি বা অটোমেশন প্রজেক্ট নিয়ে যাচাই করা রিভিউ দিয়ে বদলান।' } },
+  { sample: true, name: 'Client name', company: 'Sample company: fintech startup', country: 'AU', category: { en: 'Blockchain', bn: 'ব্লকচেইন' }, photo: '', rating: null, verified: false, link: '',
+    text: { en: 'Sample testimonial. Replace with a verified review about a blockchain or web application project.', bn: 'নমুনা টেস্টিমোনিয়াল। ব্লকচেইন বা ওয়েব অ্যাপ্লিকেশন প্রজেক্ট নিয়ে যাচাই করা রিভিউ দিয়ে বদলান।' } },
+];
+
+/** Which samples may render on this page view. */
+export function samplesAllowed(kind) {
+  const p = new URLSearchParams(location.search).get('preview');
+  return showSamplesOnLiveSite || p === kind || p === 'all';
+}

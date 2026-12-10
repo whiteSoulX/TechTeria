@@ -39,6 +39,14 @@ English and Bangla, works on phones first.
 
 Things deliberately **not** copied: fake "13 people viewing now" counters, a 5.0 rating shown with zero reviews, or made-up testimonials.
 
+## Team and testimonials (`src/catalog.js`)
+
+- **Meet Our Global Team**: profiles grouped by country (Bangladesh, India, United States, Australia), each with a portrait, name, job title, location, LinkedIn and GitHub.
+- **What Our Clients Say**: live Google reviews, reviews pasted into `public/reviews.json`, and testimonials you add with `verified: true`. Each card can show a company, country, project category and an optional photo. Stars appear only for a genuine rating.
+- **Sample content**: entries marked `sample: true` are fictional placeholders for the layout. They always carry a visible "Sample" label, an illustrated portrait, no rating and no links. They show only at `/?preview=team`, `/?preview=reviews` or `/?preview=all`, unless you set `showSamplesOnLiveSite = true`.
+- **Adding someone real**: copy a sample, fill in the real details, remove `sample: true`, and add their photo under `public/team/`. Add people only with their consent. Add testimonials only with a link to the original review or the client's written OK.
+- The team section stays hidden on the live site until at least one real teammate besides the founder is added.
+
 ## Before you publish: check these in `src/config.js`
 
 | Setting | Why |

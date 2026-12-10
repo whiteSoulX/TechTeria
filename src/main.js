@@ -14,6 +14,7 @@ import { initActionBar, initReferral } from './modules/misc.js';
 import { initIndustry } from './modules/industry.js';
 import { initGreeter } from './modules/greeter.js';
 import { initCatalog } from './modules/catalog.js';
+import { initTeam } from './modules/team.js';
 
 captureAttribution();
 initLang();
@@ -29,6 +30,7 @@ initPricing();
 initAudit();
 initReviews();
 initCatalog();
+initTeam();
 initContact();
 initChat();
 initActionBar();
