@@ -1,88 +1,115 @@
 import { $, h, t, num, onLang, getLang } from '../lib/core.js';
 import { S } from '../i18n.js';
 import { config, foundingActive } from '../config.js';
+import { testimonials, countries, samplesAllowed } from '../catalog.js';
+import { flag, avatar, svgUse } from '../lib/people.js';
 
 /**
- * Real reviews only. Sources, in order:
- *   1. /api/reviews — live from Google (Places API), set up on Netlify
- *   2. /reviews.json — reviews you paste in by hand (Google or Facebook)
- * With none, the section says so plainly and invites the first clients.
+ * "What Our Clients Say". Sources, all merged into one card style:
+ *   1. /api/reviews  live Google reviews (Places API)        → verified, rated
+ *   2. /reviews.json  real reviews pasted in by hand           → verified by source link
+ *   3. src/catalog.js testimonials with verified: true         → verified client
+ *   4. src/catalog.js samples, only where samplesAllowed('reviews')
+ * Stars appear only for a genuine rating. With no real reviews the section
+ * says so plainly and invites the founding clients.
  */
+const L = {
+  verifiedGoogle: { en: 'Verified Google review', bn: 'যাচাই করা গুগল রিভিউ' },
+  verifiedFacebook: { en: 'Verified Facebook review', bn: 'যাচাই করা ফেসবুক রিভিউ' },
+  verifiedClient: { en: 'Verified client', bn: 'যাচাই করা ক্লায়েন্ট' },
+  sample: { en: 'Sample testimonial · not a real review', bn: 'নমুনা টেস্টিমোনিয়াল · আসল রিভিউ নয়' },
+  sampleNote: {
+    en: 'The cards marked “Sample” only show the layout. They are not real reviews and will be replaced by verified client feedback.',
+    bn: '“নমুনা” লেখা কার্ডগুলো শুধু লেআউট দেখায়। এগুলো আসল রিভিউ নয়, যাচাই করা ক্লায়েন্ট রিভিউ দিয়ে বদলানো হবে।',
+  },
+  original: { en: 'See original', bn: 'মূল রিভিউ দেখুন' },
+  prev: { en: 'Previous testimonials', bn: 'আগের টেস্টিমোনিয়াল' },
+  next: { en: 'Next testimonials', bn: 'পরের টেস্টিমোনিয়াল' },
+};
+
+async function getJson(url) {
+  try {
+    const r = await fetch(url, { headers: { Accept: 'application/json' } });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+
+function fromReview(r, fallbackSource) {
+  const source = r.source || fallbackSource;
+  return {
+    name: r.author || r.name || '',
+    company: r.company || '',
+    country: r.country || '',
+    category: r.category || '',
+    text: r.text || '',
+    photo: r.avatar || r.photo || '',
+    rating: Number(r.rating) || null,
+    date: r.date || '',
+    relative: r.relative || '',
+    link: r.link || r.authorUrl || '',
+    verified: source === 'facebook' ? 'facebook' : 'google',
+  };
+}
+
 async function load() {
-  for (const url of ['/api/reviews', '/reviews.json']) {
-    try {
-      const r = await fetch(url, { headers: { Accept: 'application/json' } });
-      if (!r.ok) continue;
-      const data = await r.json();
-      if (Array.isArray(data?.reviews) && data.reviews.length) return data;
-    } catch {}
-  }
-  return null;
+  const [google, manual] = await Promise.all([getJson('/api/reviews'), getJson('/reviews.json')]);
+  const items = [];
+  if (google?.reviews?.length) items.push(...google.reviews.map((r) => fromReview(r, 'google')));
+  if (manual?.reviews?.length) items.push(...manual.reviews.filter((r) => r.link).map((r) => fromReview(r, r.source || 'google')));
+  testimonials.filter((x) => !x.sample && x.verified).forEach((x) => items.push({ ...x, verified: 'client' }));
+  const samples = samplesAllowed('reviews') ? testimonials.filter((x) => x.sample).map((x) => ({ ...x, verified: 'sample' })) : [];
+  return { items, samples, google: google?.reviews?.length ? google : null };
 }
 
-const COLORS = ['#5b4bd1', '#0f8a5f', '#c2410c', '#1d4ed8', '#9d174d', '#0e7490'];
-const colorFor = (name = '') => COLORS[[...name].reduce((s, c) => s + c.charCodeAt(0), 0) % COLORS.length];
-
-const SVG = 'http://www.w3.org/2000/svg';
-function star(on) {
-  const svg = document.createElementNS(SVG, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  if (on) svg.setAttribute('class', 'on');
-  const use = document.createElementNS(SVG, 'use');
-  use.setAttribute('href', '#i-star');
-  svg.append(use);
-  return svg;
-}
 function stars(rating, size = 'sm') {
   const full = Math.round(Number(rating) || 0);
-  return h('span', { class: `stars stars-${size}`, role: 'img', 'aria-label': `${rating} / 5` }, ...[1, 2, 3, 4, 5].map((i) => star(i <= full)));
+  return h('span', { class: `stars stars-${size}`, role: 'img', 'aria-label': `${rating} / 5` },
+    ...[1, 2, 3, 4, 5].map((i) => svgUse('i-star', i <= full ? 'on' : '')));
 }
-function relDate(r) {
+
+function when(r) {
   if (r.relative && getLang() === 'en') return r.relative;
   if (!r.date) return r.relative || '';
   try {
     return new Intl.DateTimeFormat(getLang() === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(r.date));
-  } catch { return r.relative || ''; }
+  } catch { return ''; }
+}
+
+function badge(r) {
+  if (r.verified === 'sample') return h('span', { class: 'tbadge is-sample' }, t(L.sample));
+  const label = r.verified === 'facebook' ? L.verifiedFacebook : r.verified === 'client' ? L.verifiedClient : L.verifiedGoogle;
+  return h('span', { class: 'tbadge is-verified' }, svgUse('i-check', 'i'), t(label));
 }
 
 function card(r) {
-  const src = r.source === 'facebook' ? t(S.facebook) : t(S.google);
-  const text = h('p', { class: 'review-text' }, r.text || '');
-  const more = h('button', { type: 'button', class: 'link review-more', onclick: () => { text.classList.add('is-open'); more.remove(); } }, t(S.revMore));
-  const avatar = r.avatar
-    ? h('img', { class: 'review-avatar', src: r.avatar, alt: '', width: 40, height: 40, loading: 'lazy', referrerpolicy: 'no-referrer' })
-    : h('span', { class: 'review-avatar', style: `background:${colorFor(r.author)}` }, (r.author || '?').trim().charAt(0).toUpperCase());
-  const name = r.authorUrl ? h('a', { href: r.authorUrl, target: '_blank', rel: 'noopener' }, r.author) : h('strong', {}, r.author);
-  return h('article', { class: 'review' },
-    h('header', {}, avatar, h('div', {}, name, h('small', {}, relDate(r)))),
-    stars(r.rating),
+  const body = t(r.text) || '';
+  const text = h('p', { class: 'tcard-text' }, body);
+  const more = body.length > 280
+    ? h('button', { type: 'button', class: 'link tcard-more', onclick: () => { text.classList.add('is-open'); more.remove(); } }, t(S.revMore))
+    : null;
+  const place = r.country ? t(countries[r.country]) || r.country : '';
+  const sample = r.verified === 'sample';
+  return h('article', { class: `tcard${sample ? ' is-sample' : ''}` },
+    h('div', { class: 'tcard-top' },
+      r.rating && !sample ? stars(r.rating) : h('span', { class: 'tcard-quote', 'aria-hidden': 'true' }, '“'),
+      badge(r)),
     text,
-    (r.text || '').length > 260 ? more : null,
-    h('footer', {}, r.link ? h('a', { href: r.link, target: '_blank', rel: 'noopener' }, t(S.revFrom, src)) : h('span', {}, t(S.revFrom, src))));
+    more,
+    h('footer', { class: 'tcard-foot' },
+      avatar(r.name, sample ? '' : r.photo),
+      h('div', { class: 'tcard-who' },
+        h('strong', {}, r.name),
+        r.company ? h('span', {}, r.company) : null,
+        h('span', { class: 'tcard-meta' }, r.country ? flag(r.country) : null, [place, when(r)].filter(Boolean).join(' · ')))),
+    h('div', { class: 'tcard-end' },
+      r.category ? h('span', { class: 'tcard-cat' }, t(r.category)) : h('span'),
+      r.link && !sample ? h('a', { class: 'tcard-link', href: r.link, target: '_blank', rel: 'noopener' }, t(L.original)) : null));
 }
 
 export function initReviews() {
   const root = $('#reviews-root');
   if (!root) return;
   let data = null;
-  let loaded = false;
-
-  function render() {
-    if (!loaded) return;
-    if (!data) return renderEmpty();
-    const avg = data.rating ?? data.reviews.reduce((s, r) => s + Number(r.rating || 0), 0) / data.reviews.length;
-    const total = data.total ?? data.reviews.length;
-    root.replaceChildren(
-      h('div', { class: 'review-summary' },
-        h('strong', { class: 'review-avg' }, new Intl.NumberFormat(getLang() === 'bn' ? 'bn-BD' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(avg)),
-        h('div', {}, stars(avg, 'lg'), data.url
-          ? h('a', { href: data.url, target: '_blank', rel: 'noopener' }, t(S.revCount, num(total)))
-          : h('span', {}, t(S.revCount, num(total)))),
-        writeLinks()),
-      h('div', { class: 'review-grid' }, ...data.reviews.slice(0, 9).map(card)),
-      data.attribution ? h('p', { class: 'small-note' }, data.attribution) : null);
-  }
 
   function writeLinks() {
     return h('div', { class: 'review-write' },
@@ -90,20 +117,56 @@ export function initReviews() {
       config.facebookReviewUrl ? h('a', { class: 'btn btn-line btn-sm', href: config.facebookReviewUrl, target: '_blank', rel: 'noopener' }, t(S.revWriteFb)) : null);
   }
 
-  function renderEmpty() {
-    root.replaceChildren(
-      h('div', { class: 'review-empty' },
-        h('div', { class: 'review-ghosts', 'aria-hidden': 'true' }, h('span'), h('span'), h('span')),
-        h('div', {},
-          h('h3', {}, t(S.revEmptyH)),
-          h('p', {}, t(S.revEmptyP, num(config.founding.discountPercent), num(config.founding.total))),
-          h('p', { class: 'muted' }, t(S.revEmptyAlt)),
-          h('div', { class: 'review-empty-ctas' },
-            foundingActive() ? h('a', { class: 'btn btn-ink', href: '#pricing' }, t(S.revEmptyCta)) : null,
-            h('a', { class: 'link', href: '#build' }, t({ en: 'Try the demo bot', bn: 'ডেমো বট চালান' }))),
-          writeLinks())));
+  function emptyState() {
+    return h('div', { class: 'review-empty' },
+      h('div', { class: 'review-ghosts', 'aria-hidden': 'true' }, h('span'), h('span'), h('span')),
+      h('div', {},
+        h('h3', {}, t(S.revEmptyH)),
+        h('p', {}, t(S.revEmptyP, num(config.founding.discountPercent), num(config.founding.total))),
+        h('p', { class: 'muted' }, t(S.revEmptyAlt)),
+        h('div', { class: 'review-empty-ctas' },
+          foundingActive() ? h('a', { class: 'btn btn-ink', href: '#pricing' }, t(S.revEmptyCta)) : null,
+          h('a', { class: 'link', href: '#build' }, t({ en: 'Try the demo bot', bn: 'ডেমো বট চালান' }))),
+        writeLinks()));
   }
 
-  load().then((d) => { data = d; loaded = true; render(); });
+  function summary() {
+    const rated = data.items.filter((r) => r.rating);
+    if (!rated.length) return h('div', { class: 'review-summary' }, writeLinks());
+    const g = data.google;
+    const avg = g?.rating ?? rated.reduce((s, r) => s + r.rating, 0) / rated.length;
+    const total = g?.total ?? rated.length;
+    return h('div', { class: 'review-summary' },
+      h('strong', { class: 'review-avg' }, new Intl.NumberFormat(getLang() === 'bn' ? 'bn-BD' : 'en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(avg)),
+      h('div', {}, stars(avg, 'lg'), g?.url
+        ? h('a', { href: g.url, target: '_blank', rel: 'noopener' }, t(S.revCount, num(total)))
+        : h('span', {}, t(S.revCount, num(total)))),
+      writeLinks());
+  }
+
+  function carousel(list) {
+    const track = h('div', { class: 'tcar-track', tabindex: '0', role: 'region', 'aria-label': t({ en: 'Client testimonials', bn: 'ক্লায়েন্ট টেস্টিমোনিয়াল' }) }, ...list.map(card));
+    const step = (dir) => track.scrollBy({ left: dir * track.clientWidth * 0.9, behavior: 'smooth' });
+    const nav = list.length > 3
+      ? h('div', { class: 'tcar-nav' },
+        h('button', { type: 'button', class: 'tcar-btn', 'aria-label': t(L.prev), onclick: () => step(-1) }, '‹'),
+        h('button', { type: 'button', class: 'tcar-btn', 'aria-label': t(L.next), onclick: () => step(1) }, '›'))
+      : null;
+    return h('div', { class: `tcar${nav ? ' has-nav' : ''}` }, nav, track); // h() skips null
+  }
+
+  function render() {
+    if (!data) return;
+    const { items, samples } = data;
+    if (!items.length && !samples.length) { root.replaceChildren(emptyState()); return; }
+    root.replaceChildren(...[
+      items.length ? summary() : null,
+      samples.length ? h('p', { class: 'sample-note' }, t(L.sampleNote)) : null,
+      carousel([...items, ...samples]),
+      !items.length ? emptyState() : null,
+    ].filter(Boolean));
+  }
+
+  load().then((d) => { data = d; render(); });
   onLang(render);
 }
