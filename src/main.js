@@ -13,6 +13,7 @@ import { initChat } from './modules/chat.js';
 import { initActionBar, initReferral } from './modules/misc.js';
 import { initIndustry } from './modules/industry.js';
 import { initGreeter } from './modules/greeter.js';
+import { initCatalog } from './modules/catalog.js';
 
 captureAttribution();
 initLang();
@@ -27,6 +28,7 @@ initCalc();
 initPricing();
 initAudit();
 initReviews();
+initCatalog();
 initContact();
 initChat();
 initActionBar();

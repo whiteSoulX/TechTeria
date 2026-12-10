@@ -54,7 +54,9 @@
       <nav class="nav" aria-label="Main">
         <a href="#build" data-i18n="nav.build">Build a demo</a>
         <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#work" data-i18n="nav.work">Our work</a>
+        <a href="#about" data-i18n="nav.team">Team</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
       </nav>
       <div class="header-actions">
@@ -317,7 +319,29 @@
       </div>
     </section>
 
-    <!-- ───────────── Morning: reviews ───────────── -->
+    <!-- ───────────── Services ───────────── -->
+    <section class="section dawn" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="sv.h2">More than chatbots. One team for what your business runs on.</h2>
+          <p data-i18n="sv.p">Voice agents that answer calls, websites, apps, blockchain and IoT systems. Tell us the problem and we'll send a plan and a price.</p>
+        </div>
+        <div class="services" id="services-root"></div>
+      </div>
+    </section>
+
+    <!-- ───────────── Morning: real work ───────────── -->
+    <section class="section paper" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="wk.h2">Work we've built</h2>
+          <p data-i18n="wk.p">Live projects you can open and try right now. Real links, not mockups.</p>
+        </div>
+        <div class="work-grid" id="work-root"></div>
+      </div>
+    </section>
+
+    <!-- ───────────── Reviews ───────────── -->
     <section class="section paper" id="reviews">
       <div class="wrap">
         <div class="section-head">
@@ -343,6 +367,7 @@
             <a class="link" href="https://whitesoulx.github.io/Portfolio/" target="_blank" rel="noopener" data-i18n="f.work">See my other work</a>
           </div>
         </div>
+        <div class="team" id="team-root" hidden></div>
         <ul class="trust">
           <li><h3 data-i18n="t.1h">You pay after it's live</h3><p data-i18n="t.1p">Check the bot on your own page first. If it doesn't answer the way you want, you don't pay.</p></li>
           <li><h3 data-i18n="t.2h">No Facebook password</h3><p data-i18n="t.2p">You give TechTeria page access from your Meta settings and can remove it any time.</p></li>
@@ -412,6 +437,12 @@
               <option value="fb">Facebook Page Auto-Reply (৳2,500–3,500)</option>
               <option value="web">Quick Start Chatbot ($50)</option>
               <option value="lead">Chatbot + Lead Capture ($100)</option>
+              <option value="voice" data-i18n="opt.voice">AI voice agent for phone calls</option>
+              <option value="website" data-i18n="opt.website">Website or landing page</option>
+              <option value="webapp" data-i18n="opt.webapp">Web application / SaaS</option>
+              <option value="software" data-i18n="opt.software">Custom software or mobile app</option>
+              <option value="blockchain" data-i18n="opt.blockchain">Blockchain solution</option>
+              <option value="iot" data-i18n="opt.iot">IoT & automation</option>
             </select>
           </label>
 
@@ -469,6 +500,7 @@
         <p data-i18n="foot.p">AI chatbots and auto-reply for small businesses. Dhaka and worldwide.</p>
       </div>
       <ul class="footer-links">
+        <li><a href="#services" data-i18n="foot.services">Services: voice agents, web, apps, blockchain, IoT</a></li>
         <li><a href="/tools/messenger-link.html" data-i18n="foot.tool">Free tool: Messenger & WhatsApp link + QR code</a></li>
         <li><a href="#refer" data-i18n="foot.refer">Refer a business</a></li>
         <li><a href="https://www.facebook.com/profile.php?id=61596403485154" target="_blank" rel="noopener">Facebook</a></li>
@@ -547,6 +579,11 @@
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.5L12 12.5 3.5 8z M3.5 12l8.5 4.5 8.5-4.5 M3.5 16l8.5 4.5 8.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9h17M8 13.5l2 2-2 2M12.5 17.5h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chain" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="9" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12.5" y="8.5" width="9" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
   </svg>
 
