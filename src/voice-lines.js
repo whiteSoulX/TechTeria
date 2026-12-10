@@ -25,7 +25,7 @@ const base = {
     hello_evening: 'Good evening!',
     hello_night: "Hello, night owl! Your customers are awake too.",
     intro: "I'm Teria, TechTeria's AI assistant. I reply to your customers in seconds, day or night, in Bangla and English, and I save every order for you.",
-    open: "I'm Teria, TechTeria's AI assistant. What are you looking for today? I can answer your questions, show you a live demo for your business, or book a free consultation with our team. Pick one below, or just tell me.",
+    open: "I'm Teria, TechTeria's AI assistant. How can I help you today? I can answer your questions, show you a live demo for your business, or book a free consultation with our team. Tap one below, or just tell me.",
     book: "Lovely. Pick a day and a time that suits you, leave your WhatsApp number, and our team will call you.",
     booked: "You're booked! We'll confirm on WhatsApp shortly. Anything else I can do for you?",
     chat: "Sure. Type your question below and I'll answer right away.",
@@ -39,7 +39,7 @@ const base = {
     hello_evening: 'শুভ সন্ধ্যা!',
     hello_night: 'এত রাতেও জেগে আছেন! আপনার কাস্টমাররাও জেগে আছে।',
     intro: 'আমি টেরিয়া, টেকটেরিয়ার এআই অ্যাসিস্ট্যান্ট। দিন হোক বা রাত, কয়েক সেকেন্ডে আপনার কাস্টমারদের উত্তর দিই, বাংলা আর ইংরেজিতে, আর প্রতিটা অর্ডার আপনার জন্য রেখে দিই।',
-    open: 'আমি টেরিয়া, টেকটেরিয়ার এআই অ্যাসিস্ট্যান্ট। আজ কী খুঁজছেন? আপনার প্রশ্নের উত্তর দিতে পারি, আপনার ব্যবসার জন্য লাইভ ডেমো দেখাতে পারি, অথবা আমাদের টিমের সাথে একটা ফ্রি কনসালটেশন বুক করে দিতে পারি। নিচ থেকে একটা বেছে নিন, অথবা মুখে বলুন।',
+    open: 'আমি টেরিয়া, টেকটেরিয়ার এআই অ্যাসিস্ট্যান্ট। আজ আপনাকে কীভাবে সাহায্য করতে পারি? আপনার প্রশ্নের উত্তর দিতে পারি, আপনার ব্যবসার জন্য লাইভ ডেমো দেখাতে পারি, অথবা আমাদের টিমের সাথে একটা ফ্রি কনসালটেশন বুক করে দিতে পারি। নিচ থেকে একটা বেছে নিন, অথবা মুখে বলুন।',
     book: 'দারুণ। আপনার সুবিধামতো একটা দিন আর সময় বেছে নিন, হোয়াটসঅ্যাপ নম্বরটা দিন, আমাদের টিম আপনাকে ফোন করবে।',
     booked: 'বুকিং হয়ে গেছে! কিছুক্ষণের মধ্যে হোয়াটসঅ্যাপে নিশ্চিত করব। আর কিছু করতে পারি?',
     chat: 'অবশ্যই। নিচে আপনার প্রশ্নটা লিখুন, আমি এখনই উত্তর দিচ্ছি।',
@@ -55,7 +55,7 @@ for (const [k, v] of Object.entries(VOICE_TYPES)) {
 }
 
 export const LINES = base;
-export const LINE_VERSION = '2';
+export const LINE_VERSION = '3';
 
 /** Words a visitor might say for each business, in English, Banglish and Bangla. */
 export const TYPE_WORDS = {

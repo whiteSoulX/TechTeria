@@ -113,70 +113,124 @@ export const teamGroups = {
   ops: { en: 'Business & operations', bn: 'ব্যবসা ও অপারেশনস' },
 };
 
+/*
+  Team cards. `bio` = what this person does for a client, in plain words.
+  `skills` = short tags. `topic` = what a visitor wants to talk about when
+  they tap "Ask" (goes into the WhatsApp message). Photos: put a square
+  photo (at least 400×400) in public/team/ and set `photo`.
+  Bios below were drafted from each person's role; edit them freely.
+*/
 export const team = [
   // ── Real ──
   {
     name: 'Prisom Halder',
-    group: 'dev',
+    group: 'dev', icon: 'i-globe',
     title: { en: 'Founder · Full-stack Developer (frontend & backend)', bn: 'প্রতিষ্ঠাতা · ফুল-স্ট্যাক ডেভেলপার (ফ্রন্টএন্ড ও ব্যাকএন্ড)' },
+    bio: {
+      en: 'Plans your project with you, then builds it end to end: the website, the admin dashboard and the server behind your assistant. Your one contact from demo to launch.',
+      bn: 'আপনার সাথে বসে প্রজেক্ট প্ল্যান করেন, তারপর পুরোটা বানান: ওয়েবসাইট, অ্যাডমিন ড্যাশবোর্ড আর অ্যাসিস্ট্যান্টের পেছনের সার্ভার। ডেমো থেকে লঞ্চ পর্যন্ত আপনার একমাত্র যোগাযোগ।',
+    },
+    skills: ['React', 'Node.js', 'Python', 'Solidity', 'Claude & OpenAI APIs'],
+    topic: { en: 'a website, web app or chatbot', bn: 'ওয়েবসাইট, ওয়েব অ্যাপ বা চ্যাটবট' },
     country: 'BD',
     location: { en: 'Dhaka', bn: 'ঢাকা' },
     photo: '/team/prisom.webp',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/prisom',
     github: 'https://github.com/whiteSoulX',
   },
   {
     name: 'Rifat Akanda',
-    group: 'dev',
+    group: 'dev', icon: 'i-chip',
     title: { en: 'AI/ML & DevOps Engineer · Full-stack', bn: 'এআই/এমএল ও ডেভঅপস ইঞ্জিনিয়ার · ফুল-স্ট্যাক' },
+    bio: {
+      en: 'Teaches the AI behind your assistant your own prices and policies, and keeps your servers, deployments and backups running smoothly.',
+      bn: 'আপনার অ্যাসিস্ট্যান্টের পেছনের এআই-কে আপনার নিজের দাম ও নিয়ম শেখান, আর সার্ভার, ডিপ্লয়মেন্ট ও ব্যাকআপ ঠিকঠাক চালু রাখেন।',
+    },
+    skills: ['Machine learning', 'DevOps', 'Cloud hosting', 'Full-stack'],
+    topic: { en: 'AI and hosting', bn: 'এআই ও হোস্টিং' },
     country: 'BD', location: { en: '', bn: '' },
     photo: '', // add /team/rifat.webp
     linkedin: '', github: '',
   },
   {
     name: 'Rifa Mahmud',
-    group: 'dev',
+    group: 'dev', icon: 'i-phone',
     title: { en: 'AI/ML & Cross-platform Developer', bn: 'এআই/এমএল ও ক্রস-প্ল্যাটফর্ম ডেভেলপার' },
+    bio: {
+      en: 'Builds the Android and iOS app your customers install, from one codebase, with smart AI features inside.',
+      bn: 'একটা কোডবেস থেকে আপনার কাস্টমারদের জন্য অ্যান্ড্রয়েড ও আইওএস অ্যাপ বানান, ভেতরে স্মার্ট এআই ফিচারসহ।',
+    },
+    skills: ['Machine learning', 'Cross-platform apps', 'Android', 'iOS'],
+    topic: { en: 'a mobile app', bn: 'মোবাইল অ্যাপ' },
     country: 'BD', location: { en: '', bn: '' },
     photo: '', // add /team/rifa.webp
     linkedin: '', github: '',
   },
   {
     name: 'Rudra Halder',
-    group: 'dev',
+    group: 'dev', icon: 'i-layers',
     title: { en: 'Frontend Developer · UI/UX', bn: 'ফ্রন্টএন্ড ডেভেলপার · ইউআই/ইউএক্স' },
+    bio: {
+      en: 'Designs the screens your customers see and turns them into fast, mobile-friendly pages that make ordering easy.',
+      bn: 'আপনার কাস্টমাররা যে স্ক্রিন দেখেন তা ডিজাইন করেন, আর সেটাকে দ্রুত, মোবাইল-ফ্রেন্ডলি পেজে রূপ দেন যাতে অর্ডার করা সহজ হয়।',
+    },
+    skills: ['UI/UX design', 'Frontend', 'Responsive web'],
+    topic: { en: 'design and frontend', bn: 'ডিজাইন ও ফ্রন্টএন্ড' },
     country: 'BD', location: { en: '', bn: '' },
     photo: '', // add /team/rudra.webp
     linkedin: '', github: '',
   },
   {
     name: 'Tithi',
-    group: 'chain',
+    group: 'chain', icon: 'i-chain',
     title: { en: 'Blockchain Developer', bn: 'ব্লকচেইন ডেভেলপার' },
+    bio: {
+      en: 'Writes smart contracts and tests them before launch, so payments and records in your app work exactly as agreed.',
+      bn: 'স্মার্ট কন্ট্র্যাক্ট লেখেন ও লঞ্চের আগে পরীক্ষা করেন, যাতে আপনার অ্যাপের পেমেন্ট আর রেকর্ড ঠিক চুক্তিমতো কাজ করে।',
+    },
+    skills: ['Solidity', 'Smart contracts', 'Testing'],
+    topic: { en: 'smart contracts', bn: 'স্মার্ট কন্ট্র্যাক্ট' },
     country: 'BD', location: { en: '', bn: '' },
     photo: '', linkedin: '', github: '',
   },
   {
     name: 'Muskan',
-    group: 'chain',
+    group: 'chain', icon: 'i-chain',
     title: { en: 'Blockchain Developer', bn: 'ব্লকচেইন ডেভেলপার' },
+    bio: {
+      en: 'Puts records your customers need to trust, such as certificates, ownership or supply logs, on the blockchain so anyone can verify them.',
+      bn: 'সার্টিফিকেট, মালিকানা বা সাপ্লাই লগের মতো যেসব রেকর্ডে কাস্টমারের আস্থা দরকার, সেগুলো ব্লকচেইনে রাখেন যাতে যে কেউ যাচাই করতে পারে।',
+    },
+    skills: ['Blockchain records', 'Verification', 'Web3'],
+    topic: { en: 'blockchain records', bn: 'ব্লকচেইন রেকর্ড' },
     country: 'BD', location: { en: '', bn: '' },
     photo: '', linkedin: '', github: '',
   },
   {
     name: 'Minhaz Hossain',
-    group: 'chain',
+    group: 'chain', icon: 'i-chain',
     title: { en: 'Blockchain Developer', bn: 'ব্লকচেইন ডেভেলপার' },
+    bio: {
+      en: 'Connects crypto wallets and token payments to your website or app, and keeps the contract code secure.',
+      bn: 'আপনার ওয়েবসাইট বা অ্যাপে ক্রিপ্টো ওয়ালেট ও টোকেন পেমেন্ট যুক্ত করেন, আর কন্ট্র্যাক্ট কোড সুরক্ষিত রাখেন।',
+    },
+    skills: ['Wallet integration', 'Token payments', 'Security'],
+    topic: { en: 'wallets and token payments', bn: 'ওয়ালেট ও টোকেন পেমেন্ট' },
     country: 'BD', location: { en: '', bn: '' },
     photo: '', linkedin: '', github: '',
   },
 
-  // ── Demo profiles (fictional, for layout only) ──
-  { sample: true, group: 'ops', name: 'Farzana Akter', title: { en: 'Marketing Lead', bn: 'মার্কেটিং লিড' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
-  { sample: true, group: 'ops', name: 'Sabbir Hossain', title: { en: 'Sales Executive', bn: 'সেলস এক্সিকিউটিভ' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
-  { sample: true, group: 'ops', name: 'Tanvir Rahman', title: { en: 'Team Lead · Project Manager', bn: 'টিম লিড · প্রজেক্ট ম্যানেজার' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
-  { sample: true, group: 'ops', name: 'Mehnaz Chowdhury', title: { en: 'HR Manager', bn: 'এইচআর ম্যানেজার' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
-  { sample: true, group: 'ops', name: 'Imran Kabir', title: { en: 'Customer Support', bn: 'কাস্টমার সাপোর্ট' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '' },
+  // ── Demo profiles (fictional, for layout only; shown only with ?preview=team) ──
+  { sample: true, group: 'ops', icon: 'i-star', name: 'Farzana Akter', title: { en: 'Marketing Lead', bn: 'মার্কেটিং লিড' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '',
+    bio: { en: 'Sample text: plans the campaigns and posts that bring new customers to your page.', bn: 'নমুনা লেখা: আপনার পেজে নতুন কাস্টমার আনার ক্যাম্পেইন ও পোস্ট পরিকল্পনা করেন।' }, skills: ['Campaigns', 'Content'] },
+  { sample: true, group: 'ops', icon: 'i-chat', name: 'Sabbir Hossain', title: { en: 'Sales Executive', bn: 'সেলস এক্সিকিউটিভ' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '',
+    bio: { en: 'Sample text: walks you through packages and prices and sets up your free demo.', bn: 'নমুনা লেখা: প্যাকেজ ও দাম বুঝিয়ে দেন আর আপনার ফ্রি ডেমো ঠিক করেন।' }, skills: ['Demos', 'Quotes'] },
+  { sample: true, group: 'ops', icon: 'i-cal', name: 'Tanvir Rahman', title: { en: 'Team Lead · Project Manager', bn: 'টিম লিড · প্রজেক্ট ম্যানেজার' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '',
+    bio: { en: 'Sample text: keeps your project on schedule and sends you an update every week.', bn: 'নমুনা লেখা: আপনার প্রজেক্ট সময়মতো রাখেন আর প্রতি সপ্তাহে আপডেট পাঠান।' }, skills: ['Planning', 'Updates'] },
+  { sample: true, group: 'ops', icon: 'i-shield', name: 'Mehnaz Chowdhury', title: { en: 'HR Manager', bn: 'এইচআর ম্যানেজার' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '',
+    bio: { en: 'Sample text: hires and onboards the people who build and support your system.', bn: 'নমুনা লেখা: যারা আপনার সিস্টেম বানায় ও সাপোর্ট দেয়, তাদের নিয়োগ ও প্রশিক্ষণ দেন।' }, skills: ['Hiring', 'Onboarding'] },
+  { sample: true, group: 'ops', icon: 'i-wa', name: 'Imran Kabir', title: { en: 'Customer Support', bn: 'কাস্টমার সাপোর্ট' }, country: 'BD', location: { en: 'Dhaka', bn: 'ঢাকা' }, photo: '', linkedin: '', github: '',
+    bio: { en: 'Sample text: answers your questions after launch and passes changes to the developers.', bn: 'নমুনা লেখা: লঞ্চের পর আপনার প্রশ্নের উত্তর দেন আর পরিবর্তনগুলো ডেভেলপারদের কাছে পাঠান।' }, skills: ['Support', 'Updates'] },
 ];
 
 /**

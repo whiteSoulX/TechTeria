@@ -6,20 +6,20 @@
   <title>TechTeria · AI chatbots & Facebook page auto-reply</title>
   <meta name="description" content="AI chatbots and Facebook page auto-reply for small businesses in Bangladesh and worldwide. Replies in Bangla, English and Banglish, saves every order, live in 24–48 hours. Pay only after it works." />
   <meta name="theme-color" content="#0a1020" />
-  <link rel="canonical" href="https://techteria.netlify.app/" />
+  <link rel="canonical" href="https://techteria.vercel.app/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TechTeria · Every message answered. Even at 2 AM." />
   <meta property="og:description" content="AI auto-reply for your Facebook page or website. Bangla, English and Banglish. From ৳2,500 / $50, pay only after it works." />
-  <meta property="og:url" content="https://techteria.netlify.app/" />
-  <meta property="og:image" content="https://techteria.netlify.app/og.png" />
+  <meta property="og:url" content="https://techteria.vercel.app/" />
+  <meta property="og:image" content="https://techteria.vercel.app/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "TechTeria",
-    "url": "https://techteria.netlify.app/",
+    "url": "https://techteria.vercel.app/",
     "description": "AI chatbots and Facebook page auto-reply for small businesses in Bangladesh and worldwide.",
     "areaServed": ["BD", "Worldwide"],
     "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
@@ -52,22 +52,61 @@
         <span>TechTeria</span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="#build" data-i18n="nav.build">Build a demo</a>
-        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
         <a href="#services" data-i18n="nav.services">Services</a>
         <a href="#work" data-i18n="nav.work">Our work</a>
-        <a href="#about" data-i18n="nav.team">Team</a>
-        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+        <a href="#team" data-i18n="nav.team">Team</a>
+        <a href="#blog" data-i18n="nav.blog">Blog</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="header-actions">
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
         </div>
-        <a class="btn btn-green btn-sm" href="#contact" data-track="cta_header" data-i18n="cta.demo">Free demo</a>
+        <a class="btn btn-green btn-sm" href="#contact" data-open="book" data-track="cta_header" data-i18n="cta.call">Book a free call</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile menu (phones and tablets) -->
+  <div class="menu" id="menu" hidden>
+    <div class="menu-scrim" data-menu-close></div>
+    <div class="menu-panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="menu-top">
+        <p class="menu-title" id="menu-title" data-i18n="menu.title">Menu</p>
+        <button type="button" class="menu-x" data-menu-close aria-label="Close menu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <nav aria-label="Sections">
+        <ul class="menu-links">
+          <li><a href="#top"><span data-i18n="menu.home">Home</span><small data-i18n="menu.homeS">Start here</small></a></li>
+          <li><a href="#build"><span data-i18n="menu.demo">Live demo</span><small data-i18n="menu.demoS">Watch a bot answer for your business</small></a></li>
+          <li><a href="#services"><span data-i18n="nav.services">Services</span><small data-i18n="menu.servicesS">Chatbots, voice agents, web, apps, blockchain, IoT</small></a></li>
+          <li><a href="#work"><span data-i18n="nav.work">Our work</span><small data-i18n="menu.workS">Live projects you can open</small></a></li>
+          <li><a href="#pricing"><span data-i18n="nav.pricing">Pricing</span><small data-i18n="menu.pricingS">Packages and the founding offer</small></a></li>
+          <li><a href="#savings"><span data-i18n="menu.calc">Savings calculator</span><small data-i18n="menu.calcS">What missed messages cost you</small></a></li>
+          <li><a href="#reviews"><span data-i18n="nav.reviews">Reviews</span><small data-i18n="menu.reviewsS">Workflows we built for clients</small></a></li>
+          <li><a href="#team"><span data-i18n="nav.team">Team</span><small data-i18n="menu.teamS">The people who build your system</small></a></li>
+          <li><a href="#blog"><span data-i18n="nav.blog">Blog</span><small data-i18n="menu.blogS">Short guides for business owners</small></a></li>
+          <li><a href="#faq"><span data-i18n="nav.faq">FAQ</span><small data-i18n="menu.faqS">Payment, Bangla, data, changes</small></a></li>
+          <li><a href="#contact"><span data-i18n="nav.contact">Contact</span><small data-i18n="menu.contactS">WhatsApp, Messenger, call booking</small></a></li>
+        </ul>
+      </nav>
+      <div class="menu-foot">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+        </div>
+        <a class="btn btn-green" href="#contact" data-open="book" data-track="cta_menu" data-i18n="cta.call">Book a free call</a>
+        <div class="menu-row">
+          <a class="btn btn-ghost" data-wa="Hi TechTeria" data-track="whatsapp_click" data-where="menu" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+          <button type="button" class="btn btn-ghost" data-open="voice"><svg class="i" aria-hidden="true"><use href="#i-vol"/></svg><span data-i18n="menu.teria">Talk to Teria</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main id="main">
     <!-- ───────────── Night: hero ───────────── -->
@@ -401,6 +440,36 @@
       </div>
     </section>
 
+    <!-- ───────────── Good fit / not a fit ───────────── -->
+    <section class="section paper" id="fit">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="fit.h2">Is TechTeria right for your business?</h2>
+          <p data-i18n="fit.p">We'd rather tell you now than take a project that won't pay off for you.</p>
+        </div>
+        <div class="fit">
+          <div class="fit-col is-yes">
+            <h3 data-i18n="fit.yesH">A good fit if</h3>
+            <ul>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fit.y1">Customers message or call you every day, and some go unanswered at night or when you're busy.</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fit.y2">You take orders, bookings or appointments by chat or phone.</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fit.y3">Your customers write in Bangla, English or Banglish.</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fit.y4">You want to see it working on your own page before you pay.</span></li>
+            </ul>
+          </div>
+          <div class="fit-col is-no">
+            <h3 data-i18n="fit.noH">Probably not a fit if</h3>
+            <ul>
+              <li><svg class="i" aria-hidden="true"><use href="#i-nope"/></svg><span data-i18n="fit.n1">You get a few messages a week. Answering them yourself costs less.</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-nope"/></svg><span data-i18n="fit.n2">You want to send mass messages to people who never contacted you.</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-nope"/></svg><span data-i18n="fit.n3">You need it live today but can't share your prices or common questions yet.</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-nope"/></svg><span data-i18n="fit.n4">You need a contact center for hundreds of agents. We build for small and mid-sized businesses.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ───────────── FAQ ───────────── -->
     <section class="section paper" id="faq">
       <div class="wrap faq-grid">
@@ -416,9 +485,28 @@
           <details><summary data-i18n="faq.q7">Can I change the answers later?</summary><p data-i18n="faq.a7">Yes. When your prices or offers change, message us and we update the replies.</p></details>
           <details><summary data-i18n="faq.q8">How do I pay?</summary><p data-i18n="faq.a8">Bangladesh clients pay in BDT by bKash, Nagad or bank. International clients pay in USD. We agree on payment when you approve the demo.</p></details>
           <details><summary data-i18n="faq.q9">What does the free demo show?</summary><p data-i18n="faq.a9">A short preview of the assistant answering your own customers' usual questions, so you see it before you pay anything.</p></details>
+          <details><summary data-i18n="faq.q10">Chatbot, voice agent or automation: what's the difference?</summary><p data-i18n="faq.a10">A chatbot answers messages on your page, WhatsApp or website. A voice agent answers phone calls out loud and books appointments. Automation moves details between your tools, for example a new order going straight to your Google Sheet. <a href="#post-which">Read our short guide</a> to see which to start with.</p></details>
+          <details><summary data-i18n="faq.q11">Do you work with businesses outside Bangladesh?</summary><p data-i18n="faq.a11">Yes. We work remotely and bill international clients in USD. We talk on WhatsApp, email or video call at a time that suits your time zone.</p></details>
         </div>
       </div>
     </section>
+
+    <!-- ───────────── Blog / guides ───────────── -->
+    <section class="section paper" id="blog">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="blog.h2">Guides for business owners</h2>
+          <p data-i18n="blog.p">Short, practical reads on chatbots, voice agents and automation, written by our team.</p>
+        </div>
+        <div class="guides" id="posts"></div>
+      </div>
+    </section>
+    <dialog class="reader" id="reader" aria-labelledby="reader-title">
+      <div class="reader-inner">
+        <button type="button" class="reader-x" id="reader-x" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <article id="reader-body"></article>
+      </div>
+    </dialog>
 
     <!-- ───────────── Contact ───────────── -->
     <section class="section paper" id="contact">
@@ -598,6 +686,9 @@
     <symbol id="i-chain" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="9" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12.5" y="8.5" width="9" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-nope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-read" viewBox="0 0 24 24"><path d="M3 5.5c3-1.3 6-1.3 9 .5 3-1.8 6-1.8 9-.5v13c-3-1.3-6-1.3-9 .5-3-1.8-6-1.8-9-.5z M12 6v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="flag-BD" viewBox="0 0 30 20"><rect width="30" height="20" fill="#006a4e"/><circle cx="13.5" cy="10" r="6" fill="#f42a41"/></symbol>
     <symbol id="flag-IN" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ff9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/><circle cx="15" cy="10" r=".6" fill="#000080"/></symbol>

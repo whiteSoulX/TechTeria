@@ -46,6 +46,15 @@ Things deliberately **not** copied: fake "13 people viewing now" counters, a 5.0
 - **Sample content**: entries marked `sample: true` are fictional placeholders for the layout. They always carry a visible "Sample" label, an illustrated portrait, no rating and no links. They show only at `/?preview=team`, `/?preview=reviews` or `/?preview=all`, unless you set `showSamplesOnLiveSite = true`.
 - **Adding someone real**: copy a sample, fill in the real details, remove `sample: true`, and add their photo under `public/team/`. Add people only with their consent. Add testimonials only with a link to the original review or the client's written OK.
 - The team section stays hidden on the live site until at least one real teammate besides the founder is added.
+- Each card shows `bio` (what the person does for a client), `skills` tags and an **Ask** button that opens WhatsApp with a message naming that person and their `topic`. Without a `photo`, the card shows their initials over their role mark; drop a square photo (400×400 or larger) in `public/team/` and set `photo` to replace it.
+
+## Blog (`src/blog.js`)
+
+Short guides in English and Bangla. Each opens in a reader on the page and has its own link, for example `/#post-which`. Copy a post, give it a new `id`, and write the `body` in both languages.
+
+## Teria (`src/modules/greeter.js`, `src/voice-lines.js`)
+
+Teria opens on every visit and asks how she can help. Browsers don't allow any site to play sound before the visitor's first tap or key press, so until then she talks with on-screen captions and a "Tap anywhere to hear me" button; after the first tap she speaks. Add `?quiet` to the address to keep her closed (handy for screenshots). Any link or button with `data-open="book"` opens her straight on the free-consultation booking.
 
 ## Before you publish: check these in `src/config.js`
 
