@@ -109,6 +109,7 @@ export const countries = {
 /** How the team section groups people when they are all in one country. */
 export const teamGroups = {
   dev: { en: 'Developers', bn: 'ডেভেলপার' },
+  chain: { en: 'Blockchain team', bn: 'ব্লকচেইন টিম' },
   ops: { en: 'Business & operations', bn: 'ব্যবসা ও অপারেশনস' },
 };
 
@@ -125,36 +126,49 @@ export const team = [
     github: 'https://github.com/whiteSoulX',
   },
   {
-    name: 'Rifat Mahmud',
+    name: 'Rifat Akanda',
     group: 'dev',
-    title: { en: 'Full-stack Developer · Workflow & AI Automation', bn: 'ফুল-স্ট্যাক ডেভেলপার · ওয়ার্কফ্লো ও এআই অটোমেশন' },
-    country: 'BD',
-    location: { en: '', bn: '' },
+    title: { en: 'AI/ML & DevOps Engineer · Full-stack', bn: 'এআই/এমএল ও ডেভঅপস ইঞ্জিনিয়ার · ফুল-স্ট্যাক' },
+    country: 'BD', location: { en: '', bn: '' },
     photo: '', // add /team/rifat.webp
-    linkedin: '',
-    github: 'https://github.com/Rifat-Mah-mud',
+    linkedin: '', github: '',
+  },
+  {
+    name: 'Rifa Mahmud',
+    group: 'dev',
+    title: { en: 'AI/ML & Cross-platform Developer', bn: 'এআই/এমএল ও ক্রস-প্ল্যাটফর্ম ডেভেলপার' },
+    country: 'BD', location: { en: '', bn: '' },
+    photo: '', // add /team/rifa.webp
+    linkedin: '', github: '',
   },
   {
     name: 'Rudra Halder',
     group: 'dev',
-    title: { en: 'Frontend Developer', bn: 'ফ্রন্টএন্ড ডেভেলপার' },
-    country: 'BD',
-    location: { en: '', bn: '' },
+    title: { en: 'Frontend Developer · UI/UX', bn: 'ফ্রন্টএন্ড ডেভেলপার · ইউআই/ইউএক্স' },
+    country: 'BD', location: { en: '', bn: '' },
     photo: '', // add /team/rudra.webp
-    linkedin: '',
-    github: '',
+    linkedin: '', github: '',
   },
   {
-    // Spelling not confirmed yet: shown only in preview until `pending` is removed.
-    pending: true,
-    name: 'Rifa Dakondo',
-    group: 'dev',
-    title: { en: 'DevOps Engineer', bn: 'ডেভঅপস ইঞ্জিনিয়ার' },
-    country: 'BD',
-    location: { en: '', bn: '' },
-    photo: '',
-    linkedin: '',
-    github: '',
+    name: 'Tithi',
+    group: 'chain',
+    title: { en: 'Blockchain Developer', bn: 'ব্লকচেইন ডেভেলপার' },
+    country: 'BD', location: { en: '', bn: '' },
+    photo: '', linkedin: '', github: '',
+  },
+  {
+    name: 'Muskan',
+    group: 'chain',
+    title: { en: 'Blockchain Developer', bn: 'ব্লকচেইন ডেভেলপার' },
+    country: 'BD', location: { en: '', bn: '' },
+    photo: '', linkedin: '', github: '',
+  },
+  {
+    name: 'Minhaz Hossain',
+    group: 'chain',
+    title: { en: 'Blockchain Developer', bn: 'ব্লকচেইন ডেভেলপার' },
+    country: 'BD', location: { en: '', bn: '' },
+    photo: '', linkedin: '', github: '',
   },
 
   // ── Demo profiles (fictional, for layout only) ──
