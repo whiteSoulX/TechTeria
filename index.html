@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TechTeria · AI chatbots & Facebook page auto-reply</title>
+  <meta name="description" content="AI chatbots and Facebook page auto-reply for small businesses in Bangladesh and worldwide. Replies in Bangla, English and Banglish, saves every order, live in 24–48 hours. Pay only after it works." />
+  <meta name="theme-color" content="#0a1020" />
+  <link rel="canonical" href="https://techteria.netlify.app/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TechTeria · Every message answered. Even at 2 AM." />
+  <meta property="og:description" content="AI auto-reply for your Facebook page or website. Bangla, English and Banglish. From ৳2,500 / $50, pay only after it works." />
+  <meta property="og:url" content="https://techteria.netlify.app/" />
+  <meta property="og:image" content="https://techteria.netlify.app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "TechTeria",
+    "url": "https://techteria.netlify.app/",
+    "description": "AI chatbots and Facebook page auto-reply for small businesses in Bangladesh and worldwide.",
+    "areaServed": ["BD", "Worldwide"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+    "founder": { "@type": "Person", "name": "Prisom Halder" },
+    "sameAs": ["https://www.facebook.com/profile.php?id=61596403485154", "https://www.instagram.com/techteria.ai/"],
+    "makesOffer": [
+      { "@type": "Offer", "name": "Facebook Page Auto-Reply", "price": "2500", "priceCurrency": "BDT" },
+      { "@type": "Offer", "name": "Quick Start Chatbot", "price": "50", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Chatbot + Lead Capture", "price": "100", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/src/styles/base.css" />
+  <link rel="stylesheet" href="/src/styles/sections.css" />
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- Founding offer (hidden automatically when no places are left) -->
+  <div class="offerbar" id="offerbar" hidden>
+    <p><span data-i18n="offer.lead">Founding offer: 90% off for our first 3 clients.</span>
+      <strong id="offer-left"></strong>
+      <a href="#pricing" data-i18n="offer.cta">Claim a place</a></p>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a class="logo" href="#top" aria-label="TechTeria home">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="3" width="28" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 25l-3 5 8-5" fill="currentColor"/><path d="M10 10h12M16 10v9" stroke="#3ddc84" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span>TechTeria</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#build" data-i18n="nav.build">Build a demo</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#reviews" data-i18n="nav.reviews">Reviews</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+        </div>
+        <a class="btn btn-green btn-sm" href="#contact" data-track="cta_header" data-i18n="cta.demo">Free demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ───────────── Night: hero ───────────── -->
+    <section class="hero night" id="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-for" id="hero-for" hidden></p>
+          <h1 data-i18n="hero.h1">Every message answered. Even at 2&nbsp;AM.</h1>
+          <p class="lede" data-i18n="hero.lede">Customers ask the price, the size and the delivery charge at all hours. TechTeria puts an AI assistant on your Facebook page or website that answers in seconds, in Bangla, English or Banglish, and saves their name, phone and address for the morning.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-green btn-lg" data-wa="BOT" data-track="whatsapp_click" data-where="hero" href="#contact">
+              <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta1">Get a free demo on WhatsApp</span></a>
+            <a class="btn btn-ghost btn-lg" href="#build" data-track="cta_build" data-i18n="hero.cta2">Build a demo bot now</a>
+          </div>
+          <ul class="proof">
+            <li data-i18n="proof.1">Live in 24–48 hours</li>
+            <li data-i18n="proof.2">Pay only after it works</li>
+            <li data-i18n="proof.3">From ৳2,500 or $50, one time</li>
+            <li data-i18n="proof.4">Bangla, English and Banglish</li>
+          </ul>
+        </div>
+
+        <figure class="hero-scene" aria-label="Example: a customer messages a clothing page at 2:07 AM and the assistant takes the order">
+          <div class="phone">
+            <div class="phone-top">
+              <span class="avatar">N</span>
+              <div><strong>Nakshi Threads</strong><small data-i18n="hero.example">Example page · Messenger</small></div>
+              <time>2:07 AM</time>
+            </div>
+            <ol class="thread" id="hero-thread" aria-live="off">
+              <li class="msg them" data-step="1">price koto? XL ache?</li>
+              <li class="msg me" data-step="2">Ei kurti ৳1,250. S, M, L, XL sob ache. Order korte naam, phone ar address din 🙂</li>
+              <li class="msg them" data-step="3">Rina, 01712-xxxxxx, Mirpur 10</li>
+              <li class="msg me" data-step="4">Order noted, Rina! Delivery charge ৳60, 2 diner moddhe pouche jabe.</li>
+              <li class="typing" aria-hidden="true"><i></i><i></i><i></i></li>
+            </ol>
+          </div>
+          <div class="slip" id="hero-slip" data-step="5"><div class="slip-paper">
+            <div class="slip-head"><span data-i18n="slip.title">Order slip</span><span>#0412</span></div>
+            <dl>
+              <dt data-i18n="slip.time">Time</dt><dd>2:08 AM</dd>
+              <dt data-i18n="slip.name">Name</dt><dd>Rina</dd>
+              <dt data-i18n="slip.phone">Phone</dt><dd>01712-xxxxxx</dd>
+              <dt data-i18n="slip.addr">Address</dt><dd>Mirpur 10</dd>
+              <dt data-i18n="slip.item">Item</dt><dd>Kurti, XL · ৳1,250</dd>
+            </dl>
+            <span class="stamp" data-i18n="slip.stamp">New order</span>
+          </div></div>
+        </figure>
+      </div>
+
+      <div class="wrap channels" aria-label="Channels">
+        <p data-i18n="channels.lead">Works where your customers already message you</p>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Messenger</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg>Instagram DM</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="channels.web">Your website</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-table"/></svg>Google Sheets</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="channels.alerts">Email alerts</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── Demo bot builder ───────────── -->
+    <section class="section night" id="build">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="build.h2">Build your own demo bot in 30 seconds.</h2>
+          <p data-i18n="build.p">Pick your business, add a few prices, then chat with it the way your customers would. Nothing to install, nothing to pay.</p>
+        </div>
+        <div class="builder">
+          <form class="builder-form panel" id="builder-form" autocomplete="off">
+            <label class="field"><span data-i18n="build.type">Your business</span>
+              <select name="type" id="b-type"></select>
+            </label>
+            <label class="field"><span data-i18n="build.name">Page or business name</span>
+              <input name="name" id="b-name" maxlength="40" placeholder="e.g. Nakshi Threads" data-i18n-ph="build.namePh" />
+            </label>
+            <fieldset class="field">
+              <legend data-i18n="build.items">What you sell and the price</legend>
+              <div class="item-rows" id="b-items"></div>
+            </fieldset>
+            <div class="field-row">
+              <label class="field"><span data-i18n="build.delivery">Delivery charge (৳)</span>
+                <input name="delivery" id="b-delivery" inputmode="numeric" maxlength="6" placeholder="60" />
+              </label>
+              <label class="field"><span data-i18n="build.where">Area or address</span>
+                <input name="where" id="b-where" maxlength="60" placeholder="Mirpur 10, Dhaka" data-i18n-ph="build.wherePh" />
+              </label>
+            </div>
+            <label class="field"><span data-i18n="build.hours">Opening hours</span>
+              <input name="hours" id="b-hours" maxlength="60" placeholder="10 AM – 10 PM, every day" data-i18n-ph="build.hoursPh" />
+            </label>
+          </form>
+
+          <div class="builder-preview">
+            <div class="chatbox" id="b-chat">
+              <div class="chatbox-top">
+                <span class="avatar" id="b-avatar">N</span>
+                <div><strong id="b-title">Your page</strong><small data-i18n="build.replies">Replies instantly · demo</small></div>
+              </div>
+              <ol class="thread scroll" id="b-thread" aria-live="polite"></ol>
+              <div class="suggest" id="b-suggest"></div>
+              <form class="composer" id="b-composer">
+                <input id="b-input" maxlength="200" placeholder="Type like a customer: price koto?" data-i18n-ph="build.inputPh" aria-label="Message the demo bot" />
+                <button class="btn btn-green btn-sm" type="submit" data-i18n="chat.send">Send</button>
+              </form>
+            </div>
+            <div class="claim panel" id="b-claim">
+              <p><strong data-i18n="build.claimH">Like it? Get this bot on your real page.</strong> <span data-i18n="build.claimP">We'll set it up with your full price list and send it to you on WhatsApp. You pay only once it's answering your customers.</span></p>
+              <form class="claim-form" id="b-claim-form" novalidate>
+                <input name="name" placeholder="Your name" data-i18n-ph="form.namePh" required aria-label="Your name" />
+                <input name="phone" type="tel" inputmode="tel" placeholder="WhatsApp number" data-i18n-ph="form.waPh" required aria-label="WhatsApp number" />
+                <input name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <button class="btn btn-green" type="submit" data-i18n="build.claimBtn">Put this bot on my page</button>
+              </form>
+              <p class="form-status" id="b-claim-status" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Examples ───────────── -->
+    <section class="section night" id="examples">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="ex.h2">The questions you answer 50 times a day, answered for you.</h2>
+          <p data-i18n="ex.p">Pick a business to see how the assistant handles it. These are example conversations, written the way customers really type. Brand names are made up.</p>
+        </div>
+        <div class="examples">
+          <div class="tabs" role="tablist" id="ex-tabs" aria-label="Business type"></div>
+          <div class="ex-body">
+            <div class="chatbox ex-chat" role="tabpanel" id="ex-panel">
+              <div class="chatbox-top"><span class="avatar" id="ex-avatar"></span><div><strong id="ex-title"></strong><small id="ex-sub"></small></div></div>
+              <ol class="thread" id="ex-thread"></ol>
+            </div>
+            <div class="ex-side">
+              <ul class="ticks" id="ex-does"></ul>
+              <button class="btn btn-ghost" type="button" id="ex-try" data-i18n="ex.try">Try this business in the demo builder</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment to inbox -->
+        <div class="comments panel" id="comments">
+          <div class="comments-copy">
+            <h3 data-i18n="cm.h3">Turn “price?” comments into inbox orders.</h3>
+            <p data-i18n="cm.p">When someone comments on your post, the assistant replies under the comment and sends the price, sizes and order steps to their inbox. Nobody waits, and competitors can't copy your customers from the comments.</p>
+            <p class="tag-addon" data-i18n="cm.addon">Add-on: comment auto-reply</p>
+            <button class="btn btn-ghost" type="button" id="cm-play" data-i18n="cm.play">Play the example</button>
+          </div>
+          <div class="post" aria-label="Example Facebook post with comments">
+            <div class="post-head"><span class="avatar">D</span><div><strong>Dhonia Kitchen</strong><small data-i18n="cm.posted">Example post · 1h</small></div></div>
+            <p class="post-text" data-i18n="cm.post">Friday special: Kacchi platter for 2 🍛</p>
+            <div class="post-img" aria-hidden="true"></div>
+            <ul class="post-comments" id="cm-list">
+              <li class="c"><b>Tanvir</b> price?</li>
+              <li class="c reply" data-r="1"><b>Dhonia Kitchen</b> <span data-i18n="cm.r1">Sent you the price and menu in inbox, Tanvir ✓</span></li>
+              <li class="c"><b>Mitu</b> dam koto? Uttara te delivery hobe?</li>
+              <li class="c reply" data-r="2"><b>Dhonia Kitchen</b> <span data-i18n="cm.r2">Check your inbox, Mitu ✓ Uttara delivery ache.</span></li>
+            </ul>
+            <div class="post-dm" id="cm-dm"><span data-i18n="cm.dm">Inbox → Tanvir</span><p>Kacchi platter (2 jon) ৳650. Delivery Uttara-Banani ৳50. Order korte naam, phone ar address din.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Dawn: savings calculator ───────────── -->
+    <section class="section dawn" id="savings">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="calc.h2">What slow replies are costing you.</h2>
+          <p data-i18n="calc.p">A customer who waits until morning usually buys from the page that replied first. Move the sliders to match your page.</p>
+        </div>
+        <div class="calc">
+          <form class="calc-inputs panel" id="calc-form">
+            <label class="range"><span><span data-i18n="calc.msgs">Messages a day</span><output id="o-msgs"></output></span>
+              <input type="range" name="msgs" min="5" max="300" step="5" value="40" /></label>
+            <label class="range"><span><span data-i18n="calc.late">Answered late or never</span><output id="o-late"></output></span>
+              <input type="range" name="late" min="5" max="80" step="5" value="35" /></label>
+            <label class="range"><span><span data-i18n="calc.order">Average order (৳)</span><output id="o-order"></output></span>
+              <input type="range" name="order" min="200" max="10000" step="100" value="1200" /></label>
+            <label class="range"><span><span data-i18n="calc.buy">Of those, would have bought</span><output id="o-buy"></output></span>
+              <input type="range" name="buy" min="5" max="50" step="5" value="20" /></label>
+          </form>
+          <div class="calc-out">
+            <p class="calc-label" data-i18n="calc.lost">Orders you're likely losing each month</p>
+            <p class="calc-big" id="calc-lost"></p>
+            <p class="calc-sub" id="calc-orders"></p>
+            <p class="calc-payback" id="calc-payback"></p>
+            <details class="calc-how"><summary data-i18n="calc.howS">How this is worked out</summary>
+              <p data-i18n="calc.how">Messages a day × 30 × the share answered late × the share who would have bought × your average order. It's an estimate from your own numbers, not a promise.</p></details>
+            <div class="calc-ctas">
+              <a class="btn btn-green" href="#contact" data-prefill="calc" data-i18n="calc.cta">Stop losing these orders</a>
+              <button class="btn btn-ghost" type="button" data-open="audit" data-i18n="audit.open">Take the 1-minute inbox check</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Pricing ───────────── -->
+    <section class="section dawn" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="price.h2">One-time setup. Clear prices. No monthly contract.</h2>
+          <p data-i18n="price.p">Choose where your customers message you most: your Facebook page, or your website.</p>
+          <p class="founding-note" id="founding-note" hidden data-i18n="price.founding">Founding price for our first 3 clients, in exchange for an honest review once your bot is live.</p>
+        </div>
+        <div class="plans" id="plans"></div>
+
+        <div class="package panel" id="package">
+          <div class="package-copy">
+            <h3 data-i18n="pkg.h3">Build your package</h3>
+            <p data-i18n="pkg.p">Start with a plan, add what you need, and see the total before you talk to anyone.</p>
+            <div class="seg" role="radiogroup" aria-label="Plan" id="pkg-plans"></div>
+          </div>
+          <div class="package-addons" id="pkg-addons"></div>
+          <div class="package-total">
+            <p><span data-i18n="pkg.total">One-time total</span><strong id="pkg-total"></strong></p>
+            <p class="pkg-monthly" id="pkg-monthly" hidden></p>
+            <a class="btn btn-green" href="#contact" data-prefill="package" data-i18n="pkg.cta">Send me this package</a>
+          </div>
+        </div>
+
+        <div class="compare">
+          <div class="guarantee">
+            <svg class="i i-lg" aria-hidden="true"><use href="#i-shield"/></svg>
+            <div><h3 data-i18n="g.h3">Pay only after it works</h3>
+            <p data-i18n="g.p">We set up your bot first. You pay when it's live and answering your customers.</p></div>
+          </div>
+          <table class="vs">
+            <caption data-i18n="vs.cap">Costs less than one month of a page moderator</caption>
+            <thead><tr><th></th><th data-i18n="vs.person">A person answering your page</th><th data-i18n="vs.bot">TechTeria auto-reply</th></tr></thead>
+            <tbody>
+              <tr><th data-i18n="vs.cost">Cost</th><td id="vs-mod">৳6,000–10,000 a month</td><td data-i18n="vs.botCost">৳2,500 one time</td></tr>
+              <tr><th data-i18n="vs.hours">Hours</th><td data-i18n="vs.h1">Sleeps, takes days off</td><td data-i18n="vs.h2">24/7, every day</td></tr>
+              <tr><th data-i18n="vs.speed">Reply time</th><td data-i18n="vs.s1">Minutes to hours</td><td data-i18n="vs.s2">Seconds</td></tr>
+              <tr><th data-i18n="vs.leads">Phone numbers</th><td data-i18n="vs.l1">Sometimes forgets to ask</td><td data-i18n="vs.l2">Asks every time, saves every one</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note" data-i18n="price.bundle">Already a TechTeria client? Ask about the $100 Security & Automation Bundle.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── Morning: reviews ───────────── -->
+    <section class="section paper" id="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="rev.h2">What clients say</h2>
+          <p id="rev-sub" data-i18n="rev.p">Real reviews from Google and Facebook, shown as they were written.</p>
+        </div>
+        <div id="reviews-root" class="reviews" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ───────────── Founder + trust ───────────── -->
+    <section class="section paper" id="about">
+      <div class="wrap founder">
+        <picture>
+          <source srcset="/founder.webp" type="image/webp" />
+          <img src="/founder.jpg" alt="Prisom Halder, founder of TechTeria" width="240" height="240" loading="lazy" />
+        </picture>
+        <div class="founder-copy">
+          <h2 data-i18n="f.h2">Hi, I'm Prisom. I build every TechTeria assistant myself.</h2>
+          <p data-i18n="f.p">I'm a computer science student at ULAB in Dhaka and a full-stack developer. You talk to me directly, from the first demo to every price change after launch. No call center, no handoffs.</p>
+          <div class="founder-links">
+            <a class="btn btn-ink" data-wa="Hi Prisom, I saw TechTeria" data-track="whatsapp_click" data-where="founder" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="f.wa">Message me on WhatsApp</span></a>
+            <a class="link" href="https://whitesoulx.github.io/Portfolio/" target="_blank" rel="noopener" data-i18n="f.work">See my other work</a>
+          </div>
+        </div>
+        <ul class="trust">
+          <li><h3 data-i18n="t.1h">You pay after it's live</h3><p data-i18n="t.1p">Check the bot on your own page first. If it doesn't answer the way you want, you don't pay.</p></li>
+          <li><h3 data-i18n="t.2h">No Facebook password</h3><p data-i18n="t.2p">You give TechTeria page access from your Meta settings and can remove it any time.</p></li>
+          <li><h3 data-i18n="t.3h">Your customers stay yours</h3><p data-i18n="t.3p">Leads go to your inbox or your Google Sheet. We never sell or share customer details.</p></li>
+          <li><h3 data-i18n="t.4h">Prices changed? One message.</h3><p data-i18n="t.4p">Send the new price list and we update the answers.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── How it works ───────────── -->
+    <section class="section paper" id="how">
+      <div class="wrap">
+        <div class="section-head"><h2 data-i18n="how.h2">From “BOT” to live in three steps.</h2></div>
+        <ol class="steps">
+          <li><h3 data-i18n="how.1h">Send us “BOT”</h3><p data-i18n="how.1p">On WhatsApp, Facebook, Instagram or the chat on this page. We send a free 1-minute demo made for your business.</p></li>
+          <li><h3 data-i18n="how.2h">We set it up</h3><p data-i18n="how.2p">Share your prices, menu or FAQs. A photo of your price list is enough. We connect the assistant in 24 hours to 3 days.</p></li>
+          <li><h3 data-i18n="how.3h">Wake up to orders</h3><p data-i18n="how.3p">Customers get answers at any hour. Their details wait for you in Messenger, your email or a Google Sheet.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ───────────── FAQ ───────────── -->
+    <section class="section paper" id="faq">
+      <div class="wrap faq-grid">
+        <div class="section-head"><h2 data-i18n="faq.h2">Questions owners ask us</h2>
+          <p data-i18n="faq.p">Something else? Ask Teria in the chat, or message us.</p></div>
+        <div class="faq">
+          <details><summary data-i18n="faq.q1">Do I pay before it works?</summary><p data-i18n="faq.a1">No. We set up your bot first and you check it on your own page or website. You pay only when it's live and answering customers.</p></details>
+          <details><summary data-i18n="faq.q2">Do I need a website?</summary><p data-i18n="faq.a2">No. The Facebook Page Auto-Reply works inside Messenger on your existing page. The website chatbots are for businesses that already have a site.</p></details>
+          <details><summary data-i18n="faq.q3">Can it reply in Bangla?</summary><p data-i18n="faq.a3">Yes. It understands Bangla, English and Banglish (“price koto?”) and replies in the language the customer uses.</p></details>
+          <details><summary data-i18n="faq.q4">What do you need from me?</summary><p data-i18n="faq.a4">Your prices or menu, delivery charges, opening hours and the questions customers ask most. A photo of your price list is enough to start.</p></details>
+          <details><summary data-i18n="faq.q5">What if a customer asks something it doesn't know?</summary><p data-i18n="faq.a5">It tells the customer a person will reply soon and keeps their details, so you can follow up. It doesn't make up prices.</p></details>
+          <details><summary data-i18n="faq.q6">Is there a monthly fee?</summary><p data-i18n="faq.a6">No. It's a one-time setup fee. If you want us to keep updating answers every month, there's an optional care add-on.</p></details>
+          <details><summary data-i18n="faq.q7">Can I change the answers later?</summary><p data-i18n="faq.a7">Yes. When your prices or offers change, message us and we update the replies.</p></details>
+          <details><summary data-i18n="faq.q8">How do I pay?</summary><p data-i18n="faq.a8">Bangladesh clients pay in BDT by bKash, Nagad or bank. International clients pay in USD. We agree on payment when you approve the demo.</p></details>
+          <details><summary data-i18n="faq.q9">What does the free demo show?</summary><p data-i18n="faq.a9">A short preview of the assistant answering your own customers' usual questions, so you see it before you pay anything.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Contact ───────────── -->
+    <section class="section paper" id="contact">
+      <div class="wrap contact">
+        <div class="contact-copy">
+          <h2 data-i18n="c.h2">Get your free demo today.</h2>
+          <p data-i18n="c.p">Leave your details and we'll send a demo made for your business within a few hours. Or message us now.</p>
+          <div class="contact-direct">
+            <a class="btn btn-ink" data-wa="BOT" data-track="whatsapp_click" data-where="contact" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+            <a class="btn btn-ink" href="https://m.me/61596403485154" target="_blank" rel="noopener" data-track="messenger_click"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Messenger</a>
+            <a class="btn btn-ink" href="https://ig.me/m/techteria.ai" target="_blank" rel="noopener" data-track="instagram_click"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg>Instagram</a>
+          </div>
+          <button class="copy-bot" type="button" id="copy-bot"><span data-i18n="c.copy">Message “BOT” to start.</span> <u data-i18n="c.copyBtn">Copy</u></button>
+        </div>
+
+        <form class="lead-form" id="lead-form" name="lead" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+          <input type="hidden" name="form-name" value="lead" />
+          <p class="prefill" id="prefill" hidden></p>
+          <div class="field-row">
+            <label class="field"><span data-i18n="form.name">Your name</span><input name="name" required autocomplete="name" maxlength="60" /></label>
+            <label class="field"><span data-i18n="form.phone">Phone / WhatsApp</span><input name="phone" type="tel" inputmode="tel" required autocomplete="tel" maxlength="20" placeholder="01XXXXXXXXX" /></label>
+          </div>
+          <label class="field"><span data-i18n="form.biz">Your business</span><input name="business" id="f-business" required maxlength="80" placeholder="e.g. clothing page, dental clinic" data-i18n-ph="form.bizPh" /></label>
+          <label class="field"><span data-i18n="form.link">Facebook page or website link (optional)</span><input name="link" type="url" inputmode="url" maxlength="200" placeholder="facebook.com/yourpage" /></label>
+          <label class="field"><span data-i18n="form.need">What do you need?</span>
+            <select name="plan" id="f-plan">
+              <option value="unsure" data-i18n="form.unsure">Not sure yet</option>
+              <option value="fb">Facebook Page Auto-Reply (৳2,500–3,500)</option>
+              <option value="web">Quick Start Chatbot ($50)</option>
+              <option value="lead">Chatbot + Lead Capture ($100)</option>
+            </select>
+          </label>
+
+          <fieldset class="field reach">
+            <legend data-i18n="form.reach">How should we reach you?</legend>
+            <label class="pill"><input type="radio" name="reach" value="message" checked /><span data-i18n="form.reachMsg">Send me the demo on WhatsApp</span></label>
+            <label class="pill"><input type="radio" name="reach" value="call" /><span data-i18n="form.reachCall">Book a 10-minute call</span></label>
+          </fieldset>
+          <div class="call-picker" id="call-picker" hidden>
+            <div class="days" id="call-days" role="radiogroup" aria-label="Day"></div>
+            <div class="slots" id="call-slots" role="radiogroup" aria-label="Time (Dhaka)"></div>
+          </div>
+
+          <details class="more"><summary data-i18n="form.more">Add email or a note (optional)</summary>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="80" /></label>
+            <label class="field"><span data-i18n="form.note">Anything else?</span><textarea name="note" rows="3" maxlength="600"></textarea></label>
+          </details>
+
+          <input name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="context" id="f-context" />
+          <button class="btn btn-green btn-lg full" type="submit" data-i18n="form.send">Send my request</button>
+          <p class="form-status" id="lead-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ───────────── Referral ───────────── -->
+    <section class="section night refer" id="refer" hidden>
+      <div class="wrap refer-row">
+        <div>
+          <h2 data-i18n="ref.h2">Know a shop that misses messages?</h2>
+          <p><span data-i18n="ref.p1">Send them to TechTeria. When their bot goes live, you get</span> <strong id="ref-reward"></strong>.</p>
+        </div>
+        <form class="ref-form" id="ref-form">
+          <label class="field"><span data-i18n="ref.label">Your name or phone, so we know it's you</span>
+            <input name="who" maxlength="40" required /></label>
+          <button class="btn btn-green" type="submit" data-i18n="ref.make">Make my link</button>
+          <div class="ref-out" id="ref-out" hidden>
+            <input id="ref-link" readonly aria-label="Your referral link" />
+            <div class="ref-share">
+              <a class="btn btn-ghost btn-sm" id="ref-wa" target="_blank" rel="noopener" data-i18n="ref.wa">Share on WhatsApp</a>
+              <a class="btn btn-ghost btn-sm" id="ref-fb" target="_blank" rel="noopener" data-i18n="ref.fb">Share on Facebook</a>
+              <button class="btn btn-ghost btn-sm" type="button" id="ref-copy" data-i18n="ref.copy">Copy link</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer night">
+    <div class="wrap footer-row">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="2" y="3" width="28" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 25l-3 5 8-5" fill="currentColor"/><path d="M10 10h12M16 10v9" stroke="#3ddc84" stroke-width="2.6" stroke-linecap="round"/></svg><span>TechTeria</span></a>
+        <p data-i18n="foot.p">AI chatbots and auto-reply for small businesses. Dhaka and worldwide.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/tools/messenger-link.html" data-i18n="foot.tool">Free tool: Messenger & WhatsApp link + QR code</a></li>
+        <li><a href="#refer" data-i18n="foot.refer">Refer a business</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61596403485154" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/techteria.ai/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+      <p class="copy">© <span id="year">2026</span> TechTeria · <span data-i18n="foot.by">Built by</span> <a href="https://whitesoulx.github.io/Portfolio/" target="_blank" rel="noopener">Prisom Halder</a></p>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile action bar -->
+  <nav class="actionbar" id="actionbar" aria-label="Quick contact">
+    <a data-wa="BOT" data-track="whatsapp_click" data-where="bar" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    <a href="https://m.me/61596403485154" target="_blank" rel="noopener" data-track="messenger_click"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Messenger</a>
+    <a class="primary" href="#contact" data-track="cta_bar" data-i18n="cta.demo">Free demo</a>
+  </nav>
+
+  <!-- Teria chat -->
+  <button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">
+    <svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="chat.fab">Ask Teria</span>
+  </button>
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Teria" hidden>
+    <header>
+      <span class="avatar green">T</span>
+      <div><strong>Teria</strong><small id="chat-status"></small></div>
+      <button type="button" class="x" id="chat-close" aria-label="Close chat">×</button>
+    </header>
+    <ol class="thread scroll" id="chat-thread" aria-live="polite"></ol>
+    <div class="suggest" id="chat-suggest"></div>
+    <form class="composer" id="chat-form">
+      <input id="chat-input" maxlength="400" autocomplete="off" placeholder="Type your message…" data-i18n-ph="chat.ph" aria-label="Message Teria" />
+      <button class="btn btn-green btn-sm" type="submit" data-i18n="chat.send">Send</button>
+    </form>
+    <a class="handoff" id="chat-human" data-track="whatsapp_click" data-where="chat" target="_blank" rel="noopener"><span data-i18n="chat.human">Talk to a person on WhatsApp</span></a>
+  </section>
+
+  <!-- Inbox check (audit) -->
+  <dialog class="audit" id="audit" aria-labelledby="audit-title">
+    <form method="dialog" class="audit-inner" id="audit-form">
+      <button class="x" value="close" aria-label="Close">×</button>
+      <h2 id="audit-title" data-i18n="audit.h2">1-minute inbox check</h2>
+      <div id="audit-body"></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <!-- Icon sprite (simple generic glyphs) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path fill="currentColor" d="M9.2 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.1.3 0 .5.5.9 1.3 1.6 2.2 2 .2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .6-.3 1.4-1.3 1.6-.9.2-2.4-.1-4-1.5-1.7-1.5-2.4-3-2.6-3.9-.1-.8.1-1.4.1-1.8z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.5h17M3.5 14.5h17M10 9.5v10" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
+  </svg>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
