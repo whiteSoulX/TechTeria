@@ -39,7 +39,7 @@ export function initEstimator() {
   function update() {
     const fd = new FormData(form);
     last = estimate({ type, features: [...feats], design: fd.get('design'), speed: fd.get('speed'), cur });
-    $('#est-what').textContent = `${t(L.from)} · ${t(last.type.name)}`;
+    $('#est-what').textContent = `${t(L.from)}: ${t(last.type.name)}`;
     $('#est-price').textContent = `${fmtMoney(last.low, cur)} – ${fmtMoney(last.high, cur)}`;
     $('#est-time').textContent = t(last.unit === 'days' ? L.days : L.weeks, num(last.time[0]), num(last.time[1])) + (type === 'iot' ? ` · ${t(L.hw)}` : '');
     $('#est-mini-price').textContent = $('#est-price').textContent;

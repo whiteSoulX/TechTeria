@@ -7,6 +7,7 @@ import { initGreeter } from './modules/greeter.js';
 import { initMenu } from './modules/menu.js';
 import { initActionBar } from './modules/misc.js';
 import { initOffer } from './modules/offer.js';
+import { initHeaderScroll } from './modules/motion.js';
 
 /**
  * Everything every page shares: language, tracking, header menus, Teria,
@@ -29,6 +30,7 @@ export function boot(...pageInits) {
   initActionBar();
   initGreeter();
   initMenu();
+  initHeaderScroll();
   const y = $('#year');
   if (y) y.textContent = new Date().getFullYear();
 }

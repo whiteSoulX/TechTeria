@@ -2,23 +2,19 @@ import { boot } from '../shell.js';
 import { initBuilder } from '../modules/builder.js';
 import { initReviews } from '../modules/reviews.js';
 import { initIndustry } from '../modules/industry.js';
-import { initBlogCards } from '../modules/blog.js';
 import { renderTeamPreview } from '../modules/team.js';
-import { estimate } from '../data/estimate.js';
-import { fmtMoney } from '../modules/estimator.js';
-import { renderServiceGroups, renderModels, renderProjectRows, renderIndustries, renderStack, fillCounts } from '../modules/corp.js';
+import { renderBento, renderSoftwareList, renderWays, fillCounts } from '../modules/corp.js';
+import { initHeroChat, initWordReveal } from '../modules/motion.js';
 
 boot(
   fillCounts,
-  () => { const e = estimate({ type: 'webapp' }); const el = document.getElementById('collage-price'); if (el) el.textContent = `${fmtMoney(e.low, 'bdt')} – ${fmtMoney(e.high, 'bdt')}`; },
-  () => renderServiceGroups('#svc-groups'),
+  initHeroChat,
+  initWordReveal,
   initBuilder,
-  () => renderModels('#models-root'),
-  () => renderProjectRows('#proj-rows', ['brightsmile', 'dhakaflatfinder', 'blockexdse']),
-  () => renderIndustries('#industries-root'),
-  () => renderStack('#tech-root'),
+  () => renderBento('#bento', ['brightsmile', 'dhakaflatfinder', 'blockexdse']),
+  () => renderSoftwareList('#sw-list'),
+  () => renderWays('#ways'),
   () => renderTeamPreview('#team-preview-root'),
   initReviews,
-  () => initBlogCards('#posts'),
   initIndustry,
 );
