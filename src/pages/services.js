@@ -3,7 +3,7 @@ import { $, h, t, onLang } from '../lib/core.js';
 import { svgUse } from '../lib/people.js';
 import { services, serviceGroups } from '../data/site.js';
 import { team } from '../catalog.js';
-import { renderModels } from '../modules/corp.js';
+import { renderModels, renderIndustries, renderStack } from '../modules/corp.js';
 import { setContext } from '../lib/lead.js';
 
 const L = {
@@ -24,7 +24,7 @@ const estType = { chatbot: 'chatbot', voice: 'voice', automation: 'automation', 
 function renderServices() {
   const root = $('#svc-root');
   const draw = () => root.replaceChildren(...Object.entries(serviceGroups).map(([gid, g]) =>
-    h('div', { class: `wrap ${g.cls}`, id: `group-${gid}`, style: 'scroll-margin-top:136px' },
+    h('div', { class: `wrap ${g.cls}`, id: `group-${gid}` },
       h('div', { class: 'section-head', style: 'margin-bottom:0.5rem;margin-top:1rem' }, h('h2', {}, t(g.name))),
       ...services.filter((s) => s.group === gid).map((s) =>
         h('article', { class: 'svc-detail', id: s.id },
@@ -77,4 +77,4 @@ function renderHire() {
   draw();
 }
 
-boot(renderServices, () => renderModels('#models-root'), renderHire);
+boot(renderServices, () => renderModels('#models-root'), renderHire, () => renderIndustries('#industries-root'), () => renderStack('#tech-root'));

@@ -30,6 +30,15 @@ Shared header (with the Services mega menu), footer and Teria/chat live in `part
 
 Project and guide pages are generated from the data by `scripts/gen-pages.mjs`, which also writes `public/sitemap.xml`. It runs on every `npm run build` and `npm run dev`; run `npm run pages` after editing projects or guides.
 
+## Design rules (v3)
+
+The look follows a few rules taken from design skill guides (Emil Kowalski on motion, Jakub Krehel on type and surfaces, tastemaker and Meng To on avoiding template-looking pages, elayadesign on landing structure). Keep them when you add a section:
+
+- **Homepage story:** hook (one promise, two buttons, the assistant answering), the problem in one sentence, the live demo, real projects, how it works, client workflows, the team, questions, contact. Industries and tools live on `/services/`.
+- **Surfaces:** white sections separated by space only. The demo band and the footer are the only dark areas. Cards use shadows, lists use hairlines. No decorative gradients or tilted mockups.
+- **Type:** tokens in `src/styles/base.css` (`--step-*`). Headings get tight tracking in English and none in Bangla. Sentence case everywhere.
+- **Motion:** curves and timings are tokens (`--ease-out`, `--ease-drawer`, `--d-ui`). Only three things move by themselves: the hero entrance, the hero chat playing once (`src/modules/motion.js`), and the statement lighting up as you scroll. No fade-in on every section. Hover effects only on devices with a mouse. Everything respects reduced motion.
+
 ## The AI assistant page
 
 **Teria, the voice greeter**: pops up on every new visit and starts talking on the visitor's first tap, in English or বাংলা. She greets them for the time of day in Dhaka, says what she does, and asks "what do you sell?". The visitor can answer by voice, tap or typing. The page then reacts: it scrolls to the demo bot, loads their business, and a customer chat plays out with an order slip while she narrates. Her orb pulses with her real voice. See docs/SETUP.md for natural voices.

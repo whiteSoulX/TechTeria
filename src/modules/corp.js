@@ -118,3 +118,46 @@ export function fillCounts() {
   onLang(draw);
   draw();
 }
+
+/* ── Homepage v3 ─────────────────────────────────────────── */
+
+/** Three live projects as a bento: one large, two small. */
+export function renderBento(r, slugs) {
+  const el = root(r);
+  if (!el) return;
+  const list = slugs.map((s) => projects.find((p) => p.slug === s)).filter(Boolean);
+  const draw = () => el.replaceChildren(...list.map((p, i) =>
+    h('a', { class: 'bento-tile', href: `/work/${p.slug}/`, 'data-track': 'bento_open', 'data-where': p.slug },
+      h('img', { src: p.img, alt: `${p.name}: ${t(p.line)}`, width: 720, height: 450, loading: i ? 'lazy' : 'eager' }),
+      h('span', { class: 'bento-cap' },
+        h('span', {}, h('b', {}, p.name), h('small', {}, t(p.kind))),
+        svgUse('i-arrow', 'i')))));
+  onLang(draw);
+  draw();
+}
+
+/** Software and engineering services as a compact list (the AI ones have the demo above). */
+export function renderSoftwareList(r) {
+  const el = root(r);
+  if (!el) return;
+  const draw = () => el.replaceChildren(...services.filter((s) => s.group !== 'ai').map((s) =>
+    h('li', { class: serviceGroups[s.group]?.cls || '' },
+      h('a', { href: s.link || `/services/#${s.id}` },
+        h('span', { class: 'svc-ico' }, svgUse(s.icon, 'i')),
+        h('span', {}, h('strong', {}, t(s.name)), h('small', {}, t(s.line)))))));
+  onLang(draw);
+  draw();
+}
+
+/** Ways to work, one line each, linking to the full comparison. */
+export function renderWays(r) {
+  const el = root(r);
+  if (!el) return;
+  const draw = () => el.replaceChildren(...models.map((m) =>
+    h('a', { class: 'way', href: m.href, 'data-track': 'model_cta', 'data-where': m.id },
+      h('b', {}, t(m.name)),
+      h('span', {}, t(m.rows[0][1])),
+      h('em', {}, t(m.cta), svgUse('i-arrow', 'i')))));
+  onLang(draw);
+  draw();
+}

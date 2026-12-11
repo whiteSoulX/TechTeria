@@ -27,140 +27,66 @@
 <!--#include header.html -->
 
   <main id="main">
-    <!-- ───────────── Hero: two paths ───────────── -->
-    <section class="hero-c" id="hero">
-      <div class="wrap hero-c-grid">
-        <div>
-          <h1 data-bn="আপনার ব্যবসা যে সফটওয়্যার আর এআই-তে চলে, আমরা তা বানাই।">We build the software and AI your business runs on.</h1>
-          <p class="lede-lg" data-bn="ঢাকার ডেভেলপার ও ইঞ্জিনিয়ারদের টিম। ছোট ব্যবসার ফেসবুক পেজ আর ওয়েবসাইটে এআই অ্যাসিস্ট্যান্ট বসাই, আর যেকোনো দেশের কোম্পানির জন্য ওয়েব অ্যাপ, মোবাইল অ্যাপ, ব্লকচেইন ও আইওটি সিস্টেম বানাই।">A team of developers and engineers in Dhaka. We put AI assistants on small businesses' Facebook pages and websites, and build web apps, mobile apps, blockchain and IoT systems for companies anywhere.</p>
-          <div class="doors">
-            <a class="door is-ai-c" href="/ai-assistant/" data-track="door_ai">
-              <span class="door-k"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-bn="দোকান, ক্লিনিক, রেস্টুরেন্টের জন্য">For shops, clinics, restaurants</span></span>
-              <strong data-bn="আমার পেজে এআই অ্যাসিস্ট্যান্ট চাই">Put an AI assistant on my page</strong>
-              <p data-bn="বাংলা ও ইংরেজিতে কয়েক সেকেন্ডে কাস্টমারের উত্তর দেয়, প্রতিটা অর্ডার রাখে। শুরু ৳২,৫০০ থেকে।">Answers customers in seconds in Bangla and English, and saves every order. From ৳2,500.</p>
-              <span class="door-go"><span data-bn="লাইভ ডেমো দেখুন">See the live demo</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </a>
-            <a class="door is-sw-c" href="/estimate/" data-track="door_software">
-              <span class="door-k"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span data-bn="ফাউন্ডার ও কোম্পানির জন্য">For founders and companies</span></span>
-              <strong data-bn="আমার ওয়েবসাইট, অ্যাপ বা সফটওয়্যার বানান">Build my website, app or software</strong>
-              <p data-bn="ওয়েব অ্যাপ, মোবাইল অ্যাপ, এআই ফিচার, ব্লকচেইন ও আইওটি, আগে থেকে ঠিক করা এক দামে।">Web apps, mobile apps, AI features, blockchain and IoT, at one price agreed up front.</p>
-              <span class="door-go"><span data-bn="খরচের হিসাব দেখুন">Estimate my project</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </a>
+    <!-- 1 · Hook: one promise, two actions, the product working -->
+    <section class="hero-v3" id="hero">
+      <div class="wrap hero-v3-grid">
+        <div class="hero-v3-copy">
+          <h1 data-hero="1" data-bn="আপনার কাস্টমারের উত্তর দিই, আপনার সফটওয়্যার বানাই।">We answer your customers and build your software.</h1>
+          <p class="lede-lg" data-hero="2" data-bn="ফেসবুক আর হোয়াটসঅ্যাপে বাংলা বা ইংরেজিতে উত্তর দেওয়া এআই অ্যাসিস্ট্যান্ট, আর এক দামে ওয়েবসাইট, অ্যাপ ও সিস্টেম। ঢাকায় বানাই, আর যারা বানায় তাদের সাথেই কথা বলবেন।">AI assistants that reply on Facebook and WhatsApp in Bangla or English, plus websites, apps and systems at one fixed price. Built in Dhaka, by the people you talk to.</p>
+          <div class="hero-ctas" data-hero="3">
+            <a class="btn btn-green btn-lg" href="#build" data-track="hero_demo" data-bn="লাইভ ডেমো চালিয়ে দেখুন">Try the live demo</a>
+            <a class="btn btn-ghost btn-lg" href="/estimate/" data-track="hero_estimate" data-bn="প্রজেক্টের খরচ দেখুন">Estimate a project</a>
           </div>
-          <div class="hero-c-foot">
-            <button type="button" data-open="voice"><span class="dot" aria-hidden="true"></span><span data-bn="টেরিয়া অনলাইনে আছে, কথা বলুন">Teria is online. Talk to her</span></button>
-            <span data-bn="অথবা হোয়াটসঅ্যাপে লিখুন:">or message us on</span> <a data-wa="Hi TechTeria" data-track="whatsapp_click" data-where="hero" href="/contact/">WhatsApp</a>
-          </div>
+          <p class="hero-note" data-hero="3"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-bn="এআই অ্যাসিস্ট্যান্টের টাকা দেবেন আপনার পেজে কাজ করার পর।">Pay for an AI assistant only after it works on your page.</span></p>
         </div>
-        <div class="collage" aria-hidden="true">
-          <div class="browser">
-            <div class="browser-bar"><i></i><i></i><i></i><span>after-noon-ivory.vercel.app</span></div>
-            <img src="/work/afternoon.webp" alt="" width="720" height="450" />
+        <figure class="hero-chat" data-hero="4" aria-label="Demo: the assistant answering a restaurant customer at 2 AM">
+          <div class="hc-top">
+            <span class="hc-avatar" aria-hidden="true">DK</span>
+            <span class="hc-who"><b>Dhonia Kitchen</b><small data-bn="মেসেঞ্জারে ডেমো">Demo on Messenger</small></span>
+            <time>2:04 AM</time>
           </div>
-          <div class="collage-chat">
-            <div class="cc-top"><b>T</b> Teria · 2:04 AM</div>
-            <p class="q">kacchi platter price koto?</p>
-            <p class="a">৳650 for 2. Delivery in Mirpur ৳60. Order korben?</p>
-          </div>
-          <div class="collage-est">
-            <small data-bn="ওয়েব অ্যাপ · আনুমানিক">Web app · estimate</small>
-            <strong id="collage-price">৳80,000 – ৳1,04,000</strong>
-            <div class="bar"><i></i></div>
-          </div>
-        </div>
+          <ol class="hc-thread" id="hc-thread">
+            <li class="q">kacchi platter price koto?</li>
+            <li class="a">Kacchi platter (2 jon) ৳650. Mirpur delivery ৳60, about 45 min. Order korben?</li>
+            <li class="q">hae 1ta, Mirpur 10</li>
+            <li class="a">Done. Apnar naam ar phone number ta din, order confirm kore dicchi.</li>
+          </ol>
+          <div class="hc-order" id="hc-order"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-bn="অর্ডার আপনার শিটে সেভ হয়েছে: ৳৭১০">Order saved to your sheet: ৳710</span></div>
+        </figure>
       </div>
     </section>
 
-    <!-- ───────────── Honest numbers ───────────── -->
-    <section class="light" aria-label="TechTeria in numbers">
+    <!-- 2 · The problem, said once and big -->
+    <section class="statement" aria-label="Why it matters">
       <div class="wrap">
-        <div class="numbers">
-          <div><strong data-count="team">7</strong><span data-bn="জনের ডেভেলপার টিম">developers on the team</span></div>
-          <div><strong data-count="projects">9</strong><span data-bn="প্রজেক্ট, খুলে দেখতে পারবেন">projects you can open</span></div>
-          <div><strong data-count="services">12</strong><span data-bn="সার্ভিস, চ্যাটবট থেকে আইওটি">services, chatbots to IoT</span></div>
-          <div><strong>11</strong><span data-bn="ধরনের ব্যবসার লাইভ ডেমো">business types in the live demo</span></div>
-          <div><strong>2</strong><span data-bn="ভাষা: বাংলা ও English">languages: বাংলা and English</span></div>
-        </div>
+        <p class="statement-text" data-words data-bn="রাত ২টার একটা মেসেজ মানে একজন কাস্টমার কিনতে তৈরি। আমরা নিশ্চিত করি কেউ উত্তর দেয়, আর তার পেছনের সফটওয়্যারটা ঠিকঠাক চলে।">A message at 2 AM is a customer ready to buy. We make sure someone answers, and that the software behind it keeps working.</p>
       </div>
     </section>
 
-    <!-- ───────────── Services ───────────── -->
-    <section class="section light" id="services">
+    <!-- 3 · Solution, part one: try the assistant -->
+<!--#include build.html -->
+
+    <!-- 4 · Solution, part two: software -->
+    <section class="section light" id="software">
       <div class="wrap">
         <div class="section-head split">
           <div>
-            <h2 data-bn="যা দরকার, সব এক টিমে।">Everything you need, from one team.</h2>
-            <p data-bn="এআই অ্যাসিস্ট্যান্ট, ওয়েবসাইট বা অ্যাপ দিয়ে শুরু করুন। পরে যা দরকার হবে, একই মানুষেরা বানাবে।">Start with an AI assistant, a website or an app. When you need the next thing, the same people build it.</p>
-          </div>
-          <a class="arrow-link" href="/services/"><span data-bn="সব সার্ভিস">All services</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="svc-groups" id="svc-groups"></div>
-      </div>
-    </section>
-
-    <!--#include build.html -->
-
-    <!-- ───────────── Ways to work ───────────── -->
-    <section class="section mist" id="models">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-bn="আমাদের সাথে কাজ করার চারটা উপায়।">Four ways to work with us.</h2>
-          <p data-bn="বাজেট আর আপনি কতটা যুক্ত থাকতে চান, সেই অনুযায়ী বেছে নিন। পরে বদলাতেও পারবেন।">Pick what fits your budget and how involved you want to be. You can switch later.</p>
-        </div>
-        <div class="models" id="models-root"></div>
-      </div>
-    </section>
-
-    <!-- ───────────── Projects ───────────── -->
-    <section class="section light" id="work">
-      <div class="wrap">
-        <div class="section-head split">
-          <div>
-            <h2 data-bn="আমাদের বানানো প্রজেক্ট">Projects we've built</h2>
-            <p data-bn="লাইভ সাইট আর অ্যাপ, মকআপ নয়। যেকোনোটা খুলে দেখুন।">Live sites and apps, not mockups. Open any of them.</p>
+            <h2 data-bn="ওয়েবসাইট, অ্যাপ আর সিস্টেম, এক দামে।">Websites, apps and systems, at one fixed price.</h2>
+            <p data-bn="প্রতিটা প্রজেক্ট লাইভ, খুলে চালিয়ে দেখুন। তারপর বলুন আপনার কী দরকার।">Every project below is live: open it and try it. Then tell us what you need.</p>
           </div>
           <a class="arrow-link" href="/work/"><span data-bn="সব প্রজেক্ট">All projects</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="proj-rows" id="proj-rows"></div>
+        <div class="bento" id="bento"></div>
+        <ul class="sw-list" id="sw-list" aria-label="Software services"></ul>
       </div>
     </section>
 
-    <!-- ───────────── Industries + stack ───────────── -->
-    <section class="section mist" id="industries">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-bn="যাদের জন্য বানিয়েছি">Who we build for</h2>
-          <p data-bn="যেসব ব্যবসার জন্য আমরা ডেমো, সাইট আর অ্যাপ বানিয়েছি। আপনারটা এখানে না থাকলেও বলুন।">Businesses we've built demos, sites and apps for. Yours isn't listed? Tell us anyway.</p>
-        </div>
-        <div class="industries" id="industries-root"></div>
-        <div class="section-head" style="margin-top: clamp(3rem, 7vw, 5rem)">
-          <h2 data-bn="যে টুল দিয়ে কাজ করি">The tools we work with</h2>
-          <p data-bn="কাজের সাথে যা মানায় তাই বেছে নিই, আর আপনার বর্তমান কোডেও কাজ করতে পারি।">We pick what fits the job, and we can work inside your existing code.</p>
-        </div>
-        <div class="tech" id="tech-root"></div>
-      </div>
-    </section>
-
-    <!-- ───────────── Why us ───────────── -->
-    <section class="section light" id="why">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-bn="আমাদের সাথে কাজ করা যেমন">What working with us is like</h2>
-        </div>
-        <div class="values">
-          <div class="value"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><h3 data-bn="ডেভেলপারদের সাথেই কথা বলবেন">You talk to the developers</h3><p data-bn="মাঝে কোনো অ্যাকাউন্ট ম্যানেজার নেই। যারা কোড লেখেন, প্রশ্নের উত্তরও তারাই দেন।">No account managers in between. The people writing the code answer your questions.</p></div>
-          <div class="value"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><h3 data-bn="প্রতি সপ্তাহে কাজ দেখবেন">You see it working every week</h3><p data-bn="প্রতি সপ্তাহে একটা কাজের ডেমো, তাই শুরুতেই দিক বদলাতে পারবেন। এআই অ্যাসিস্ট্যান্টে টাকা দেবেন চালু হওয়ার পর।">A working demo every week, so you can change direction early. On AI assistants, you pay after it works.</p></div>
-          <div class="value"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><h3 data-bn="বাংলা ও ইংরেজি">Bangla and English</h3><p data-bn="আমরা দুই ভাষাতেই লিখি, ডিজাইন করি আর সাপোর্ট দিই, যাতে আপনার সব কাস্টমার বুঝতে পারেন।">We write, design and support in both, so every customer of yours understands.</p></div>
-          <div class="value"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><h3 data-bn="মালিকানা আপনার">It's yours</h3><p data-bn="পেমেন্ট শেষ হলে কোড, ডিজাইন, ডেটা আর অ্যাকাউন্ট আপনার নামে। আমরা কাস্টমারের তথ্য কখনো বিক্রি বা শেয়ার করি না।">Once paid, the code, designs, data and accounts are in your name. We never sell or share customer details.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────── Process ───────────── -->
+    <!-- 5 · How it works -->
     <section class="section light" id="process">
       <div class="wrap">
         <div class="section-head">
           <h2 data-bn="প্রথম কল থেকে লঞ্চ পর্যন্ত">From first call to launch</h2>
+          <p data-bn="চ্যাটবট হোক বা পুরো অ্যাপ, ধাপ একই।">The same four steps, whether it's a chatbot or a whole app.</p>
         </div>
         <ol class="process">
           <li><h3 data-bn="১৫ মিনিটের ফ্রি কল">Free 15-minute call</h3><p data-bn="সমস্যাটা বলুন। আমরা প্রশ্ন করব, আর আমরা ঠিক টিম কি না, সৎভাবে বলব।">Tell us the problem. We ask questions and say honestly whether we're the right team.</p></li>
@@ -168,16 +94,28 @@
           <li><h3 data-bn="সাপ্তাহিক ডেমোসহ বানানো">Build with weekly demos</h3><p data-bn="প্রতি সপ্তাহে কাজের সফটওয়্যার দেখবেন আর মতামত দেবেন।">You see working software every week and tell us what to change.</p></li>
           <li><h3 data-bn="লঞ্চ ও কেয়ার">Launch and care</h3><p data-bn="চালু করি, আপনার টিমকে শেখাই, আর ঠিক করার জন্য পাশে থাকি।">We go live, show your team how it works, and stay on call for fixes.</p></li>
         </ol>
+        <div class="ways" id="ways"></div>
       </div>
     </section>
 
-    <!-- ───────────── Team preview ───────────── -->
-    <section class="section mist" id="team-preview">
+    <!-- 6 · Proof: what we built for clients -->
+    <section class="section light" id="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n="rev.h2">What our clients say</h2>
+          <p id="rev-sub" data-i18n="rev.p">The workflows we've built for dental clinics, restaurants, advocates, cafés and buffets, and their verified reviews, shown exactly as written.</p>
+        </div>
+        <div id="reviews-root" class="reviews" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 7 · Proof: the people -->
+    <section class="section light" id="team-preview">
       <div class="wrap">
         <div class="section-head split">
           <div>
             <h2 data-bn="যারা বানান">The people who build it</h2>
-            <p data-bn="ঢাকায় বসে কাজ করা ডেভেলপার আর ইঞ্জিনিয়ার। যিনি আপনার কাজ করবেন, তাকে সরাসরি জিজ্ঞেস করুন।">Developers and engineers working from Dhaka. Ask the person who'd build your project, directly.</p>
+            <p data-bn="যিনি আপনার কাজ করবেন, তাকে সরাসরি জিজ্ঞেস করুন।">Ask the person who'd build your project, directly.</p>
           </div>
           <a class="arrow-link" href="/about/#team"><span data-bn="পুরো টিম দেখুন">Meet the whole team</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -185,32 +123,7 @@
       </div>
     </section>
 
-    <!-- ───────────── Client workflows / reviews ───────────── -->
-    <section class="section light" id="reviews">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 data-i18n="rev.h2">What Our Clients Say</h2>
-          <p id="rev-sub" data-i18n="rev.p">The workflows we've built for dental clinics, restaurants, advocates, cafés and buffets, and their verified reviews, shown exactly as written.</p>
-        </div>
-        <div id="reviews-root" class="reviews" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- ───────────── Blog ───────────── -->
-    <section class="section mist" id="blog">
-      <div class="wrap">
-        <div class="section-head split">
-          <div>
-            <h2 data-i18n="blog.h2">Guides for business owners</h2>
-            <p data-i18n="blog.p">Short, practical reads on chatbots, voice agents and automation, written by our team.</p>
-          </div>
-          <a class="arrow-link" href="/blog/"><span data-bn="সব লেখা">All guides</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="guides" id="posts"></div>
-      </div>
-    </section>
-
-    <!-- ───────────── FAQ ───────────── -->
+    <!-- 8 · Objections -->
     <section class="section light" id="faq">
       <div class="wrap faq-grid">
         <div class="section-head">
@@ -228,6 +141,7 @@
       </div>
     </section>
 
+    <!-- 9 · Close -->
 <!--#include contact.html -->
   </main>
 
